@@ -6,7 +6,7 @@ import styles from "./Home.module.css";
 
 /**
  * Opening scene (D-026): a mesh of nodes in three layers, with signals travelling along some connections,
- * over the warm horizon of the .adv.br family. Layers move with the pointer and the scroll; a soft light
+ * over a cool steel horizon. Layers move with the pointer and the scroll; a soft light
  * follows the pointer. Positions come from a fixed seed, identical on server and browser. Colors come
  * from tokens, so the scene follows the theme. Without JavaScript or with reduced motion it stays still.
  */

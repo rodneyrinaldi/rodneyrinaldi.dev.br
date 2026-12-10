@@ -17,7 +17,7 @@ export function SiteFooter({ lang }: { lang: Locale }) {
     { href: pathOf("privacy", lang), label: pick(t.privacy, lang) },
   ];
   return (
-    <footer className={styles.footer}>
+    <footer className={`${styles.footer} scheme-dark`}>
       <div className="container">
         <div className={styles.grid}>
           <div>

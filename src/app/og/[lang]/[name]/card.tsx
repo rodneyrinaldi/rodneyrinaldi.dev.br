@@ -19,15 +19,15 @@ import { t } from "@/lib/texts";
 export const OG_SIZE = { width: 1200, height: 630 };
 
 const C = {
-  bg: "#071216",
-  surface: "#10252c",
-  petrol: "#1f5c6b",
-  text: "#f2ede5",
-  soft: "#a9b8bb",
-  warm: "#d4956a",
-  sand: "#e9d8c4",
-  signal: "#6fdcc4",
-  line: "rgba(233, 216, 196, 0.13)",
+  bg: "#0d1117",
+  surface: "#161c24",
+  seal: "#26303b",
+  text: "#eceef1",
+  soft: "#a1aab4",
+  warm: "#ff8f45",
+  action: "#ff6a2f",
+  signal: "#9db8cb",
+  line: "rgba(236, 238, 241, 0.13)",
 };
 
 type Art = { kind: "motif"; seeds: string[] } | { kind: "contact" };
@@ -121,13 +121,13 @@ function Seal() {
         width: 64,
         height: 64,
         borderRadius: 999,
-        background: C.petrol,
+        background: C.seal,
         alignItems: "center",
         justifyContent: "center",
       }}
     >
       <span style={{ fontFamily: "Manrope", fontWeight: 700, fontSize: 29, color: "#ffffff", letterSpacing: -0.5 }}>rr</span>
-      <div style={{ position: "absolute", right: 11, bottom: 18, width: 3, height: 16, borderRadius: 2, background: C.sand }} />
+      <div style={{ position: "absolute", right: 11, bottom: 18, width: 3, height: 16, borderRadius: 2, background: C.warm }} />
     </div>
   );
 }
@@ -139,7 +139,7 @@ export function CardImage({ card, lang }: { card: Card; lang: Locale; assets: As
   return (
     <div style={{ width: "100%", height: "100%", display: "flex", background: C.bg, color: C.text, fontFamily: "Nunito Sans", position: "relative" }}>
       <img src={svgUri(motifSvg(`og-${seed}`, 2))} width={760} height={760} style={{ position: "absolute", left: 500, top: -150 }} alt="" />
-      <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: 10, background: C.signal }} />
+      <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: 10, background: C.action }} />
 
       <div
         style={{
@@ -197,7 +197,7 @@ function art(a: Art, lang: Locale) {
         {rows.map(([k, v]) => (
           <div key={k} style={{ display: "flex", flexDirection: "column" }}>
             <span style={{ fontFamily: "JetBrains Mono", fontWeight: 500, fontSize: 16, color: C.warm }}>{k}</span>
-            <span style={{ fontSize: 24, color: C.sand, marginTop: 4 }}>{v}</span>
+            <span style={{ fontSize: 24, color: C.text, marginTop: 4 }}>{v}</span>
           </div>
         ))}
       </div>

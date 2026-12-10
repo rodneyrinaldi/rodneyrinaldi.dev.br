@@ -1,66 +1,67 @@
 /*
- * Design tokens (D-013, D-022): the only place with colors, spacing, radii, shadows and type.
+ * Design tokens (D-030, D-022): the only place with colors, spacing, radii, shadows and type.
  * Every theme color is one token with light-dark(light, dark). Without a saved choice the system decides
  * (color-scheme: light dark); the theme button sets data-mode on <html>.
- * Origin: the :root block of prototipo/index.html (approved, D-024).
+ * Origin: the :root block of prototipo/v2.html (approved, D-030).
  */
-:root {
+/*
+ * .scheme-dark (D-032): blocks that stay dark in both themes. The build turns light-dark() into variables that
+ * resolve where a token is declared, so the tokens are declared again on these blocks to take the dark side.
+ */
+:root,
+.scheme-dark {
   color-scheme: light dark;
 
-  /* family palette */
-  --c-petrol: #1f5c6b;
-  --c-terracotta: #d4956a;
-  --c-sand: #e9d8c4;
-  --c-sage: #8fa98f;
-  --c-teal: #3a8e9e;
+  /* palette (D-030): blue graphite and steel grey, orange only for action */
+  --c-seal: light-dark(#1e2631, #26303b);
+  --c-action: light-dark(#c2440f, #ff6a2f);
+  --c-flare: #ff8f45;
+  --c-rail: light-dark(#8fa6b6, #6e8ca0);
   --c-white: #ffffff;
-  --c-btn-ink: #1b1410;
-  --c-btn-hover: #e0a57c;
+  --c-btn-ink: light-dark(#ffffff, #160803);
+  --c-btn-hover: light-dark(#a93a0c, #ff8452);
 
-  /* the .dev.br accent: signal (sea green) */
-  --signal: light-dark(#0a6b5d, #6fdcc4);
-  --signal-soft: light-dark(rgb(14 127 110 / 0.12), rgb(111 220 196 / 0.12));
+  /* signal: steel blue (eyebrows, lines, focus) */
+  --signal: light-dark(#3b5568, #9db8cb);
+  --signal-soft: light-dark(rgb(59 85 104 / 0.12), rgb(157 184 203 / 0.12));
 
   /* surfaces and text */
-  --bg: light-dark(#fbfaf7, #081216);
-  --bg-glass: light-dark(rgb(251 250 247 / 0.92), rgb(8 18 22 / 0.92));
-  --bg-fade: light-dark(rgb(251 250 247 / 0.9), rgb(8 18 22 / 0.9));
-  --bg-clear: light-dark(rgb(251 250 247 / 0), rgb(8 18 22 / 0));
-  --bg-alt: light-dark(#f3efe8, #0c1a1f);
-  --surface: light-dark(#ffffff, #10232a);
-  --sheet: light-dark(rgb(255 255 255 / 0.97), rgb(16 35 42 / 0.97));
-  --veil: light-dark(rgb(28 42 48 / 0.3), rgb(3 8 10 / 0.6));
-  --text: light-dark(#1c2a30, #f2ede5);
-  --text-soft: light-dark(#4e5d63, #a9b8bb);
-  --line: light-dark(rgb(28 42 48 / 0.12), rgb(233 216 196 / 0.13));
-  --hover: light-dark(rgb(28 42 48 / 0.06), rgb(255 255 255 / 0.07));
-  --heading-accent: light-dark(#1f5c6b, #e9d8c4);
-  --warm: light-dark(#9a5a30, #d4956a);
+  --bg: light-dark(#edf1f5, #0d1117);
+  --bg-glass: light-dark(rgb(237 241 245 / 0.92), rgb(13 17 23 / 0.92));
+  --bg-fade: light-dark(rgb(237 241 245 / 0.9), rgb(13 17 23 / 0.9));
+  --bg-clear: light-dark(rgb(237 241 245 / 0), rgb(13 17 23 / 0));
+  --bg-alt: light-dark(#e1e7ed, #11161d);
+  --surface: light-dark(#ffffff, #161c24);
+  --sheet: light-dark(rgb(255 255 255 / 0.97), rgb(22 28 36 / 0.97));
+  --veil: light-dark(rgb(23 25 28 / 0.3), rgb(0 0 0 / 0.6));
+  --text: light-dark(#17191c, #eceef1);
+  --text-soft: light-dark(#4c5562, #a1aab4);
+  --line: light-dark(rgb(23 25 28 / 0.12), rgb(236 238 241 / 0.13));
+  --hover: light-dark(rgb(23 25 28 / 0.06), rgb(255 255 255 / 0.07));
+  --heading-accent: light-dark(#1e2631, #f7f9fb);
+  --warm: light-dark(#af4508, #ff8f45);
   --icon: var(--warm);
   --error: light-dark(#b3261e, #f2a7a0);
 
   /* opening scene */
-  --sky-top: light-dark(#f4e4d2, #061014);
-  --sky-bottom: light-dark(#fbf7f1, #0f2c34);
-  --scene-glow: light-dark(rgb(212 149 106 / 0.3), rgb(212 149 106 / 0.12));
-  --scene-node: light-dark(#1f5c6b, #e9d8c4);
-  --scene-edge: light-dark(rgb(31 92 107 / 0.28), rgb(233 216 196 / 0.17));
-  --scene-grid: light-dark(rgb(31 92 107 / 0.16), rgb(233 216 196 / 0.09));
-  --pointer-light: light-dark(rgb(14 127 110 / 0.14), rgb(111 220 196 / 0.11));
+  --sky-top: light-dark(#dce4ec, #080b0f);
+  --sky-bottom: light-dark(#edf1f5, #172029);
+  --scene-glow: light-dark(rgb(142 155 168 / 0.28), rgb(74 100 120 / 0.28));
+  --scene-node: light-dark(#1e2631, #dce1e6);
+  --scene-edge: light-dark(rgb(59 85 104 / 0.28), rgb(157 184 203 / 0.17));
+  --scene-grid: light-dark(rgb(59 85 104 / 0.14), rgb(157 184 203 / 0.09));
+  --pointer-light: light-dark(rgb(59 85 104 / 0.1), rgb(157 184 203 / 0.1));
 
-  /* monthly support strip: petrol in both themes */
-  --strip-bg: light-dark(#1f5c6b, #0d2a31);
-  --strip-text: #f2ede5;
-  --strip-soft: light-dark(#d3e3e2, #a9b8bb);
-  --strip-card: rgb(255 255 255 / 0.07);
-  --strip-line: rgb(242 237 229 / 0.18);
+  /* monthly support strip and footer: always dark (they set color-scheme: dark) */
+  --strip-bg: #1a212b;
+  --footer-bg: #07090c;
 
   /* geometric motifs of the cards (same order as MOTIF_COLORS in src/lib/motif.ts) */
-  --motif-1: #d4956a;
-  --motif-2: #3a8e9e;
-  --motif-3: #8fa98f;
-  --motif-4: #c9a27e;
-  --motif-5: light-dark(#1f5c6b, #6fdcc4);
+  --motif-1: #8e9ba8;
+  --motif-2: #6e8ca0;
+  --motif-3: #b9bcc0;
+  --motif-4: #c5cad1;
+  --motif-5: light-dark(#3b5568, #9db8cb);
   --motif-boost: 1.6;
 
   /* status page bars */
@@ -91,8 +92,8 @@
   --r-round: 50%;
 
   /* shadows */
-  --sh-1: 0 4px 14px light-dark(rgb(28 42 48 / 0.1), rgb(0 0 0 / 0.3));
-  --sh-2: 0 16px 40px light-dark(rgb(28 42 48 / 0.14), rgb(0 0 0 / 0.45));
+  --sh-1: 0 4px 14px light-dark(rgb(23 25 28 / 0.1), rgb(0 0 0 / 0.3));
+  --sh-2: 0 16px 40px light-dark(rgb(23 25 28 / 0.14), rgb(0 0 0 / 0.45));
 
   /* type */
   --f-display: "Manrope", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
@@ -113,6 +114,11 @@
 
 :root[data-mode="light"] {
   color-scheme: light;
+}
+
+:root .scheme-dark {
+  color-scheme: dark;
+  --motif-boost: 1.6;
 }
 
 :root[data-mode="dark"] {

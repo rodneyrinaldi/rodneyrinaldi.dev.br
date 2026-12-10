@@ -1,5 +1,5 @@
 /**
- * The author's brand on .dev.br (D-013): the "rr" seal in petrol with a terminal cursor, drawn in CSS and the
+ * The author's brand on .dev.br (D-030): the "rr" seal in blue graphite with an orange terminal cursor, drawn in CSS and the
  * site font (no image to load). Lockup: seal, name and role.
  */
 import styles from "./Brand.module.css";

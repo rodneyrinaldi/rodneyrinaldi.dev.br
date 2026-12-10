@@ -21,7 +21,7 @@ import styles from "./Home.module.css";
 
 function Band({ id, n, eyebrow, alt, strip, children }: { id: HomeSection; n: number; eyebrow: string; alt?: boolean; strip?: boolean; children: ReactNode }) {
   return (
-    <section id={id} tabIndex={-1} data-count-section={id} className={`band ${alt ? "band-alt" : ""} ${strip ? styles.strip : ""}`}>
+    <section id={id} tabIndex={-1} data-count-section={id} className={`band ${alt ? "band-alt" : ""} ${strip ? `${styles.strip} scheme-dark` : ""}`}>
       <div className="container">
         <p className="eyebrow">
           {String(n).padStart(2, "0")} · {eyebrow}

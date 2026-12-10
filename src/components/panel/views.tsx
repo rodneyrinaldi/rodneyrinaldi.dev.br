@@ -219,7 +219,7 @@ export function resolveView(view: View, lang: Locale, asPage = false): PanelView
             ))}
           </ol>
           <h3 className={`${styles.sub} ${styles.related}`}>{pick(t.supportFor, lang)}</h3>
-          <ul className={`${cards.profiles} ${cards.onSurface}`}>
+          <ul className={cards.profiles}>
             {profiles.map((p) => (
               <ProfileCard key={p.id} profile={p} lang={lang} />
             ))}

@@ -154,8 +154,8 @@ p {
 }
 
 .btn-main {
-  background: var(--c-terracotta);
-  border-color: var(--c-terracotta);
+  background: var(--c-action);
+  border-color: var(--c-action);
   color: var(--c-btn-ink);
 }
 

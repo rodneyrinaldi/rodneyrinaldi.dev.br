@@ -7,8 +7,8 @@ irmão do rodneyrinaldi.adv.br (só referência: nada se importa de lá, nada se
 
 1. `docs/requisitos.md` (como o site é) e `docs/decisoes.md` (por quê). Decisão nova: skill
    `registrar-decisao`.
-2. `prototipo/index.html` é a referência visual aprovada (D-024). Ajuste de visual vai para
-   `prototipo/v2.html` em diante, nunca sobrescreve versão anterior.
+2. `prototipo/v2.html` é a referência visual aprovada (D-030); `prototipo/index.html` (v1) fica como
+   histórico. Ajuste de visual vai para `prototipo/v3.html` em diante, nunca sobrescreve versão anterior.
 3. **Next.js 16:** APIs mudaram (middleware se chama `proxy.ts`; `PageProps`/`LayoutProps` vêm do
    `next typegen`). Na dúvida, ler `node_modules/next/dist/docs/` antes de escrever código.
 

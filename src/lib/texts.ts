@@ -9,15 +9,15 @@ export const t = {
   // meta and frame
   homeTitle: ["Rodney Rinaldi · IA aplicada e desenvolvimento", "Rodney Rinaldi · Applied AI and software", "Rodney Rinaldi · IA aplicada y desarrollo"],
   homeDescription: [
-    "Ajudo pequenas e médias empresas e escritórios a usar inteligência artificial onde ela de fato resolve, e construo o software em volta dela. Do problema ao sistema funcionando.",
-    "I help small and mid-sized companies and firms use artificial intelligence where it actually solves something, and I build the software around it. From the problem to a working system.",
-    "Ayudo a pequeñas y medianas empresas y despachos a usar la inteligencia artificial donde de verdad resuelve, y construyo el software a su alrededor. Del problema al sistema funcionando.",
+    "Ajudo pequenas e médias empresas e escritórios a usar inteligência artificial onde ela de fato resolve, e construo o software em volta dela. Da ideia à solução em produção.",
+    "I help small and mid-sized companies and firms use artificial intelligence where it actually solves something, and I build the software around it. From the idea to a solution in production.",
+    "Ayudo a pequeñas y medianas empresas y despachos a usar la inteligencia artificial donde de verdad resuelve, y construyo el software a su alrededor. De la idea a la solución en producción.",
   ],
   skip: ["Pular para o conteúdo", "Skip to content", "Saltar al contenido"],
   homeLabel: ["Rodney Rinaldi, página inicial", "Rodney Rinaldi, home page", "Rodney Rinaldi, página de inicio"],
   mainNav: ["Principal", "Main", "Principal"],
   role: ["IA aplicada e desenvolvimento", "Applied AI and software", "IA aplicada y desarrollo"],
-  slogan: ["Do problema ao sistema funcionando.", "From the problem to a working system.", "Del problema al sistema funcionando."],
+  slogan: ["Da ideia à solução em produção.", "From the idea to a solution in production.", "De la idea a la solución en producción."],
 
   // navigation
   navChallenges: ["Desafios", "Challenges", "Desafíos"],
@@ -37,8 +37,8 @@ export const t = {
 
   // hero
   heroEyebrow: ["IA aplicada · desenvolvimento sob medida", "Applied AI · custom software", "IA aplicada · desarrollo a medida"],
-  heroTitleA: ["Do problema ao ", "From the problem to a ", "Del problema al "],
-  heroTitleB: ["sistema funcionando.", "working system.", "sistema funcionando."],
+  heroTitleA: ["Da ideia à ", "From the idea to a ", "De la idea a la "],
+  heroTitleB: ["solução em produção.", "solution in production.", "solución en producción."],
   heroLead: [
     "Ajudo pequenas e médias empresas e escritórios a usar inteligência artificial onde ela de fato resolve, e construo o software em volta dela. Eu entendo o seu problema, explico as opções e você decide.",
     "I help small and mid-sized companies and firms use artificial intelligence where it actually solves something, and I build the software around it. I understand your problem, explain the options and you decide.",

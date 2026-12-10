@@ -5,7 +5,7 @@
  * Used by the cards (components/Motif.tsx) and by the share images (app/og). Same algorithm as
  * rodneyrinaldi.adv.br, with the .dev.br accent as the fifth color.
  */
-export const MOTIF_COLORS = ["#D4956A", "#3A8E9E", "#8FA98F", "#C9A27E", "#6FDCC4"];
+export const MOTIF_COLORS = ["#8E9BA8", "#6E8CA0", "#B9BCC0", "#C5CAD1", "#9DB8CB"];
 const KINDS = ["blob", "circle", "square", "triangle", "ring"] as const;
 
 export type MotifShape = {

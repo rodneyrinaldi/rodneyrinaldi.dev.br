@@ -35,8 +35,12 @@ Fonte única: `src/lib/routes.ts`. Nenhum endereço escrito à mão em component
 - O botão Voltar do navegador percorre os passos; fechar volta exatamente onde o visitante estava.
 - Aberto direto (busca, link, sem JavaScript), o mesmo conteúdo vira página inteira com um único h1.
 
-## Tema e identidade (D-013, D-022)
+## Tema e identidade (D-022, D-030 a D-032)
 
+- Paleta: grafite azulado e cinza-aço; laranja só para ação (botão, links, ícones); azul-aço como sinal.
+  Referência: `prototipo/v2.html`.
+- Faixa do acompanhamento e rodapé sempre escuros, nos dois temas (classe `.scheme-dark` em `tokens.css`).
+- Cartões de perfis com o mesmo desenho dos outros cartões.
 - Dois temas por `light-dark()`; segue o sistema até o visitante escolher; escolha salva só no navegador.
 - Todas as cores, espaços, raios, sombras e fontes em `src/styles/tokens.css`; nenhum valor solto em módulo.
 - Fontes empacotadas (Manrope, Nunito Sans, JetBrains Mono); nada carregado de terceiros.

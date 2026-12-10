@@ -62,7 +62,7 @@
 }
 
 .glowEnd {
-  stop-color: var(--c-terracotta);
+  stop-color: var(--scene-glow);
   stop-opacity: 0;
 }
 
@@ -187,7 +187,7 @@
   position: absolute;
   inset: 0 auto 0 0;
   width: calc(var(--prog, 1) * 100%);
-  background: linear-gradient(90deg, var(--c-teal), var(--signal));
+  background: linear-gradient(90deg, var(--c-rail), var(--signal));
 }
 
 .step {
@@ -261,7 +261,7 @@
     inset: 0 0 auto 0;
     width: auto;
     height: calc(var(--prog, 1) * 100%);
-    background: linear-gradient(180deg, var(--c-teal), var(--signal));
+    background: linear-gradient(180deg, var(--c-rail), var(--signal));
   }
 
   .step {
@@ -341,27 +341,28 @@
 }
 
 /* monthly support strip */
+/* always dark (D-032): the element also carries .scheme-dark */
 .strip {
   background: var(--strip-bg);
-  color: var(--strip-text);
+  color: var(--text);
 }
 
 .strip :global(.eyebrow) {
-  color: var(--c-sand);
+  color: var(--c-flare);
 }
 
 .strip :global(.lead) {
-  color: var(--strip-soft);
+  color: var(--text-soft);
 }
 
 .strip .checks svg {
-  color: var(--c-terracotta);
+  color: var(--c-action);
 }
 
 .stripSub {
   font: 500 var(--fs-tiny) / 1 var(--f-mono);
   letter-spacing: 0.04em;
-  color: var(--c-sand);
+  color: var(--c-flare);
   margin: var(--s7) 0 var(--s4);
 }
 
@@ -390,7 +391,7 @@
   width: 100%;
   justify-self: center;
   border-radius: var(--r-l);
-  background: linear-gradient(160deg, var(--c-petrol), var(--bg-alt));
+  background: linear-gradient(160deg, var(--c-seal), var(--bg-alt));
   border: 1px solid var(--line);
   display: grid;
   place-items: center;

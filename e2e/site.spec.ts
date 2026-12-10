@@ -95,3 +95,12 @@ test("no third-party request and security headers present", async ({ page }) => 
   expect(csp).toContain("default-src 'self'");
   expect(response?.headers()["x-powered-by"]).toBeUndefined();
 });
+
+test("project thumbnails are served from the site itself (D-038)", async ({ page }) => {
+  await page.goto("/");
+  const shots = page.locator("img[src^='/projetos/']");
+  await expect(shots.first()).toBeAttached();
+  for (const src of await shots.evaluateAll((imgs) => imgs.map((img) => img.getAttribute("src") ?? ""))) {
+    expect((await page.request.get(src)).status(), src).toBe(200);
+  }
+});

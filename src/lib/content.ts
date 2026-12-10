@@ -28,6 +28,7 @@ export type Note = {
 
 export type Profile = { id: string; text: Tr<{ title: string; text: string }> };
 
+/** `id` also names the thumbnail of the project's home page: public/projetos/<id>.webp (D-038). */
 export type Project = { id: string; host: string; url: string; tags: readonly string[]; text: Tr };
 
 export const TAG_LABEL: Record<ChallengeTag, Tr> = {
@@ -582,6 +583,39 @@ export const projects: readonly Project[] = [
       "Site profissional de advocacia em três idiomas, sem rastreadores, com um simulador que calcula no navegador.",
       "A professional law practice site in three languages, with no trackers and a simulator that runs in the browser.",
       "Sitio profesional de abogacía en tres idiomas, sin rastreadores, con un simulador que calcula en el navegador.",
+    ],
+  },
+  {
+    id: "responsavel",
+    host: "responsavel.social.br",
+    url: "https://responsavel.social.br",
+    tags: ["quadrinhos", "educação", "fonte oficial"],
+    text: [
+      "Direitos explicados em quadrinhos com o Cinco, para quem nunca estudou direito. Gratuito, sem cadastro e com a fonte oficial de cada tema.",
+      "Rights explained in comics with Cinco, for people who never studied law. Free, no sign-up, with the official source for every topic.",
+      "Derechos explicados en historietas con Cinco, para quien nunca estudió derecho. Gratuito, sin registro y con la fuente oficial de cada tema.",
+    ],
+  },
+  {
+    id: "jogue",
+    host: "jogue.responsavel.social.br",
+    url: "https://jogue.responsavel.social.br",
+    tags: ["jogo", "celular", "base legal"],
+    text: [
+      "Jornadas curtas de educação cidadã para o celular: a pessoa decide, vê o que acontece e descobre de onde vem cada direito.",
+      "Short civic education journeys for the phone: you decide, see what happens and find out where each right comes from.",
+      "Jornadas cortas de educación cívica para el celular: usted decide, ve lo que pasa y descubre de dónde viene cada derecho.",
+    ],
+  },
+  {
+    id: "pessoal",
+    host: "rodneyrinaldi.com.br",
+    url: "https://rodneyrinaldi.com.br",
+    tags: ["cartão pessoal", "direito e tecnologia"],
+    text: [
+      "Meu cartão pessoal: onde o direito e a tecnologia se encontram, com o Responsável Social como a junção dos dois.",
+      "My personal card: where law and technology meet, with Responsável Social as the bridge between them.",
+      "Mi tarjeta personal: donde el derecho y la tecnología se encuentran, con Responsável Social como la unión de los dos.",
     ],
   },
 ];

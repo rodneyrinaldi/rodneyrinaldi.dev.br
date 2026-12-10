@@ -41,6 +41,7 @@ Fonte única: `src/lib/routes.ts`. Nenhum endereço escrito à mão em component
   Referência: `prototipo/v2.html`.
 - Faixa do acompanhamento e rodapé sempre escuros, nos dois temas (classe `.scheme-dark` em `tokens.css`).
 - Cartões de perfis com o mesmo desenho dos outros cartões.
+- Cartões de projeto com miniatura da página inicial do projeto, servida pelo próprio domínio (D-038).
 - Figuras dos cartões sorteadas a cada visita, sempre inteiras dentro do cartão, paradas em repouso e passeando no hover (no toque, com a rolagem); sem movimento com movimento reduzido (D-034, D-035, D-037).
 - Dois temas por `light-dark()`; segue o sistema até o visitante escolher; escolha salva só no navegador.
 - Todas as cores, espaços, raios, sombras e fontes em `src/styles/tokens.css`; nenhum valor solto em módulo.

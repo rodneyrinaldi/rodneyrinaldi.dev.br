@@ -74,6 +74,29 @@
   position: relative;
 }
 
+/* project card: home page thumbnail across the top (D-038) */
+.project {
+  padding-top: 0;
+}
+
+.shot {
+  display: block;
+  align-self: stretch;
+  max-width: none;
+  width: calc(100% + 2 * var(--s5));
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+  margin: 0 calc(-1 * var(--s5)) var(--s4);
+  border-bottom: 1px solid var(--line);
+  transition: transform 0.6s var(--ease);
+}
+
+.project:hover .shot {
+  transform: scale(1.03);
+}
+
 .host {
   display: block;
   font: 600 var(--fs-small) / 1.2 var(--f-mono);

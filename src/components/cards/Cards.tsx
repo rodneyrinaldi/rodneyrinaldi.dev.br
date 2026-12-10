@@ -2,6 +2,7 @@
  * Cards of the home page and the panels: challenges and notes (both open panels), monthly support profiles
  * (only inform) and projects (link outside).
  */
+import Image from "next/image";
 import { ArrowRight, BookOpen, ExternalLink, Sparkles } from "lucide-react";
 import { TAG_LABEL, type Challenge, type Note, type Profile, type Project } from "@/lib/content";
 import { pick, type Locale } from "@/lib/i18n";
@@ -49,8 +50,9 @@ export function NoteCard({ note, lang }: { note: Note; lang: Locale }) {
 
 export function ProjectCard({ project, lang }: { project: Project; lang: Locale }) {
   return (
-    <a className={styles.card} href={project.url} target="_blank" rel="noopener" data-no-panel>
-      <Motif seed={project.host} className={styles.motif} />
+    <a className={`${styles.card} ${styles.project}`} href={project.url} target="_blank" rel="noopener" data-no-panel>
+      {/* Thumbnail of the project's home page (D-038); decorative, the host name says where the link goes. */}
+      <Image className={styles.shot} src={`/projetos/${project.id}.webp`} alt="" width={640} height={400} sizes="(max-width: 640px) 100vw, 320px" unoptimized />
       <b className={styles.host}>{project.host}</b>
       <span className={styles.chips}>
         {project.tags.map((tag) => (

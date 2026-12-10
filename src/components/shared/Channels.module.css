@@ -34,8 +34,8 @@
 
 .motif {
   position: absolute;
-  right: calc(-1 * var(--s3));
-  top: calc(-1 * var(--s5));
+  right: var(--s2);
+  top: var(--s2);
   width: 110px;
   height: 110px;
 }

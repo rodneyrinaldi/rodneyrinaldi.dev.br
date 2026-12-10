@@ -10,7 +10,7 @@ export function Channels({ lang, stacked = false }: { lang: Locale; stacked?: bo
   const phone = phoneDisplay(lang);
   return (
     <div className={stacked ? `${styles.ways} ${styles.stacked}` : styles.ways}>
-      <a className={styles.way} href={whatsappUrl(lang)} target="_blank" rel="noopener" data-card>
+      <a className={styles.way} href={whatsappUrl(lang)} target="_blank" rel="noopener">
         <Motif seed="canal-whatsapp" className={styles.motif} />
         <MessageCircle className={styles.icon} aria-hidden="true" />
         <span>
@@ -20,7 +20,7 @@ export function Channels({ lang, stacked = false }: { lang: Locale; stacked?: bo
           </small>
         </span>
       </a>
-      <a className={styles.way} href={`mailto:${site.contact.email}`} data-card>
+      <a className={styles.way} href={`mailto:${site.contact.email}`}>
         <Motif seed="canal-email" className={styles.motif} />
         <Mail className={styles.icon} aria-hidden="true" />
         <span>
@@ -28,7 +28,7 @@ export function Channels({ lang, stacked = false }: { lang: Locale; stacked?: bo
           <small>{site.contact.email}</small>
         </span>
       </a>
-      <a className={styles.way} href={`tel:${site.contact.phoneE164}`} data-card>
+      <a className={styles.way} href={`tel:${site.contact.phoneE164}`}>
         <Motif seed="canal-telefone" className={styles.motif} />
         <Phone className={styles.icon} aria-hidden="true" />
         <span>

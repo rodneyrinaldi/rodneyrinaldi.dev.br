@@ -12,7 +12,6 @@ import "@/styles/tokens.css";
 import "@/styles/base.css";
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
-import { CardMotion } from "@/components/layout/CardMotion";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { StructuredData } from "@/components/layout/StructuredData";
@@ -66,7 +65,6 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
         </PanelProvider>
         <StructuredData lang={lang} />
         <VisitCounter />
-        <CardMotion />
       </body>
     </html>
   );

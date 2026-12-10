@@ -1,18 +1,29 @@
+"use client";
 /**
- * Geometric motif in the top right corner of every card (D-018). Very light: it only hints. The composition
- * comes from the card's id (lib/motif.ts). While the card is hovered each shape moves on its own path; on
- * touch screens, with no hover, they move while the card crosses the screen (--cross, set by CardMotion).
+ * Geometric motif in the top right corner of every card (D-018, D-034). Very light: it only hints.
+ * The server draws it from the card's id (lib/motif.ts); in the browser every visit draws new shapes from a
+ * random salt. At rest the shapes stay still; while the card is hovered each one travels its own path (shift,
+ * turn, grow, shrink) at its own pace. On touch screens they travel while the card scrolls across (D-037).
  */
-import type { CSSProperties } from "react";
+import { useSyncExternalStore } from "react";
 import { motifShapes, type MotifShape } from "@/lib/motif";
 import styles from "./Motif.module.css";
 
+/** One salt per page load: stable while the visitor stays, new on the next visit. */
+const SALT = Math.random().toString(36).slice(2, 10);
+const noop = () => () => {};
+
 /** `strength` multiplies the opacities, for the few places where the shapes are the picture (404). */
 export function Motif({ seed, className, strength = 1 }: { seed: string; className?: string; strength?: number }) {
+  const salt = useSyncExternalStore(
+    noop,
+    () => SALT,
+    () => "",
+  );
   return (
     <svg className={`${styles.motif} ${className ?? ""}`} viewBox="0 0 120 120" aria-hidden="true" focusable="false">
-      {motifShapes(seed).map((s, i) => (
-        <g key={i} className={styles.part} style={{ "--dx": `${s.dx}px`, "--dy": `${s.dy}px`, "--dr": `${s.dx}deg` } as CSSProperties}>
+      {motifShapes(salt ? `${seed}:${salt}` : seed).map((s, i) => (
+        <g key={i} className={styles.part}>
           {shape(s, strength)}
         </g>
       ))}

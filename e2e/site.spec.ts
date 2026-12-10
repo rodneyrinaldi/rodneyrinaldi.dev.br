@@ -16,6 +16,9 @@ const PAGES = [
 
 for (const path of PAGES) {
   test(`no accessibility violations: ${path}`, async ({ page }) => {
+    // The card shapes follow the scroll on touch screens (D-037); axe scrolls the whole page, which makes it
+    // very slow. The shapes are decorative, so the check runs with reduced motion.
+    await page.emulateMedia({ reducedMotion: "reduce" });
     const response = await page.goto(path);
     expect(response?.status()).toBe(200);
     const result = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
@@ -25,7 +28,7 @@ for (const path of PAGES) {
 
 test("both themes pass the contrast check", async ({ page }) => {
   for (const scheme of ["light", "dark"] as const) {
-    await page.emulateMedia({ colorScheme: scheme });
+    await page.emulateMedia({ colorScheme: scheme, reducedMotion: "reduce" });
     await page.goto("/");
     const result = await new AxeBuilder({ page }).withRules(["color-contrast"]).analyze();
     expect(result.violations.map((v) => `${scheme} ${v.id}`)).toEqual([]);

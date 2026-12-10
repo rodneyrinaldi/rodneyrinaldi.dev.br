@@ -14,7 +14,7 @@ export function ChallengeCard({ challenge, lang }: { challenge: Challenge; lang:
   const text = pick(challenge.text, lang);
   const ai = challenge.tag === "ai";
   return (
-    <a className={styles.card} href={pathOf(`challenge:${challenge.id}`, lang)} data-card>
+    <a className={styles.card} href={pathOf(`challenge:${challenge.id}`, lang)}>
       <Motif seed={challenge.id} className={styles.motif} />
       <span className={`${styles.tag} ${ai ? "" : styles.plain}`}>
         {ai && <Sparkles aria-hidden="true" />}
@@ -32,7 +32,7 @@ export function ChallengeCard({ challenge, lang }: { challenge: Challenge; lang:
 export function NoteCard({ note, lang }: { note: Note; lang: Locale }) {
   const text = pick(note.text, lang);
   return (
-    <a className={styles.card} href={pathOf(`note:${note.id}`, lang)} data-card>
+    <a className={styles.card} href={pathOf(`note:${note.id}`, lang)}>
       <Motif seed={note.id} className={styles.motif} />
       <span className={styles.tag}>
         <BookOpen aria-hidden="true" />
@@ -49,7 +49,7 @@ export function NoteCard({ note, lang }: { note: Note; lang: Locale }) {
 
 export function ProjectCard({ project, lang }: { project: Project; lang: Locale }) {
   return (
-    <a className={styles.card} href={project.url} target="_blank" rel="noopener" data-card data-no-panel>
+    <a className={styles.card} href={project.url} target="_blank" rel="noopener" data-no-panel>
       <Motif seed={project.host} className={styles.motif} />
       <b className={styles.host}>{project.host}</b>
       <span className={styles.chips}>
@@ -70,7 +70,7 @@ export function ProjectCard({ project, lang }: { project: Project; lang: Locale 
 export function ProfileCard({ profile, lang }: { profile: Profile; lang: Locale }) {
   const text = pick(profile.text, lang);
   return (
-    <li className={styles.profile} data-card>
+    <li className={styles.profile}>
       <Motif seed={`perfil-${profile.id}`} className={`${styles.motif} ${styles.motifSmall}`} />
       <b>{text.title}</b>
       <span>{text.text}</span>

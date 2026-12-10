@@ -1,11 +1,14 @@
 /**
  * Composition of the geometric motifs (D-018): two or three shapes of different kinds (organic blob,
  * circle, rounded square, triangle, ring), partly overlapping, each with its own transparency.
- * It comes from a seed (the card's id), so it never changes between visits, server and browser.
+ * It comes from a seed: the server uses the card's id (same picture without JavaScript and in the share
+ * images); the browser adds a random salt per visit, so every visit draws new shapes (D-034).
  * Used by the cards (components/Motif.tsx) and by the share images (app/og). Same algorithm as
  * rodneyrinaldi.adv.br, with the .dev.br accent as the fifth color.
  */
 export const MOTIF_COLORS = ["#8E9BA8", "#6E8CA0", "#B9BCC0", "#C5CAD1", "#9DB8CB"];
+/** Free space kept between a shape and the edge of its box, in box units. */
+const MARGIN = 8;
 const KINDS = ["blob", "circle", "square", "triangle", "ring"] as const;
 
 export type MotifShape = {
@@ -17,9 +20,6 @@ export type MotifShape = {
   r: number;
   opacity: number;
   rotate: number;
-  /** Own path while the card is hovered or crosses the screen. */
-  dx: number;
-  dy: number;
   /** SVG path for blob and triangle; empty for the others. */
   path: string;
 };
@@ -71,16 +71,17 @@ export function motifShapes(seed: string): MotifShape[] {
   return Array.from({ length: count }, (_, i) => {
     const kind = i === 0 ? "blob" : KINDS[(first + i * 2) % KINDS.length];
     const color = Math.floor(rnd() * MOTIF_COLORS.length);
-    const cx = r1(62 + rnd() * 26 - i * 8);
-    const cy = r1(40 + rnd() * 24 + i * 6);
-    const r = r1((i === 0 ? 30 : 16) + rnd() * 14);
+    const r = r1((i === 0 ? 22 : 12) + rnd() * 8);
+    // Whole shape inside the box (D-035): a blob reaches about 1.15 r, plus room for the hover path (D-037).
+    const lo = r * 1.15 + MARGIN;
+    const hi = 120 - lo;
+    const cx = r1(lo + (hi - lo) * (0.35 + rnd() * 0.65));
+    const cy = r1(lo + (hi - lo) * rnd() * 0.4);
     // Almost transparent (2.5% to 6%); a ring is only a line, so it gets a little more.
     const opacity = Math.round((0.025 + rnd() * 0.035 + (kind === "ring" ? 0.04 : 0)) * 1000) / 1000;
     const rotate = Math.round(rnd() * 90);
-    const dx = Math.round((rnd() * 2 - 1) * 10);
-    const dy = Math.round((rnd() * 2 - 1) * 8);
     const path = kind === "blob" ? blobPath(cx, cy, r, rnd) : kind === "triangle" ? trianglePath(cx, cy, r) : "";
-    return { kind, color, cx, cy, r, opacity, rotate, dx, dy, path };
+    return { kind, color, cx, cy, r, opacity, rotate, path };
   });
 }
 

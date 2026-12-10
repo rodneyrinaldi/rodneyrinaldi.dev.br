@@ -1,0 +1,45 @@
+{
+  "name": "rodneyrinaldi-dev-br",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Página profissional de Rodney Rinaldi como desenvolvedor: IA aplicada e desenvolvimento sob medida, em português, inglês e espanhol.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "npm run check:config && next build",
+    "start": "next start",
+    "check:config": "tsx scripts/check-config.ts",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "tsx --test tests/*.test.ts",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "e2e": "playwright test",
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm test && npm run build && npm run e2e"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@fontsource/jetbrains-mono": "5.3.1",
+    "@fontsource/manrope": "5.3.2",
+    "@fontsource/nunito-sans": "5.3.0",
+    "lucide-react": "1.81.0",
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "server-only": "0.0.1",
+    "sharp": "0.35.5"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.65.2",
+    "@types/node": "24.19.4",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.4.6",
+    "prettier": "3.10.2",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3"
+  }
+}

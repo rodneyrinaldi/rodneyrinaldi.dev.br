@@ -1,0 +1,227 @@
+/* 404 page (D-021): one block per language, the big "404" over the shapes, the closest pages, four ways in. */
+
+/* Only the block of the page language shows (<html lang>, set by the layout or by the global page). */
+.block {
+  display: none;
+}
+:root:lang(pt) .block[data-lang="pt"],
+:root:lang(en) .block[data-lang="en"],
+:root:lang(es) .block[data-lang="es"] {
+  display: block;
+}
+
+/* ---------- Bar and footer (global page only, which has no site header or footer) ---------- */
+.bar {
+  display: flex;
+  align-items: center;
+  min-height: 76px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s3);
+  color: var(--text);
+  text-decoration: none;
+}
+.brand > span + span {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+.brand b {
+  font: 700 var(--fs-body) / 1.2 var(--f-display);
+}
+.brand small {
+  font-size: var(--fs-tiny);
+  color: var(--text-soft);
+}
+.foot {
+  padding-top: var(--s6);
+  padding-bottom: var(--s6);
+  border-top: 1px solid var(--line);
+  font-size: var(--fs-small);
+  color: var(--text-soft);
+}
+
+/* ---------- Main ---------- */
+.main {
+  padding-top: var(--s7);
+  padding-bottom: var(--s8);
+}
+.hero {
+  position: relative;
+  padding: var(--s6) 0 var(--s7);
+  max-width: 760px;
+}
+:global(#conteudo) .main {
+  /* Under the fixed site header. */
+  padding-top: calc(var(--s8) + var(--s7));
+}
+
+/* The shapes are the picture here: the same motifs as the cards, much stronger, moving while hovered. */
+.shape {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+}
+.shapeA {
+  width: 340px;
+  height: 340px;
+  left: -60px;
+  top: -40px;
+}
+.shapeB {
+  width: 260px;
+  height: 260px;
+  left: 230px;
+  top: -10px;
+}
+.shapeC {
+  width: 200px;
+  height: 200px;
+  left: 120px;
+  top: 120px;
+}
+.hero > :not(.shape) {
+  position: relative;
+  z-index: 1;
+}
+
+.code {
+  margin: 0;
+  font: 700 clamp(7rem, 22vw, 13rem) / 0.9 var(--f-display);
+  letter-spacing: -0.05em;
+  color: var(--text);
+}
+.code span {
+  color: var(--warm);
+}
+.eyebrow {
+  margin: var(--s5) 0 var(--s2);
+  font-size: var(--fs-tiny);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--warm);
+}
+.title {
+  margin: 0 0 var(--s3);
+  font: 700 clamp(1.75rem, 4vw, 2.5rem) / 1.15 var(--f-display);
+}
+.lead {
+  margin: 0 0 var(--s5);
+  max-width: 560px;
+  font-size: var(--fs-lead);
+  color: var(--text-soft);
+}
+
+/* ---------- Closest pages ---------- */
+.closest,
+.start {
+  margin-top: var(--s7);
+}
+.closest h2,
+.start h2 {
+  margin: 0 0 var(--s4);
+  font: 700 var(--fs-body) / 1.3 var(--f-display);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--heading-accent);
+}
+.closest ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s3);
+}
+.closest a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  min-height: 48px;
+  padding: 0 var(--s4);
+  border-radius: var(--r-s);
+  border: 1px solid var(--heading-accent);
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 600;
+}
+.closest a:hover {
+  border-color: var(--warm);
+}
+.closest svg {
+  width: 18px;
+  height: 18px;
+  color: var(--warm);
+}
+
+/* ---------- Four ways in ---------- */
+.ways {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--s4);
+}
+.way {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  height: 100%;
+  padding: var(--s5) 72px var(--s5) var(--s5);
+  border-radius: var(--r-l);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+  overflow: hidden;
+  transition:
+    transform 0.3s var(--ease),
+    border-color 0.3s,
+    box-shadow 0.3s;
+}
+.way:hover {
+  transform: translateY(-3px);
+  border-color: var(--heading-accent);
+  box-shadow: var(--sh-1);
+}
+.wayMotif {
+  position: absolute;
+  right: -26px;
+  top: -26px;
+  width: 120px;
+  height: 120px;
+  pointer-events: none;
+}
+.wayIcon {
+  width: 26px;
+  height: 26px;
+  color: var(--warm);
+}
+.way b {
+  font: 700 var(--fs-body) / 1.3 var(--f-display);
+}
+.way span {
+  font-size: var(--fs-small);
+  color: var(--text-soft);
+}
+
+@media (max-width: 640px) {
+  .shapeA {
+    width: 240px;
+    height: 240px;
+  }
+  .shapeB {
+    width: 180px;
+    height: 180px;
+    left: 150px;
+  }
+  .shapeC {
+    display: none;
+  }
+}

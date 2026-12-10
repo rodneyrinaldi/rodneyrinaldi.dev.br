@@ -1,0 +1,130 @@
+/*
+ * Design tokens (D-013, D-022): the only place with colors, spacing, radii, shadows and type.
+ * Every theme color is one token with light-dark(light, dark). Without a saved choice the system decides
+ * (color-scheme: light dark); the theme button sets data-mode on <html>.
+ * Origin: the :root block of prototipo/index.html (approved, D-024).
+ */
+:root {
+  color-scheme: light dark;
+
+  /* family palette */
+  --c-petrol: #1f5c6b;
+  --c-terracotta: #d4956a;
+  --c-sand: #e9d8c4;
+  --c-sage: #8fa98f;
+  --c-teal: #3a8e9e;
+  --c-white: #ffffff;
+  --c-btn-ink: #1b1410;
+  --c-btn-hover: #e0a57c;
+
+  /* the .dev.br accent: signal (sea green) */
+  --signal: light-dark(#0a6b5d, #6fdcc4);
+  --signal-soft: light-dark(rgb(14 127 110 / 0.12), rgb(111 220 196 / 0.12));
+
+  /* surfaces and text */
+  --bg: light-dark(#fbfaf7, #081216);
+  --bg-glass: light-dark(rgb(251 250 247 / 0.92), rgb(8 18 22 / 0.92));
+  --bg-fade: light-dark(rgb(251 250 247 / 0.9), rgb(8 18 22 / 0.9));
+  --bg-clear: light-dark(rgb(251 250 247 / 0), rgb(8 18 22 / 0));
+  --bg-alt: light-dark(#f3efe8, #0c1a1f);
+  --surface: light-dark(#ffffff, #10232a);
+  --sheet: light-dark(rgb(255 255 255 / 0.97), rgb(16 35 42 / 0.97));
+  --veil: light-dark(rgb(28 42 48 / 0.3), rgb(3 8 10 / 0.6));
+  --text: light-dark(#1c2a30, #f2ede5);
+  --text-soft: light-dark(#4e5d63, #a9b8bb);
+  --line: light-dark(rgb(28 42 48 / 0.12), rgb(233 216 196 / 0.13));
+  --hover: light-dark(rgb(28 42 48 / 0.06), rgb(255 255 255 / 0.07));
+  --heading-accent: light-dark(#1f5c6b, #e9d8c4);
+  --warm: light-dark(#9a5a30, #d4956a);
+  --icon: var(--warm);
+  --error: light-dark(#b3261e, #f2a7a0);
+
+  /* opening scene */
+  --sky-top: light-dark(#f4e4d2, #061014);
+  --sky-bottom: light-dark(#fbf7f1, #0f2c34);
+  --scene-glow: light-dark(rgb(212 149 106 / 0.3), rgb(212 149 106 / 0.12));
+  --scene-node: light-dark(#1f5c6b, #e9d8c4);
+  --scene-edge: light-dark(rgb(31 92 107 / 0.28), rgb(233 216 196 / 0.17));
+  --scene-grid: light-dark(rgb(31 92 107 / 0.16), rgb(233 216 196 / 0.09));
+  --pointer-light: light-dark(rgb(14 127 110 / 0.14), rgb(111 220 196 / 0.11));
+
+  /* monthly support strip: petrol in both themes */
+  --strip-bg: light-dark(#1f5c6b, #0d2a31);
+  --strip-text: #f2ede5;
+  --strip-soft: light-dark(#d3e3e2, #a9b8bb);
+  --strip-card: rgb(255 255 255 / 0.07);
+  --strip-line: rgb(242 237 229 / 0.18);
+
+  /* geometric motifs of the cards (same order as MOTIF_COLORS in src/lib/motif.ts) */
+  --motif-1: #d4956a;
+  --motif-2: #3a8e9e;
+  --motif-3: #8fa98f;
+  --motif-4: #c9a27e;
+  --motif-5: light-dark(#1f5c6b, #6fdcc4);
+  --motif-boost: 1.6;
+
+  /* status page bars */
+  --bar: var(--signal);
+
+  /* spacing */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 48px;
+  --s8: 64px;
+  --s9: 96px;
+  --gutter: max(5vw, 16px);
+  --max: 1240px;
+  --band-pad: clamp(64px, 9vw, 120px);
+  --header-h: 68px;
+  --mobile-bar-h: 72px;
+  --touch: 44px;
+  --btn-h: 48px;
+
+  /* radii */
+  --r-xs: 6px;
+  --r-s: 12px;
+  --r-l: 18px;
+  --r-round: 50%;
+
+  /* shadows */
+  --sh-1: 0 4px 14px light-dark(rgb(28 42 48 / 0.1), rgb(0 0 0 / 0.3));
+  --sh-2: 0 16px 40px light-dark(rgb(28 42 48 / 0.14), rgb(0 0 0 / 0.45));
+
+  /* type */
+  --f-display: "Manrope", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  --f-text: "Nunito Sans", system-ui, "Segoe UI", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+  --fs-body: 17px;
+  --fs-small: 15px;
+  --fs-btn: 16px;
+  --fs-tiny: 13px;
+  --fs-lead: 19px;
+  --fs-h3: 20px;
+  --fs-h2: clamp(32px, 4.4vw, 52px);
+  --fs-h1: clamp(40px, 6.2vw, 80px);
+
+  /* motion */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+:root[data-mode="light"] {
+  color-scheme: light;
+}
+
+:root[data-mode="dark"] {
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-mode="dark"]) {
+    --motif-boost: 1;
+  }
+}
+
+:root[data-mode="light"] {
+  --motif-boost: 1;
+}

@@ -1,0 +1,62 @@
+.ways {
+  display: grid;
+  gap: var(--s3);
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.stacked {
+  grid-template-columns: 1fr;
+}
+
+@media (max-width: 860px) {
+  .ways {
+    grid-template-columns: 1fr;
+  }
+}
+
+.way {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--s4);
+  padding: var(--s4) var(--s5);
+  border: 1px solid var(--line);
+  border-radius: var(--r-l);
+  background: var(--surface);
+  text-decoration: none;
+  overflow: hidden;
+  transition: border-color 0.25s;
+}
+
+.way:hover {
+  border-color: var(--heading-accent);
+}
+
+.motif {
+  position: absolute;
+  right: calc(-1 * var(--s3));
+  top: calc(-1 * var(--s5));
+  width: 110px;
+  height: 110px;
+}
+
+.icon {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  color: var(--icon);
+  position: relative;
+}
+
+.way b {
+  display: block;
+  font-weight: 600;
+  position: relative;
+}
+
+.way small {
+  display: block;
+  color: var(--text-soft);
+  font: var(--fs-tiny) / 1.4 var(--f-mono);
+  position: relative;
+}

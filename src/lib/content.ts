@@ -1,0 +1,590 @@
+/**
+ * Content of the site, in the three languages (D-007, D-009): the challenges (AI first), the technical notes,
+ * the monthly support profiles and the projects. Texts of the approved prototype, provisional until the author
+ * reviews them against the current technology site (P-01).
+ */
+import type { Tr } from "./i18n";
+
+export type ChallengeTag = "ai" | "automation" | "integration" | "legacy" | "data" | "web" | "product";
+
+export type Challenge = {
+  id: string;
+  slug: Tr;
+  tag: ChallengeTag;
+  text: Tr<{ title: string; summary: string; stake: string; how: string; bring: readonly string[] }>;
+  /** Opens the estimator from the panel. */
+  estimator?: boolean;
+  /** Notes that explain the subject better. */
+  notes?: readonly string[];
+};
+
+export type Note = {
+  id: string;
+  slug: Tr;
+  tag: string;
+  challenge?: string;
+  text: Tr<{ title: string; summary: string; paragraphs: readonly string[] }>;
+};
+
+export type Profile = { id: string; text: Tr<{ title: string; text: string }> };
+
+export type Project = { id: string; host: string; url: string; tags: readonly string[]; text: Tr };
+
+export const TAG_LABEL: Record<ChallengeTag, Tr> = {
+  ai: ["IA", "AI", "IA"],
+  automation: ["automação", "automation", "automatización"],
+  integration: ["integração · MCP", "integration · MCP", "integración · MCP"],
+  legacy: ["legado", "legacy", "legado"],
+  data: ["dados", "data", "datos"],
+  web: ["web", "web", "web"],
+  product: ["produto", "product", "producto"],
+};
+
+export const challenges: readonly Challenge[] = [
+  {
+    id: "comecar-com-ia",
+    slug: ["comecar-com-ia", "getting-started-with-ai", "empezar-con-ia"],
+    tag: "ai",
+    notes: ["ia-que-cita-a-fonte"],
+    text: [
+      {
+        title: "Quero usar IA, mas não sei por onde começar",
+        summary: "Todo mundo fala de IA e você não sabe o que ela resolve no seu dia a dia.",
+        stake: "Gastar tempo e dinheiro com ferramentas que não encaixam no trabalho, ou ficar para trás enquanto os concorrentes aprendem.",
+        how: "Olho como o trabalho acontece hoje, separo as tarefas em que a IA ajuda de verdade e começo por uma, pequena e mensurável. Você vê funcionando antes de decidir ir adiante.",
+        bring: ["As três tarefas que mais tomam tempo da equipe", "Exemplos reais de documentos ou mensagens", "O que já foi tentado"],
+      },
+      {
+        title: "I want to use AI but don't know where to start",
+        summary: "Everyone talks about AI and you don't know what it solves in your day to day.",
+        stake: "Spending time and money on tools that don't fit the work, or falling behind while competitors learn.",
+        how: "I look at how the work happens today, separate the tasks where AI really helps and start with one, small and measurable. You see it working before deciding to go further.",
+        bring: ["The three tasks that take the most time from your team", "Real examples of documents or messages", "What has already been tried"],
+      },
+      {
+        title: "Quiero usar IA, pero no sé por dónde empezar",
+        summary: "Todos hablan de IA y usted no sabe qué resuelve en su día a día.",
+        stake: "Gastar tiempo y dinero en herramientas que no encajan en el trabajo, o quedarse atrás mientras la competencia aprende.",
+        how: "Miro cómo ocurre el trabajo hoy, separo las tareas en las que la IA ayuda de verdad y empiezo por una, pequeña y medible. Usted la ve funcionando antes de decidir avanzar.",
+        bring: ["Las tres tareas que más tiempo le quitan al equipo", "Ejemplos reales de documentos o mensajes", "Lo que ya se intentó"],
+      },
+    ],
+  },
+  {
+    id: "ia-sem-expor-dados",
+    slug: ["ia-sem-expor-dados", "ai-without-exposing-data", "ia-sin-exponer-datos"],
+    tag: "ai",
+    notes: ["o-que-nao-colar-numa-ia"],
+    text: [
+      {
+        title: "Usar IA sem expor dados da empresa",
+        summary: "A equipe já cola contratos e planilhas em ferramentas de IA, e ninguém sabe para onde isso vai.",
+        stake: "Dados de clientes fora de controle, risco perante a LGPD e sigilo profissional em jogo.",
+        how: "Defino quais ferramentas podem ser usadas e com quais dados, configuro contas corporativas que não treinam com os seus dados e, quando faz sentido, monto a solução dentro da sua própria infraestrutura. Regras simples, escritas, que a equipe consegue seguir.",
+        bring: ["A lista das ferramentas que a equipe usa", "Os tipos de dados que circulam", "Contratos ou políticas que já existem"],
+      },
+      {
+        title: "Using AI without exposing company data",
+        summary: "Your team already pastes contracts and spreadsheets into AI tools, and nobody knows where that goes.",
+        stake: "Client data out of control, privacy law risk and professional secrecy at stake.",
+        how: "I define which tools can be used and with which data, set up business accounts that don't train on your data and, when it makes sense, build the solution inside your own infrastructure. Simple written rules your team can follow.",
+        bring: ["The list of tools your team uses", "The kinds of data that circulate", "Contracts or policies that already exist"],
+      },
+      {
+        title: "Usar IA sin exponer los datos de la empresa",
+        summary: "Su equipo ya pega contratos y planillas en herramientas de IA, y nadie sabe adónde va eso.",
+        stake: "Datos de clientes fuera de control, riesgo frente a la ley de protección de datos y secreto profesional en juego.",
+        how: "Defino qué herramientas se pueden usar y con qué datos, configuro cuentas corporativas que no entrenan con sus datos y, cuando conviene, monto la solución dentro de su propia infraestructura. Reglas simples, por escrito, que el equipo puede seguir.",
+        bring: ["La lista de herramientas que usa el equipo", "Los tipos de datos que circulan", "Contratos o políticas que ya existen"],
+      },
+    ],
+  },
+  {
+    id: "atendimento-e-triagem",
+    slug: ["atendimento-e-triagem", "customer-service-and-triage", "atencion-y-clasificacion"],
+    tag: "ai",
+    text: [
+      {
+        title: "Atendimento e triagem que se repetem o dia inteiro",
+        summary: "As mesmas perguntas, os mesmos pedidos, a mesma triagem, todos os dias.",
+        stake: "Gente qualificada presa em tarefa repetitiva e cliente esperando resposta.",
+        how: "Construo um agente que responde o que é previsível, organiza o pedido e passa para uma pessoa quando precisa de julgamento. Ele usa só as informações que você autorizar e deixa registro do que fez.",
+        bring: ["Exemplos de mensagens recebidas", "As respostas que a equipe costuma dar", "Os canais (WhatsApp, e-mail, site)"],
+      },
+      {
+        title: "Customer service and triage that repeat all day",
+        summary: "The same questions, the same requests, the same triage, every day.",
+        stake: "Skilled people stuck on repetitive work and clients waiting for an answer.",
+        how: "I build an agent that answers what is predictable, organizes the request and hands it to a person when judgment is needed. It uses only the information you allow and keeps a record of what it did.",
+        bring: ["Examples of messages you receive", "The answers your team usually gives", "The channels (WhatsApp, email, website)"],
+      },
+      {
+        title: "Atención y clasificación que se repiten todo el día",
+        summary: "Las mismas preguntas, los mismos pedidos, la misma clasificación, todos los días.",
+        stake: "Personas calificadas atrapadas en tareas repetitivas y clientes esperando respuesta.",
+        how: "Construyo un agente que responde lo previsible, organiza el pedido y lo pasa a una persona cuando hace falta criterio. Usa solo la información que usted autorice y deja registro de lo que hizo.",
+        bring: ["Ejemplos de mensajes recibidos", "Las respuestas que suele dar el equipo", "Los canales (WhatsApp, correo, sitio web)"],
+      },
+    ],
+  },
+  {
+    id: "conhecimento-espalhado",
+    slug: ["conhecimento-espalhado", "scattered-knowledge", "conocimiento-disperso"],
+    tag: "ai",
+    notes: ["ia-que-cita-a-fonte"],
+    text: [
+      {
+        title: "Documentos e conhecimento espalhados",
+        summary: "A resposta existe, mas está num PDF, num e-mail antigo ou na cabeça de alguém.",
+        stake: "Retrabalho, respostas diferentes para a mesma pergunta e dependência de quem sabe onde está cada coisa.",
+        how: "Reúno as fontes, organizo e monto uma busca com IA que responde citando o documento de onde tirou a resposta. É o RAG, geração aumentada por recuperação: a IA consulta os seus documentos antes de responder, em vez de inventar.",
+        bring: ["Onde ficam os documentos hoje", "Quem pergunta o quê", "Exemplos de perguntas frequentes"],
+      },
+      {
+        title: "Documents and knowledge scattered everywhere",
+        summary: "The answer exists, but it is in a PDF, an old email or someone's head.",
+        stake: "Rework, different answers to the same question and dependence on whoever knows where things are.",
+        how: "I gather the sources, organize them and build an AI search that answers by citing the document it came from. This is RAG, retrieval-augmented generation: the AI checks your documents before answering, instead of making things up.",
+        bring: ["Where documents live today", "Who asks what", "Examples of frequent questions"],
+      },
+      {
+        title: "Documentos y conocimiento dispersos",
+        summary: "La respuesta existe, pero está en un PDF, en un correo antiguo o en la cabeza de alguien.",
+        stake: "Retrabajo, respuestas distintas para la misma pregunta y dependencia de quien sabe dónde está todo.",
+        how: "Reúno las fuentes, las organizo y monto una búsqueda con IA que responde citando el documento de donde sacó la respuesta. Es RAG, generación aumentada por recuperación: la IA consulta sus documentos antes de responder, en lugar de inventar.",
+        bring: ["Dónde están hoy los documentos", "Quién pregunta qué", "Ejemplos de preguntas frecuentes"],
+      },
+    ],
+  },
+  {
+    id: "processo-manual",
+    slug: ["processo-manual", "manual-work", "trabajo-manual"],
+    tag: "automation",
+    estimator: true,
+    notes: ["automatizar-sem-monstro"],
+    text: [
+      {
+        title: "Processo manual demais",
+        summary: "Copiar de um lugar, colar em outro, conferir, mandar por e-mail. Toda semana.",
+        stake: "Horas que somem, erros de digitação e um processo que para quando alguém sai de férias.",
+        how: "Mapeio o passo a passo, elimino o que não precisa existir e automatizo o resto, com IA onde há texto ou documento para ler. O estimador de automação ajuda a ver quanto tempo isso devolve.",
+        bring: ["O processo descrito do jeito que acontece, não do jeito que deveria", "As planilhas e os sistemas envolvidos"],
+      },
+      {
+        title: "Too much manual work",
+        summary: "Copy from one place, paste into another, check, send by email. Every week.",
+        stake: "Hours that disappear, typing errors and a process that stops when someone goes on vacation.",
+        how: "I map the steps, remove what doesn't need to exist and automate the rest, with AI wherever there is text or a document to read. The automation estimator helps you see how much time that gives back.",
+        bring: ["The process described the way it actually happens, not the way it should", "The spreadsheets and systems involved"],
+      },
+      {
+        title: "Demasiado trabajo manual",
+        summary: "Copiar de un lugar, pegar en otro, revisar, enviar por correo. Todas las semanas.",
+        stake: "Horas que desaparecen, errores de digitación y un proceso que se detiene cuando alguien sale de vacaciones.",
+        how: "Mapeo los pasos, elimino lo que no necesita existir y automatizo el resto, con IA donde hay texto o documentos que leer. El estimador de automatización ayuda a ver cuánto tiempo devuelve.",
+        bring: ["El proceso descrito como realmente ocurre, no como debería", "Las planillas y sistemas involucrados"],
+      },
+    ],
+  },
+  {
+    id: "sistemas-que-nao-conversam",
+    slug: ["sistemas-que-nao-conversam", "systems-that-dont-talk", "sistemas-que-no-se-comunican"],
+    tag: "integration",
+    notes: ["mcp-em-uma-pagina"],
+    text: [
+      {
+        title: "Sistemas que não conversam",
+        summary: "O financeiro não fala com o comercial, que não fala com o atendimento.",
+        stake: "Dados digitados duas vezes, números que não batem e decisões tomadas no escuro.",
+        how: "Ligo os sistemas pelas APIs que eles oferecem e, para a IA, uso o MCP, o protocolo que permite a um assistente consultar e agir nos seus sistemas com permissões definidas. Cada ligação fica registrada e tem um plano para quando falhar.",
+        bring: ["A lista dos sistemas e de quem os fornece", "O que precisa passar de um para outro"],
+      },
+      {
+        title: "Systems that don't talk to each other",
+        summary: "Finance doesn't talk to sales, which doesn't talk to support.",
+        stake: "Data typed twice, numbers that don't match and decisions made in the dark.",
+        how: "I connect the systems through the APIs they offer and, for AI, I use MCP, the protocol that lets an assistant query and act on your systems with defined permissions. Every connection is logged and has a plan for when it fails.",
+        bring: ["The list of systems and who provides them", "What needs to move from one to another"],
+      },
+      {
+        title: "Sistemas que no se comunican",
+        summary: "Finanzas no habla con ventas, que no habla con atención.",
+        stake: "Datos digitados dos veces, números que no cuadran y decisiones tomadas a ciegas.",
+        how: "Conecto los sistemas por las API que ofrecen y, para la IA, uso MCP, el protocolo que permite a un asistente consultar y actuar en sus sistemas con permisos definidos. Cada conexión queda registrada y tiene un plan para cuando falle.",
+        bring: ["La lista de sistemas y de quién los provee", "Lo que necesita pasar de uno a otro"],
+      },
+    ],
+  },
+  {
+    id: "sistema-antigo",
+    slug: ["sistema-antigo", "legacy-system", "sistema-antiguo"],
+    tag: "legacy",
+    text: [
+      {
+        title: "Sistema antigo travando o negócio",
+        summary: "Funciona, mas ninguém tem coragem de mexer, e cada mudança custa caro.",
+        stake: "Dependência de uma pessoa ou fornecedor, risco de parar e dificuldade de crescer.",
+        how: "Entendo o que o sistema faz de fato, protejo os dados e substituo por partes, sem trocar tudo de uma vez. O sistema velho continua rodando até o novo provar que dá conta.",
+        bring: ["Acesso ao sistema ou uma demonstração", "Quem usa e para quê", "O que mais incomoda hoje"],
+      },
+      {
+        title: "An old system holding the business back",
+        summary: "It works, but nobody dares to touch it, and every change is expensive.",
+        stake: "Dependence on one person or vendor, risk of downtime and trouble growing.",
+        how: "I understand what the system really does, protect the data and replace it piece by piece, without swapping everything at once. The old system keeps running until the new one proves it can cope.",
+        bring: ["Access to the system or a demo", "Who uses it and for what", "What bothers you most today"],
+      },
+      {
+        title: "Un sistema antiguo que frena el negocio",
+        summary: "Funciona, pero nadie se atreve a tocarlo y cada cambio cuesta caro.",
+        stake: "Dependencia de una persona o proveedor, riesgo de que se detenga y dificultad para crecer.",
+        how: "Entiendo lo que el sistema hace de verdad, protejo los datos y lo reemplazo por partes, sin cambiar todo de una vez. El sistema viejo sigue funcionando hasta que el nuevo demuestre que puede.",
+        bring: ["Acceso al sistema o una demostración", "Quién lo usa y para qué", "Lo que más molesta hoy"],
+      },
+    ],
+  },
+  {
+    id: "dados-sem-leitura",
+    slug: ["dados-sem-leitura", "unreadable-data", "datos-sin-lectura"],
+    tag: "data",
+    text: [
+      {
+        title: "Dados que ninguém consegue ler",
+        summary: "Os números existem em planilhas e sistemas, mas ninguém tem uma visão clara.",
+        stake: "Decidir no feeling quando a informação já está aí.",
+        how: "Junto as fontes, defino poucos indicadores que importam e monto painéis simples. Com IA, qualquer pessoa pode perguntar em linguagem comum e receber o número com a origem.",
+        bring: ["As perguntas que você gostaria de responder toda segunda-feira", "Onde estão os dados"],
+      },
+      {
+        title: "Data nobody can read",
+        summary: "The numbers exist in spreadsheets and systems, but nobody has a clear view.",
+        stake: "Deciding on gut feeling when the information is already there.",
+        how: "I bring the sources together, define a few indicators that matter and build simple dashboards. With AI, anyone can ask in plain language and get the number with its source.",
+        bring: ["The questions you would like answered every Monday", "Where the data is"],
+      },
+      {
+        title: "Datos que nadie logra leer",
+        summary: "Los números existen en planillas y sistemas, pero nadie tiene una visión clara.",
+        stake: "Decidir por intuición cuando la información ya está ahí.",
+        how: "Junto las fuentes, defino pocos indicadores que importan y armo tableros simples. Con IA, cualquiera puede preguntar en lenguaje común y recibir el número con su origen.",
+        bring: ["Las preguntas que le gustaría responder cada lunes", "Dónde están los datos"],
+      },
+    ],
+  },
+  {
+    id: "site-lento-ou-inseguro",
+    slug: ["site-lento-ou-inseguro", "slow-or-insecure-website", "sitio-lento-o-inseguro"],
+    tag: "web",
+    text: [
+      {
+        title: "Site lento, inseguro ou desatualizado",
+        summary: "O site demora, ninguém sabe atualizar e o navegador avisa que não é seguro.",
+        stake: "Cliente que desiste antes de ler, risco de invasão e imagem de empresa parada no tempo.",
+        how: "Reviso desempenho, segurança e privacidade, e reconstruo quando vale mais que remendar: rápido no celular, sem rastreadores desnecessários e fácil de manter.",
+        bring: ["O endereço do site", "Acesso à hospedagem e ao domínio", "O que o site precisa fazer"],
+      },
+      {
+        title: "A slow, insecure or outdated website",
+        summary: "The site is slow, nobody knows how to update it and the browser says it is not secure.",
+        stake: "Visitors who give up before reading, risk of intrusion and the image of a company stuck in time.",
+        how: "I review performance, security and privacy, and rebuild when that is worth more than patching: fast on mobile, without unnecessary trackers and easy to maintain.",
+        bring: ["The site address", "Access to hosting and domain", "What the site needs to do"],
+      },
+      {
+        title: "Un sitio lento, inseguro o desactualizado",
+        summary: "El sitio tarda, nadie sabe actualizarlo y el navegador avisa que no es seguro.",
+        stake: "Visitantes que se van antes de leer, riesgo de intrusión e imagen de empresa detenida en el tiempo.",
+        how: "Reviso rendimiento, seguridad y privacidad, y reconstruyo cuando vale más que remendar: rápido en el móvil, sin rastreadores innecesarios y fácil de mantener.",
+        bring: ["La dirección del sitio", "Acceso al alojamiento y al dominio", "Lo que el sitio necesita hacer"],
+      },
+    ],
+  },
+  {
+    id: "ideia-de-produto",
+    slug: ["ideia-de-produto", "product-idea", "idea-de-producto"],
+    tag: "product",
+    text: [
+      {
+        title: "Ideia de produto parada",
+        summary: "Você sabe o que quer construir, mas não sabe por onde começar nem quanto custa.",
+        stake: "A ideia envelhece, alguém faz antes ou o orçamento vai embora num projeto grande demais.",
+        how: "Recorto a menor versão que prova a ideia, construo em entregas curtas e coloco nas mãos de usuários reais cedo. Foi assim que nasceram o herdei, o enviar.app.br e o pesquisar.app.br.",
+        bring: ["A ideia em poucas linhas", "Para quem é", "O que já existe parecido"],
+      },
+      {
+        title: "A product idea that is stuck",
+        summary: "You know what you want to build, but not where to start or how much it costs.",
+        stake: "The idea gets old, someone else does it first or the budget goes into a project that is too big.",
+        how: "I cut the smallest version that proves the idea, build it in short deliveries and put it in the hands of real users early. That is how herdei, enviar.app.br and pesquisar.app.br were born.",
+        bring: ["The idea in a few lines", "Who it is for", "What similar things already exist"],
+      },
+      {
+        title: "Una idea de producto detenida",
+        summary: "Usted sabe lo que quiere construir, pero no por dónde empezar ni cuánto cuesta.",
+        stake: "La idea envejece, alguien la hace antes o el presupuesto se va en un proyecto demasiado grande.",
+        how: "Recorto la versión más pequeña que prueba la idea, la construyo en entregas cortas y la pongo pronto en manos de usuarios reales. Así nacieron herdei, enviar.app.br y pesquisar.app.br.",
+        bring: ["La idea en pocas líneas", "Para quién es", "Lo que ya existe parecido"],
+      },
+    ],
+  },
+];
+
+export const notes: readonly Note[] = [
+  {
+    id: "ia-que-cita-a-fonte",
+    slug: ["ia-que-cita-a-fonte", "ai-that-cites-its-source", "ia-que-cita-la-fuente"],
+    tag: "RAG",
+    challenge: "conhecimento-espalhado",
+    text: [
+      {
+        title: "IA que cita a fonte",
+        summary: "Por que uma resposta com a origem vale mais que uma resposta bonita.",
+        paragraphs: [
+          "Um assistente de IA comum responde com confiança mesmo quando não sabe. Para uma empresa, isso é perigoso: uma resposta errada sobre um contrato ou um procedimento interno pode custar caro.",
+          'Quando a IA consulta os seus documentos antes de responder e mostra de onde tirou cada informação, a pessoa confere em segundos. Se o documento não diz, a resposta certa é "não encontrei", e o sistema deve ser montado para dizer isso.',
+          "Na prática, eu peço três coisas a qualquer solução desse tipo: citar a fonte, recusar quando não há fonte e registrar as perguntas que ficaram sem resposta, porque elas mostram o que falta documentar.",
+        ],
+      },
+      {
+        title: "AI that cites its source",
+        summary: "Why an answer with its source is worth more than a polished one.",
+        paragraphs: [
+          "An ordinary AI assistant answers confidently even when it doesn't know. For a company that is dangerous: a wrong answer about a contract or an internal procedure can be expensive.",
+          "When the AI checks your documents before answering and shows where each piece of information came from, people can verify it in seconds. If the document doesn't say it, the right answer is \"I didn't find it\", and the system must be built to say so.",
+          "In practice, I ask three things of any solution like this: cite the source, refuse when there is no source, and log the questions that went unanswered, because they show what still needs to be documented.",
+        ],
+      },
+      {
+        title: "IA que cita la fuente",
+        summary: "Por qué una respuesta con su origen vale más que una respuesta bonita.",
+        paragraphs: [
+          "Un asistente de IA común responde con seguridad incluso cuando no sabe. Para una empresa eso es peligroso: una respuesta equivocada sobre un contrato o un procedimiento interno puede salir cara.",
+          'Cuando la IA consulta sus documentos antes de responder y muestra de dónde sacó cada dato, la persona lo verifica en segundos. Si el documento no lo dice, la respuesta correcta es "no lo encontré", y el sistema debe estar armado para decirlo.',
+          "En la práctica, le pido tres cosas a cualquier solución de este tipo: citar la fuente, negarse cuando no hay fuente y registrar las preguntas que quedaron sin respuesta, porque muestran lo que falta documentar.",
+        ],
+      },
+    ],
+  },
+  {
+    id: "o-que-nao-colar-numa-ia",
+    slug: ["o-que-nao-colar-numa-ia", "what-not-to-paste-into-ai", "que-no-pegar-en-una-ia"],
+    tag: "LGPD",
+    challenge: "ia-sem-expor-dados",
+    text: [
+      {
+        title: "O que não colar numa IA",
+        summary: "Uma lista curta para a equipe, que cabe numa folha.",
+        paragraphs: [
+          "Em ferramentas gratuitas ou em contas pessoais, não cole: dados de clientes que identifiquem alguém, documentos sob sigilo, senhas e chaves de acesso, dados de saúde e informações financeiras de terceiros.",
+          "Em contas corporativas bem configuradas o risco cai bastante, mas a regra continua: mande o mínimo necessário para a tarefa. Trocar nomes por iniciais já resolve boa parte dos casos.",
+          "O mais importante é a regra estar escrita e ser conhecida. Uma folha clara funciona melhor que uma política de vinte páginas que ninguém lê.",
+        ],
+      },
+      {
+        title: "What not to paste into an AI",
+        summary: "A short list for your team that fits on one page.",
+        paragraphs: [
+          "In free tools or personal accounts, do not paste: client data that identifies someone, confidential documents, passwords and access keys, health data and other people's financial information.",
+          "In well-configured business accounts the risk drops a lot, but the rule stays: send the minimum the task needs. Replacing names with initials already solves most cases.",
+          "What matters most is that the rule is written down and known. One clear page works better than a twenty-page policy nobody reads.",
+        ],
+      },
+      {
+        title: "Qué no pegar en una IA",
+        summary: "Una lista corta para el equipo, que cabe en una hoja.",
+        paragraphs: [
+          "En herramientas gratuitas o cuentas personales, no pegue: datos de clientes que identifiquen a alguien, documentos confidenciales, contraseñas y claves de acceso, datos de salud ni información financiera de terceros.",
+          "En cuentas corporativas bien configuradas el riesgo baja mucho, pero la regla sigue: envíe lo mínimo que la tarea necesita. Cambiar nombres por iniciales ya resuelve buena parte de los casos.",
+          "Lo más importante es que la regla esté escrita y sea conocida. Una hoja clara funciona mejor que una política de veinte páginas que nadie lee.",
+        ],
+      },
+    ],
+  },
+  {
+    id: "mcp-em-uma-pagina",
+    slug: ["mcp-em-uma-pagina", "mcp-on-one-page", "mcp-en-una-pagina"],
+    tag: "MCP",
+    challenge: "sistemas-que-nao-conversam",
+    text: [
+      {
+        title: "MCP em uma página",
+        summary: "Como um assistente de IA passa a consultar os seus sistemas, com permissão.",
+        paragraphs: [
+          "MCP (Model Context Protocol) é um padrão aberto para ligar assistentes de IA a sistemas: agenda, CRM, banco de dados, pasta de documentos. Em vez de copiar e colar, o assistente consulta direto, dentro dos limites que você definiu.",
+          "Cada ligação é um pequeno servidor que diz ao assistente o que ele pode ler e o que pode fazer. Ler a agenda é uma coisa; marcar um compromisso é outra, e pode exigir confirmação de uma pessoa.",
+          "O ganho é grande, e o cuidado também: permissões mínimas, registro de tudo o que foi feito e nada de chave de acesso exposta.",
+        ],
+      },
+      {
+        title: "MCP on one page",
+        summary: "How an AI assistant gets to query your systems, with permission.",
+        paragraphs: [
+          "MCP (Model Context Protocol) is an open standard for connecting AI assistants to systems: calendar, CRM, database, document folders. Instead of copying and pasting, the assistant queries them directly, within the limits you set.",
+          "Each connection is a small server that tells the assistant what it may read and what it may do. Reading the calendar is one thing; booking an appointment is another, and may require a person to confirm.",
+          "The gain is large, and so is the care required: minimum permissions, a record of everything that was done and no exposed access keys.",
+        ],
+      },
+      {
+        title: "MCP en una página",
+        summary: "Cómo un asistente de IA pasa a consultar sus sistemas, con permiso.",
+        paragraphs: [
+          "MCP (Model Context Protocol) es un estándar abierto para conectar asistentes de IA a sistemas: agenda, CRM, base de datos, carpeta de documentos. En lugar de copiar y pegar, el asistente consulta directamente, dentro de los límites que usted definió.",
+          "Cada conexión es un pequeño servidor que le dice al asistente qué puede leer y qué puede hacer. Leer la agenda es una cosa; agendar una cita es otra, y puede requerir la confirmación de una persona.",
+          "La ganancia es grande, y el cuidado también: permisos mínimos, registro de todo lo que se hizo y ninguna clave de acceso expuesta.",
+        ],
+      },
+    ],
+  },
+  {
+    id: "automatizar-sem-monstro",
+    slug: ["automatizar-sem-criar-um-monstro", "automating-without-building-a-monster", "automatizar-sin-crear-un-monstruo"],
+    tag: "automação",
+    challenge: "processo-manual",
+    text: [
+      {
+        title: "Automatizar sem criar um monstro",
+        summary: "Três regras para a automação não virar o próximo sistema legado.",
+        paragraphs: [
+          "Primeira regra: simplifique o processo antes de automatizar. Automatizar um passo que não precisava existir só o torna mais rápido e mais difícil de remover.",
+          "Segunda: cada automação tem um dono, um registro do que fez e um aviso quando falha. Automação silenciosa que quebra numa sexta-feira é pior que trabalho manual.",
+          "Terceira: documente em uma página o que ela faz e como desligar. Se só uma pessoa entende, você trocou um problema por outro.",
+        ],
+      },
+      {
+        title: "Automating without building a monster",
+        summary: "Three rules so automation doesn't become the next legacy system.",
+        paragraphs: [
+          "First rule: simplify the process before automating it. Automating a step that didn't need to exist only makes it faster and harder to remove.",
+          "Second: every automation has an owner, a record of what it did and an alert when it fails. Silent automation that breaks on a Friday is worse than manual work.",
+          "Third: document on one page what it does and how to turn it off. If only one person understands it, you have traded one problem for another.",
+        ],
+      },
+      {
+        title: "Automatizar sin crear un monstruo",
+        summary: "Tres reglas para que la automatización no se convierta en el próximo sistema heredado.",
+        paragraphs: [
+          "Primera regla: simplifique el proceso antes de automatizarlo. Automatizar un paso que no necesitaba existir solo lo vuelve más rápido y más difícil de eliminar.",
+          "Segunda: cada automatización tiene un responsable, un registro de lo que hizo y un aviso cuando falla. Una automatización silenciosa que se rompe un viernes es peor que el trabajo manual.",
+          "Tercera: documente en una página lo que hace y cómo apagarla. Si solo una persona la entiende, cambió un problema por otro.",
+        ],
+      },
+    ],
+  },
+];
+
+export const profiles: readonly Profile[] = [
+  {
+    id: "advocacia",
+    text: [
+      { title: "Escritórios de advocacia", text: "Prazos, documentos e sigilo, com IA usada com cuidado." },
+      { title: "Law firms", text: "Deadlines, documents and confidentiality, with AI used carefully." },
+      { title: "Despachos de abogados", text: "Plazos, documentos y secreto profesional, con IA usada con cuidado." },
+    ],
+  },
+  {
+    id: "saude",
+    text: [
+      { title: "Clínicas e consultórios", text: "Agenda, atendimento e dados de saúde protegidos." },
+      { title: "Clinics and practices", text: "Scheduling, patient service and protected health data." },
+      { title: "Clínicas y consultorios", text: "Agenda, atención y datos de salud protegidos." },
+    ],
+  },
+  {
+    id: "contabilidade",
+    text: [
+      { title: "Contabilidades", text: "Rotinas mensais repetitivas, prontas para automação." },
+      { title: "Accounting firms", text: "Repetitive monthly routines, ready for automation." },
+      { title: "Estudios contables", text: "Rutinas mensuales repetitivas, listas para automatizar." },
+    ],
+  },
+  {
+    id: "comercio",
+    text: [
+      { title: "Comércio e serviços", text: "Vendas, estoque e atendimento conversando entre si." },
+      { title: "Retail and services", text: "Sales, stock and service talking to each other." },
+      { title: "Comercio y servicios", text: "Ventas, inventario y atención comunicándose entre sí." },
+    ],
+  },
+  {
+    id: "startups",
+    text: [
+      { title: "Startups", text: "Decisões de arquitetura antes de contratar o time." },
+      { title: "Startups", text: "Architecture decisions before hiring the team." },
+      { title: "Startups", text: "Decisiones de arquitectura antes de contratar al equipo." },
+    ],
+  },
+  {
+    id: "terceiro-setor",
+    text: [
+      { title: "ONGs e associações", text: "Pouco orçamento, muito impacto, ferramentas certas." },
+      { title: "NGOs and associations", text: "Small budget, big impact, the right tools." },
+      { title: "ONG y asociaciones", text: "Poco presupuesto, mucho impacto, herramientas adecuadas." },
+    ],
+  },
+  {
+    id: "industria",
+    text: [
+      { title: "Pequena indústria", text: "Produção, pedidos e qualidade com dados confiáveis." },
+      { title: "Small manufacturers", text: "Production, orders and quality with reliable data." },
+      { title: "Pequeña industria", text: "Producción, pedidos y calidad con datos confiables." },
+    ],
+  },
+  {
+    id: "liberais",
+    text: [
+      { title: "Profissionais liberais", text: "Menos tempo em tarefa administrativa, mais no que só você faz." },
+      { title: "Independent professionals", text: "Less time on admin, more on what only you can do." },
+      { title: "Profesionales independientes", text: "Menos tiempo en tareas administrativas, más en lo que solo usted hace." },
+    ],
+  },
+];
+
+export const projects: readonly Project[] = [
+  {
+    id: "herdei",
+    host: "herdei.adv.br",
+    url: "https://herdei.adv.br",
+    tags: ["Next.js", "conteúdo", "sem rastreadores"],
+    text: [
+      "Explica inventário e herança em linguagem simples para quem acabou de perder alguém.",
+      "Explains probate and inheritance in plain language for people who have just lost someone.",
+      "Explica sucesiones y herencias en lenguaje simple para quien acaba de perder a alguien.",
+    ],
+  },
+  {
+    id: "enviar",
+    host: "enviar.app.br",
+    url: "https://enviar.app.br",
+    tags: ["Next.js", "OCI", "segurança"],
+    text: [
+      "Coleta segura e temporária de documentos para escritórios de advocacia, com link assinado e sem banco de dados.",
+      "Secure, temporary document collection for law firms, with signed links and no database.",
+      "Recolección segura y temporal de documentos para despachos de abogados, con enlace firmado y sin base de datos.",
+    ],
+  },
+  {
+    id: "pesquisar",
+    host: "pesquisar.app.br",
+    url: "https://pesquisar.app.br",
+    tags: ["dados para IA", "API", "motor próprio"],
+    text: [
+      "Documentos jurídicos oficiais obtidos nas fontes públicas, em texto limpo, com versões e o que mudou, para advogados e para sistemas.",
+      "Official legal documents fetched from public sources, as clean text, with versions and what changed, for lawyers and for systems.",
+      "Documentos jurídicos oficiales obtenidos de fuentes públicas, en texto limpio, con versiones y lo que cambió, para abogados y para sistemas.",
+    ],
+  },
+  {
+    id: "adv",
+    host: "rodneyrinaldi.adv.br",
+    url: "https://rodneyrinaldi.adv.br",
+    tags: ["3 idiomas", "privacidade", "acessibilidade"],
+    text: [
+      "Site profissional de advocacia em três idiomas, sem rastreadores, com um simulador que calcula no navegador.",
+      "A professional law practice site in three languages, with no trackers and a simulator that runs in the browser.",
+      "Sitio profesional de abogacía en tres idiomas, sin rastreadores, con un simulador que calcula en el navegador.",
+    ],
+  },
+];
+
+export const challengeById = (id: string) => challenges.find((c) => c.id === id);
+export const noteById = (id: string) => notes.find((n) => n.id === id);

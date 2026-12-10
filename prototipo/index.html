@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rodney Rinaldi · IA aplicada e desenvolvimento (protótipo v1)</title>
+<meta name="description" content="Protótipo do rodneyrinaldi.dev.br: inteligência artificial aplicada e desenvolvimento sob medida para pequenas e médias empresas e escritórios.">
+<script>
+/* tema e idioma antes de desenhar, para não piscar; ?mode= e ?lang= servem para capturas */
+{const r=document.documentElement;r.classList.add('js');let m=null,l=null;
+try{m=localStorage.getItem('rrdev-mode');l=localStorage.getItem('rrdev-lang')}catch(e){}
+const q=new URLSearchParams(location.search);m=q.get('mode')||m;l=q.get('lang')||l;
+if(m==='light'||m==='dark')r.dataset.mode=m;
+const n=(navigator.language||'pt').slice(0,2);r.dataset.lang=['pt','en','es'].includes(l)?l:(n==='en'||n==='es'?n:'pt');}
+</script>
+<style>
+/* =====================================================================================
+   rodneyrinaldi.dev.br · protótipo v1 (fase 2 do bootstrap)
+   VOICE   primeira pessoa, simples; detalhe técnico guardado nos painéis
+   IDEA    o problema primeiro, a tecnologia depois; tudo se abre por cima, sem tirar a pessoa do lugar
+   PICTURE malha de nós e conexões com sinais que percorrem a rede; horizonte quente da família .adv.br
+   TYPE    Manrope (títulos) + Nunito Sans (texto) + JetBrains Mono (detalhes de código)
+           Pilha final: @fontsource/manrope, @fontsource/nunito-sans, @fontsource/jetbrains-mono,
+           servidas pelo próprio domínio. No protótipo, só fontes do sistema.
+   O bloco :root abaixo é a origem do src/styles/tokens.css. Nenhuma cor, espaço, canto ou sombra fora dele.
+   ===================================================================================== */
+:root{
+  color-scheme:light dark;
+  /* paleta da família */
+  --c-pet:#1F5C6B;--c-ter:#D4956A;--c-areia:#E9D8C4;--c-sal:#8FA98F;--c-teal:#3A8E9E;
+  --c-ink-l:#1C2A30;--c-ink-d:#F2EDE5;--c-btn-ink:#1B1410;--c-btn-hover:#E0A57C;--c-white:#FFFFFF;
+  /* acento próprio do .dev.br: sinal (verde-água) */
+  --sig:light-dark(#0E7F6E,#6FDCC4);
+  --sig-soft:light-dark(rgba(14,127,110,.12),rgba(111,220,196,.12));
+  /* superfícies e texto */
+  --bg:light-dark(#FBFAF7,#081216);
+  --bg-rgb:light-dark(rgb(251 250 247 / .92),rgb(8 18 22 / .92));
+  --bg-fade:light-dark(rgb(251 250 247 / .9),rgb(8 18 22 / .9));
+  --bg-clear:light-dark(rgb(251 250 247 / 0),rgb(8 18 22 / 0));
+  --bg2:light-dark(#F3EFE8,#0C1A1F);
+  --panel:light-dark(#FFFFFF,#10232A);
+  --sheet:light-dark(rgb(255 255 255 / .97),rgb(16 35 42 / .97));
+  --ovl:light-dark(rgb(28 42 48 / .3),rgb(3 8 10 / .6));
+  --ink:light-dark(var(--c-ink-l),var(--c-ink-d));
+  --mute:light-dark(#4E5D63,#A9B8BB);
+  --line:light-dark(rgb(28 42 48 / .12),rgb(233 216 196 / .13));
+  --hov:light-dark(rgb(28 42 48 / .06),rgb(255 255 255 / .07));
+  --hi:light-dark(#1F5C6B,#E9D8C4);
+  --warm:light-dark(#B0683A,#D4956A);
+  --icn:var(--warm);
+  /* abertura */
+  --sky1:light-dark(#F4E4D2,#061014);
+  --sky2:light-dark(#FBF7F1,#0F2C34);
+  --glow:light-dark(rgb(212 149 106 / .45),rgb(212 149 106 / .22));
+  --node:light-dark(#1F5C6B,#E9D8C4);
+  --edge:light-dark(rgb(31 92 107 / .28),rgb(233 216 196 / .17));
+  --grid:light-dark(rgb(31 92 107 / .16),rgb(233 216 196 / .09));
+  --spot:light-dark(rgb(14 127 110 / .14),rgb(111 220 196 / .11));
+  /* faixa do acompanhamento */
+  --band-bg:light-dark(#1F5C6B,#0D2A31);
+  --band-ink:#F2EDE5;
+  --band-mute:light-dark(#D3E3E2,#A9B8BB);
+  --band-card:rgb(255 255 255 / .07);
+  --band-line:rgb(242 237 229 / .18);
+  /* figuras geométricas dos cartões */
+  --m1:#D4956A;--m2:#3A8E9E;--m3:#8FA98F;--m4:#C9A27E;--m5:light-dark(#1F5C6B,#6FDCC4);
+  --mk:1.4;
+  /* espaços */
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px;--s9:96px;
+  --gut:max(5vw,16px);--max:1240px;--band-pad:clamp(64px,9vw,120px);
+  /* cantos */
+  --r-xs:6px;--r-s:12px;--r-l:18px;--r-round:50%;
+  /* sombras */
+  --sh-1:0 4px 14px light-dark(rgb(28 42 48 / .1),rgb(0 0 0 / .3));
+  --sh-2:0 16px 40px light-dark(rgb(28 42 48 / .14),rgb(0 0 0 / .45));
+  /* tipografia */
+  --f-disp:"Manrope",ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+  --f-text:"Nunito Sans",system-ui,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,"Cascadia Code",Consolas,monospace;
+  /* movimento */
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+:root[data-mode=light]{color-scheme:light}
+:root[data-mode=dark]{color-scheme:dark}
+
+/* base */
+*{box-sizing:border-box;min-width:0}
+html{scrollbar-gutter:stable;-webkit-text-size-adjust:100%}
+html.lock{overflow:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--f-text);overflow-x:clip}
+a{color:inherit}
+svg{max-width:100%}
+h1,h2,h3,h4{font-family:var(--f-disp);letter-spacing:-.02em;line-height:1.1;margin:0;text-wrap:balance}
+h2{font-weight:300;font-size:clamp(32px,4.4vw,52px)}
+h3{font-weight:600;font-size:20px;line-height:1.25}
+p{margin:0 0 1em}
+.wrap{max-width:var(--max);margin:0 auto}
+.band{padding:var(--band-pad) var(--gut);scroll-margin-top:var(--s7)}
+.alt{background:var(--bg2)}
+.eyebrow{display:inline-flex;align-items:center;gap:var(--s2);font:500 13px/1 var(--f-mono);letter-spacing:.04em;color:var(--sig);margin-bottom:var(--s4)}
+.eyebrow::before{content:"";width:var(--s5);height:1px;background:currentColor}
+.lead{font-size:19px;color:var(--mute);max-width:60ch;margin-top:var(--s4)}
+.head{margin-bottom:var(--s7)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:var(--r-s);font:600 16px/1 var(--f-text);text-decoration:none;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;transition:background .25s,border-color .25s}
+.btn:hover{border-color:var(--hi)}
+.btn.main{background:var(--c-ter);border-color:var(--c-ter);color:var(--c-btn-ink)}
+.btn.main:hover{background:var(--c-btn-hover)}
+.ico{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:2px solid var(--sig);outline-offset:3px}
+[tabindex="-1"]:focus{outline:none}
+.note{font-size:14px;color:var(--mute);margin:0}
+.mono{font-family:var(--f-mono);font-size:13px}
+.protonote{display:inline-block;margin-top:var(--s4);padding:var(--s1) var(--s2);border:1px dashed var(--warm);border-radius:var(--r-xs);font:12px/1.4 var(--f-mono);color:var(--warm)}
+.ptonly{display:block}
+[data-lang=pt] .ptonly{display:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* cabeçalho */
+.top{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:var(--s3);padding:var(--s3) max(var(--gut),calc((100% - var(--max)) / 2));background:linear-gradient(180deg,var(--bg-fade),var(--bg-clear));transition:background .3s,box-shadow .3s}
+.top.solid{background:var(--bg-rgb);backdrop-filter:blur(14px);box-shadow:var(--sh-1)}
+.brand{display:flex;align-items:center;gap:var(--s3);text-decoration:none;margin-right:auto}
+.mark{position:relative;width:40px;height:40px;border-radius:var(--r-round);background:var(--c-pet);display:grid;place-items:center;font:700 18px/1 var(--f-disp);color:var(--c-white);box-shadow:var(--sh-1);flex:none}
+.mark i{position:absolute;right:7px;bottom:11px;width:2px;height:10px;background:var(--c-areia);border-radius:1px}
+.brand b{display:block;font:600 16px/1.15 var(--f-disp)}
+.brand small{display:block;font-size:13px;color:var(--mute)}
+.nav{display:flex;gap:2px}
+.nav a{display:flex;align-items:center;gap:var(--s2);min-height:44px;padding:0 var(--s3);border-radius:var(--r-s);text-decoration:none;font-size:15px;font-weight:600;transition:background .2s}
+.nav a:hover,.pref:hover{background:var(--hov)}
+.nav a.cta{border:1px solid var(--line)}
+.nav .ico,.pref .ico{width:18px;height:18px;color:var(--icn)}
+.prefs{display:flex;align-items:center;gap:var(--s1);padding-left:var(--s3);margin-left:var(--s1);border-left:1px solid var(--line)}
+.pref{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:44px;padding:0 var(--s2);border-radius:var(--r-s);border:0;background:transparent;color:var(--ink);font:700 13px/1 var(--f-text);cursor:pointer}
+.langs{display:flex;border:1px solid var(--line);border-radius:var(--r-s);padding:2px}
+.langs button{min-width:40px;min-height:40px;border:0;border-radius:10px;background:transparent;color:var(--mute);font:600 12px/1 var(--f-mono);cursor:pointer}
+.langs button[aria-pressed=true]{background:var(--sig-soft);color:var(--ink)}
+.themebtn .i-sun{display:none}
+[data-eff=light] .themebtn .i-sun{display:block}
+[data-eff=light] .themebtn .i-moon{display:none}
+@media(max-width:1180px){.brand small{display:none}.nav .opt{display:none}}
+
+/* barra do celular */
+.mbar{display:none}
+@media(max-width:860px){
+  .top .nav,.top .prefs{display:none}
+  body{padding-bottom:72px}
+  .mbar{display:block;position:fixed;inset:auto 0 0;z-index:21;background:var(--bg-rgb);backdrop-filter:blur(14px);border-top:1px solid var(--line);box-shadow:var(--sh-2);padding-bottom:env(safe-area-inset-bottom)}
+  .mrow{display:flex;align-items:stretch;justify-content:space-around;gap:var(--s1);padding:var(--s1) var(--s2)}
+  .mrow a,.mrow button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:56px;border:0;background:transparent;color:var(--ink);font:600 12px/1 var(--f-text);text-decoration:none;border-radius:var(--r-s);cursor:pointer}
+  .mrow .ico{color:var(--icn)}
+  .mrow .mark{width:36px;height:36px;font-size:16px}
+  .mmore{border-bottom:1px solid var(--line);padding:var(--s2) var(--s2) var(--s1)}
+  .mmore[hidden]{display:none}
+  .mmore .mrow{flex-wrap:wrap}
+  .mmore .mrow a{flex:1 1 30%}
+  .mprefs{display:flex;justify-content:space-between;align-items:center;gap:var(--s2);padding:var(--s2) var(--s2) var(--s1)}
+}
+
+/* abertura */
+.hero{position:relative;min-height:min(100svh,960px);display:grid;align-items:end;overflow:hidden;isolation:isolate;background:linear-gradient(180deg,var(--sky1),var(--sky2) 70%,var(--bg))}
+.scene{position:absolute;inset:0;z-index:-2;width:100%;height:100%}
+.scene .ly{transition:transform .6s var(--ease);will-change:transform}
+.ly1{transform:translate3d(calc(var(--mx,0) * -6px),calc(var(--my,0) * -4px + var(--sy,0) * 40px),0)}
+.ly2{transform:translate3d(calc(var(--mx,0) * -16px),calc(var(--my,0) * -10px + var(--sy,0) * 90px),0)}
+.ly3{transform:translate3d(calc(var(--mx,0) * -30px),calc(var(--my,0) * -18px + var(--sy,0) * 150px),0)}
+.scene .gridpt{fill:var(--grid)}
+.scene .e{stroke:var(--edge);stroke-width:1}
+.scene .n{fill:var(--node)}
+.scene .nf{fill:var(--bg);stroke:var(--sig);stroke-width:2}
+.scene .pulse{fill:var(--sig)}
+.scene .halo{fill:var(--sig);opacity:.15}
+.scene .glow{fill:var(--glow)}
+.spot{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(520px circle at var(--px,72%) var(--py,42%),var(--spot),transparent 65%)}
+.veil{position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,var(--sky2) 0%,transparent 62%)}
+.hero-in{padding:140px var(--gut) clamp(56px,8vw,104px);max-width:calc(var(--max) + 2 * var(--gut));width:100%;margin:0 auto}
+.hero h1{font-weight:300;font-size:clamp(40px,6.2vw,80px);max-width:13ch;margin-bottom:var(--s5)}
+.hero h1 strong{font-weight:600;color:var(--hi)}
+.hero .lead{color:var(--ink);opacity:.86;margin-bottom:var(--s6)}
+.acts{display:flex;flex-wrap:wrap;gap:var(--s3);margin-bottom:var(--s5)}
+@media(max-width:860px){.veil{background:linear-gradient(0deg,var(--sky2) 30%,transparent 85%)}.hero{align-items:end}.hero-in{padding-top:min(48svh,420px)}}
+
+/* cartões */
+.grid{display:grid;gap:var(--s4);grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.card{position:relative;display:flex;flex-direction:column;padding:var(--s5);border:1px solid var(--line);border-radius:var(--r-l);background:var(--panel);overflow:hidden;transition:border-color .3s,transform .3s var(--ease),box-shadow .3s}
+.card:hover{border-color:var(--hi);transform:translateY(-2px);box-shadow:var(--sh-2)}
+.card .motif{position:absolute;top:-12px;right:-12px;width:170px;height:170px;pointer-events:none}
+.ms{transform-box:fill-box;transform-origin:center;transition:transform 1.1s var(--ease);transform:translate(calc(var(--cross,0) * var(--dx)),calc(var(--cross,0) * var(--dy))) rotate(calc(var(--cross,0) * var(--dr)))}
+.card:hover .ms{--cross:1}
+.tag{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;padding:var(--s1) var(--s2);margin-bottom:var(--s4);border-radius:var(--r-xs);background:var(--sig-soft);color:var(--sig);font:600 12px/1.2 var(--f-mono)}
+.tag.plain{background:transparent;border:1px solid var(--line);color:var(--mute)}
+.card h3{margin-bottom:var(--s3);max-width:22ch;position:relative}
+.card p{color:var(--mute);font-size:16px;position:relative}
+.card .go{margin-top:auto;display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:15px;color:var(--warm);text-decoration:none;position:relative}
+.card .go::after{content:"";position:absolute;inset:-999px}
+.card .go .ico{width:18px;height:18px;transition:transform .3s}
+.card:hover .go .ico{transform:translateX(4px)}
+.detail{margin-top:var(--s4);padding-top:var(--s4);border-top:1px solid var(--line);font-size:16px}
+.js .card .detail,.js .src{display:none}
+.detail h4{font:600 13px/1.3 var(--f-mono);color:var(--sig);margin:var(--s5) 0 var(--s2);letter-spacing:.02em}
+.detail h4:first-child{margin-top:0}
+
+/* como eu trabalho */
+.steps{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s6);list-style:none;margin:0;padding:0}
+.rail{position:absolute;left:14px;right:14px;top:13px;height:2px;background:var(--line)}
+.rail i{position:absolute;inset:0 auto 0 0;width:calc(var(--prog,0) * 100%);background:linear-gradient(90deg,var(--c-teal),var(--sig))}
+.step{position:relative;padding-top:var(--s7)}
+.step::before{content:"";position:absolute;top:6px;left:0;width:16px;height:16px;border-radius:var(--r-round);background:var(--bg2);border:2px solid var(--line);transition:background .4s,border-color .4s,box-shadow .4s}
+.step.on::before{background:var(--sig);border-color:var(--sig);box-shadow:0 0 0 6px var(--sig-soft)}
+.step .num{font:500 13px/1 var(--f-mono);color:var(--mute);margin-bottom:var(--s2);display:block}
+.step h3{margin-bottom:var(--s3)}
+.step p{color:var(--mute);font-size:16px}
+@media(max-width:860px){
+  .steps{grid-template-columns:1fr;gap:var(--s5);padding-left:var(--s7)}
+  .rail{left:13px;right:auto;top:8px;bottom:8px;width:2px;height:auto}
+  .rail i{inset:0 0 auto 0;width:auto;height:calc(var(--prog,0) * 100%);background:linear-gradient(180deg,var(--c-teal),var(--sig))}
+  .step{padding-top:0}
+  .step::before{left:calc(-1 * var(--s7) + 6px);top:4px}
+}
+
+/* ponta a ponta */
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,6vw,96px);align-items:center}
+@media(max-width:860px){.split{grid-template-columns:1fr}}
+.checks{list-style:none;padding:0;margin:var(--s5) 0 0;display:grid;gap:var(--s3)}
+.checks li{display:flex;gap:var(--s3);align-items:flex-start}
+.checks .ico{color:var(--sig);margin-top:3px}
+.orbit{aspect-ratio:1;max-width:480px;width:100%;justify-self:center}
+.orbit svg{width:100%;height:100%;overflow:visible}
+.orbit .ring{fill:none;stroke:var(--line);stroke-width:1.5}
+.orbit .ring.ext{stroke-dasharray:3 7}
+.orbit .core{fill:var(--sig-soft);stroke:var(--sig);stroke-width:1.5}
+.orbit .core-t{font:600 19px var(--f-disp);fill:var(--ink)}
+.orbit .nd{fill:var(--panel);stroke:var(--warm);stroke-width:2}
+.orbit .nd.ext{stroke:var(--mute);stroke-dasharray:2 3}
+.orbit .lb{font:600 15px var(--f-text);fill:var(--ink)}
+.orbit .sat{fill:var(--sig)}
+.orbit .spoke{stroke:var(--line);stroke-width:1}
+
+/* faixa do acompanhamento mensal */
+.strip{background:var(--band-bg);color:var(--band-ink)}
+.strip .eyebrow{color:var(--c-areia)}
+.strip .lead{color:var(--band-mute)}
+.strip .checks .ico{color:var(--c-ter)}
+.profiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:var(--s3);margin-top:var(--s7)}
+.prof{position:relative;padding:var(--s4) var(--s5);border-radius:var(--r-l);background:var(--band-card);border:1px solid var(--band-line);overflow:hidden}
+.prof b{display:block;font:600 16px/1.3 var(--f-disp);margin-bottom:var(--s1)}
+.prof span{font-size:15px;color:var(--band-mute)}
+.strip h3{font:500 13px/1 var(--f-mono);letter-spacing:.04em;color:var(--c-areia);margin-top:var(--s7)}
+
+/* casos */
+.case .host{font:600 15px/1.2 var(--f-mono);color:var(--hi);margin-bottom:var(--s3);position:relative}
+.case .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 var(--s4);position:relative}
+
+/* estimador */
+.tool{display:grid;grid-template-columns:1.1fr .9fr;gap:var(--s5);align-items:stretch}
+@media(max-width:860px){.tool{grid-template-columns:1fr}}
+.fields{display:grid;gap:var(--s4);padding:var(--s5);border:1px solid var(--line);border-radius:var(--r-l);background:var(--panel)}
+.field{display:grid;grid-template-columns:1fr 132px;align-items:center;gap:var(--s3)}
+.field label{font-weight:600;font-size:16px}
+.field input[type=number]{width:100%;min-height:48px;padding:0 var(--s3);border:1px solid var(--line);border-radius:var(--r-s);background:var(--bg);color:var(--ink);font:500 17px/1 var(--f-mono);text-align:right}
+.field.range{grid-template-columns:1fr}
+.rangeline{display:flex;align-items:center;gap:var(--s3)}
+.rangeline input{flex:1;accent-color:var(--sig);min-height:44px}
+.rangeline output{font:600 17px/1 var(--f-mono);min-width:56px;text-align:right}
+.result{display:grid;gap:var(--s3);padding:var(--s5);border-radius:var(--r-l);background:var(--sig-soft);border:1px solid var(--line)}
+.big{display:grid;gap:2px}
+.big b{font:300 clamp(36px,4.6vw,56px)/1 var(--f-disp);letter-spacing:-.03em}
+.big span{color:var(--mute);font-size:15px}
+.result .btn{justify-self:start;margin-top:auto}
+
+/* quem sou */
+.facts{list-style:none;margin:var(--s5) 0 0;padding:0;display:grid;gap:var(--s2)}
+.facts li{font:13px/1.5 var(--f-mono);color:var(--mute)}
+.facts li::before{content:"> ";color:var(--sig)}
+.portrait{aspect-ratio:4/5;max-width:380px;width:100%;justify-self:center;border-radius:var(--r-l);background:linear-gradient(160deg,var(--c-pet),var(--bg2));display:grid;place-items:center;border:1px solid var(--line);overflow:hidden}
+.portrait span{font:700 120px/1 var(--f-disp);color:var(--c-areia);opacity:.85}
+
+/* contato */
+.chans{display:grid;gap:var(--s3);margin-top:var(--s5)}
+.chan{display:flex;align-items:center;gap:var(--s4);padding:var(--s4) var(--s5);border:1px solid var(--line);border-radius:var(--r-l);text-decoration:none;background:var(--panel);transition:border-color .25s}
+.chan:hover{border-color:var(--hi)}
+.chan .ico{color:var(--icn);width:24px;height:24px}
+.chan b{display:block;font-weight:600}
+.chan small{display:block;color:var(--mute);font:13px/1.4 var(--f-mono)}
+form{display:grid;gap:var(--s4);padding:var(--s5);border:1px solid var(--line);border-radius:var(--r-l);background:var(--panel)}
+form label{display:grid;gap:6px;font-weight:600;font-size:15px}
+form input,form textarea{width:100%;min-height:48px;padding:var(--s3);border:1px solid var(--line);border-radius:var(--r-s);background:var(--bg);color:var(--ink);font:16px/1.5 var(--f-text)}
+form textarea{min-height:140px;resize:vertical}
+.status{font-size:15px;color:var(--sig);margin:0}
+.status[hidden]{display:none}
+
+/* rodapé */
+footer{padding:var(--s8) var(--gut) var(--s7);border-top:1px solid var(--line);background:var(--bg2)}
+.foot{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:var(--s6)}
+@media(max-width:760px){.foot{grid-template-columns:1fr}}
+.foot h4{font:500 13px/1 var(--f-mono);color:var(--sig);margin-bottom:var(--s3)}
+.foot ul{list-style:none;padding:0;margin:0;display:grid;gap:var(--s2)}
+.foot a{text-decoration:none;color:var(--mute)}
+.foot a:hover{color:var(--ink);text-decoration:underline}
+.foot .slogan{font:300 22px/1.3 var(--f-disp);margin:var(--s4) 0}
+.legal{margin-top:var(--s7);padding-top:var(--s4);border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s3)}
+
+/* painéis */
+.ovl{position:fixed;inset:0;z-index:40;background:var(--ovl);opacity:0;transition:opacity .3s}
+.sheet{position:fixed;z-index:41;top:var(--s4);bottom:var(--s4);right:var(--s4);width:min(720px,calc(100% - 2 * var(--s4)));display:flex;flex-direction:column;background:var(--sheet);backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:var(--r-l);box-shadow:var(--sh-2);transform:translateX(24px);opacity:0;transition:transform .35s var(--ease),opacity .35s}
+.sheet.on{transform:none;opacity:1}
+.ovl.on{opacity:1}
+.ovl[hidden],.sheet[hidden]{display:none}
+.sheet-top{display:flex;align-items:center;gap:var(--s2);padding:var(--s2) var(--s3);border-bottom:1px solid var(--line)}
+.crumb{flex:1;display:flex;flex-wrap:wrap;gap:6px;font:12px/1.3 var(--f-mono);color:var(--mute);overflow:hidden}
+.crumb span+span::before{content:"/ ";color:var(--line)}
+.sheet-body{flex:1;overflow:auto;padding:var(--s6) clamp(20px,5vw,48px);overscroll-behavior:contain}
+.sheet-body h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:var(--s4);max-width:22ch}
+.sheet-body .sum{font-size:18px;color:var(--mute)}
+.sheet-body .detail{border-top:0;padding-top:0;margin-top:var(--s5);font-size:17px}
+.sheet-body .btn{margin-top:var(--s5)}
+.sheet-nav{display:flex;justify-content:space-between;gap:var(--s3);padding:var(--s3);border-top:1px solid var(--line)}
+.sheet-nav a{display:flex;align-items:center;gap:var(--s2);min-height:44px;max-width:48%;padding:0 var(--s3);border-radius:var(--r-s);text-decoration:none;font-size:14px;font-weight:600}
+.sheet-nav a:hover{background:var(--hov)}
+.sheet-nav a span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sheet-nav a[hidden]{visibility:hidden;display:flex}
+.sheet-nav .nx{margin-left:auto;text-align:right}
+@media(max-width:600px){.sheet{inset:var(--s2) 0 0;width:100%;border-radius:var(--r-l) var(--r-l) 0 0;transform:translateY(24px)}}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+  .ly1,.ly2,.ly3,.ms{transform:none!important}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></symbol>
+  <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></symbol>
+  <symbol id="i-calc" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M16 14v4M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M8 18h.01M12 18h.01"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.7 1.8 1.8.7-1.8.7L19 20l-.7-1.8-1.8-.7 1.8-.7z"/></symbol>
+</svg>
+
+<div id="page">
+<header class="top" id="top">
+  <a class="brand" href="#inicio">
+    <span class="mark" aria-hidden="true">rr<i></i></span>
+    <span><b>Rodney Rinaldi</b><small data-t="brandSub">IA aplicada e desenvolvimento</small></span>
+  </a>
+  <nav class="nav" aria-label="Principal" data-tl="navL">
+    <a href="#desafios"><svg class="ico"><use href="#i-grid"/></svg><span data-t="nDes">Desafios</span></a>
+    <a href="#como" class="opt"><svg class="ico"><use href="#i-route"/></svg><span data-t="nComo">Como trabalho</span></a>
+    <a href="#casos"><svg class="ico"><use href="#i-box"/></svg><span data-t="nCasos">Casos</span></a>
+    <a href="#ferramenta" class="opt"><svg class="ico"><use href="#i-calc"/></svg><span data-t="nFerr">Estimador</span></a>
+    <a href="#quem"><svg class="ico"><use href="#i-user"/></svg><span data-t="nQuem">Quem sou</span></a>
+    <a href="#ajuda" class="cta"><svg class="ico"><use href="#i-chat"/></svg><span data-t="nAjuda">Fale comigo</span></a>
+  </nav>
+  <div class="prefs">
+    <button class="pref themebtn" type="button" aria-label="Alternar tema" data-tl="themeL"><svg class="ico i-moon"><use href="#i-moon"/></svg><svg class="ico i-sun"><use href="#i-sun"/></svg></button>
+    <div class="langs" role="group" aria-label="Idioma" data-tl="langL"><button type="button" data-setlang="pt">PT</button><button type="button" data-setlang="en">EN</button><button type="button" data-setlang="es">ES</button></div>
+  </div>
+</header>
+
+<main id="inicio" tabindex="-1">
+<section class="hero" id="hero">
+  <svg class="scene" id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs><radialGradient id="g-glow"><stop offset="0" stop-color="var(--c-ter)" stop-opacity=".55"/><stop offset="1" stop-color="var(--c-ter)" stop-opacity="0"/></radialGradient></defs>
+    <ellipse cx="1180" cy="960" rx="760" ry="420" fill="url(#g-glow)" opacity=".5"/>
+    <g class="ly ly1" id="ly1"></g><g class="ly ly2" id="ly2"></g><g class="ly ly3" id="ly3"></g>
+  </svg>
+  <div class="spot" aria-hidden="true"></div>
+  <div class="veil" aria-hidden="true"></div>
+  <div class="hero-in">
+    <p class="eyebrow" data-t="heroEy">IA aplicada · desenvolvimento sob medida</p>
+    <h1 data-t="heroH">Do problema ao <strong>sistema funcionando.</strong></h1>
+    <p class="lead" data-t="heroP">Ajudo pequenas e médias empresas e escritórios a usar inteligência artificial onde ela de fato resolve, e construo o software em volta dela. Eu entendo o seu problema, explico as opções e você decide.</p>
+    <div class="acts">
+      <a class="btn main" href="#desafios"><span data-t="heroB1">Qual é o seu desafio?</span><svg class="ico"><use href="#i-arrow"/></svg></a>
+      <a class="btn" href="#ajuda"><svg class="ico"><use href="#i-chat"/></svg><span data-t="nAjuda">Fale comigo</span></a>
+    </div>
+    <p class="note" data-t="heroN">Uma pessoa responde por tudo, do diagnóstico à operação.</p>
+  </div>
+</section>
+
+<section class="band" id="desafios" tabindex="-1">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">01 · <span data-t="nDes">Desafios</span></p>
+      <h2 data-t="dH">Qual é o seu desafio?</h2>
+      <p class="lead" data-t="dP">Comece pelo que está acontecendo, não pela tecnologia. Escolha o que mais se parece com o seu caso.</p>
+    </div>
+    <div class="grid" id="cards-desafios">
+      <article class="card" data-id="comecar-com-ia">
+        <span class="tag"><svg class="ico" style="width:14px;height:14px"><use href="#i-spark"/></svg><span data-t="tagIA">IA</span></span>
+        <h3 data-t="d1t">Quero usar IA, mas não sei por onde começar</h3>
+        <p data-t="d1s">Todo mundo fala de IA e você não sabe o que ela resolve no seu dia a dia.</p>
+        <a class="go" href="#desafio/comecar-com-ia"><span data-t="open">Ver como eu atuo</span><svg class="ico"><use href="#i-arrow"/></svg></a>
+        <div class="detail"><h4 data-t="lblStake">O que está em jogo</h4><p data-t="d1k">Gastar tempo e dinheiro com ferramentas que não encaixam no trabalho, ou ficar para trás enquanto os concorrentes aprendem.</p><h4 data-t="lblHow">Como eu atuo</h4><p data-t="d1h">Olho como o trabalho acontece hoje, separo as tarefas em que a IA ajuda de verdade e começo por uma, pequena e mensurável. Você vê funcionando antes de decidir ir adiante.</p><h4 data-t="lblBring">O que levar para a primeira conversa</h4><p data-t="d1b">As três tarefas que mais tomam tempo da equipe; exemplos reais de documentos ou mensagens; o que já foi tentado.</p></div>
+      </article>
+      <article class="card" data-id="ia-sem-expor-dados">
+        <span class="tag"><svg class="ico" style="width:14px;height:14px"><use href="#i-spark"/></svg><span data-t="tagIA">IA</span></span>
+        <h3 data-t="d2t">Usar IA sem expor dados da empresa</h3>
+        <p data-t="d2s">A equipe já cola contratos e planilhas em ferramentas de IA, e ninguém sabe para onde isso vai.</p>
+        <a class="go" href="#desafio/ia-sem-expor-dados"><span data-t="open">Ver como eu atuo</span><svg class="ico"><use href="#i-arrow"/></svg></a>
+        <div class="detail"><h4 data-t="lblStake">O que está em jogo</h4><p data-t="d2k">Dados de clientes fora de controle, risco perante a LGPD e sigilo profissional em jogo.</p><h4 data-t="lblHow">Como eu atuo</h4><p data-t="d2h">Defino quais ferramentas podem ser usadas e com quais dados, configuro contas corporativas que não treinam com os seus dados e, quando faz sentido, monto a solução dentro da sua própria infraestrutura. Regras simples, escritas, que a equipe consegue seguir.</p><h4 data-t="lblBring">O que levar para a primeira conversa</h4><p data-t="d2b">A lista das ferramentas que a equipe usa; os tipos de dados que circulam; contratos ou políticas que já existem.</p></div>
+      </article>
+      <article class="card" data-id="atendimento-e-triagem">
+        <span class="tag"><svg class="ico" style="width:14px;height:14px"><use href="#i-spark"/></svg><span data-t="tagIA">IA</span></span>
+        <h3 data-t="d3t">Atendimento e triagem que se repetem o dia inteiro</h3>
+        <p data-t="d3s">As mesmas perguntas, os mesmos pedidos, a mesma triagem, todos os dias.</p>
+        <a class="go" href="#desafio/atendimento-e-triagem"><span data-t="open">Ver como eu atuo</span><svg class="ico"><use href="#i-arrow"/></svg></a>
+        <div class="detail"><h4 data-t="lblStake">O que está em jogo</h4><p data-t="d3k">Gente qualificada presa em tarefa repetitiva e cliente esperando resposta.</p><h4 data-t="lblHow">Como eu atuo</h4><p data-t="d3h">Construo um agente que responde o que é previsível, organiza o pedido e passa para uma pessoa quando precisa de julgamento. Ele usa só as informações que você autorizar e deixa registro do que fez.</p><h4 data-t="lblBring">O que levar para a primeira conversa</h4><p data-t="d3b">Exemplos de mensagens recebidas; as respostas que a equipe costuma dar; os canais (WhatsApp, e-mail, site).</p></div>
+      </article>
+      <article class="card" data-id="conhecimento-espalhado">
+        <span class="tag"><svg class="ico" style="width:14px;height:14px"><use href="#i-spark"/></svg><span data-t="tagIA">IA</span></span>
+        <h3 data-t="d4t">Documentos e conhecimento espalhados</h3>
+        <p data-t="d4s">A resposta existe, mas está num PDF, num e-mail antigo ou na cabeça de alguém.</p>
+        <a class="go" href="#desafio/conhecimento-espalhado"><span data-t="open">Ver como eu atuo</span><svg class="ico"><use href="#i-arrow"/></svg></a>
+        <div class="detail"><h4 data-t="lblStake">O que está em jogo</h4><p data-t="d4k">Retrabalho, respostas diferentes para a mesma pergunta e dependência de quem sabe onde está cada coisa.</p><h4 data-t="lblHow">Como eu atuo</h4><p data-t="d4h">Reúno as fontes, organizo e monto uma busca com IA que responde citando o documento de onde tirou a resposta. É o RAG, geração aumentada por recuperação: a IA consulta os seus documentos antes de responder, em vez de inventar.</p><h4 data-t="lblBring">O que levar para a primeira conversa</h4><p data-t="d4b">Onde ficam os documentos hoje; quem pergunta o quê; exemplos de perguntas frequentes.</p></div>
+      </article>
+      <article class="card" data-id="processo-manual">
+        <span class="tag plain">automação</span>
+        <h3 data-t="d5t">Processo manual demais</h3>
+        <p data-t="d5s">Copiar de um lugar, colar em outro, conferir, mandar por e-mail. Toda semana.</p>
+        <a class="go" href="#desafio/processo-manual"><span data-t="open">Ver como eu atuo</span><svg class="ico"><use href="#i-arrow"/></svg></a>
+        <div class="detail"><h4 data-t="lblStake">O que está em jogo</h4><p data-t="d5k">Horas que somem, erros de digitação e um processo que para quando alguém sai de férias.</p><h4 data-t="lblHow">Como eu atuo</h4><p data-t="d5h">Mapeio o passo a passo, elimino o que não precisa existir e automatizo o resto, com IA onde há texto ou documento para ler. O estimador desta página ajuda a ver quanto tempo isso devolve.</p><h4 data-t="lblBring">O que levar para a primeira conversa</h4><p data-t="d5b">O processo descrito do jeito que acontece, não do jeito que deveria; as planilhas e os sistemas envolvidos.</p></div>
+      </article>
+      <article class="card" data-id="sistemas-que-nao-conversam">
+        <span class="tag plain">integração · MCP</span>
+        <h3 data-t="d6t">Sistemas que não conversam</h3>
+        <p data-t="d6s">O financeiro não fala com o comercial, que não fala com o atendimento.</p>
+        <a class="go" href="#desafio/sistemas-que-nao-conversam"><span data-t="open">Ver como eu atuo</span><svg class="ico"><use href="#i-arrow"/></svg></a>
+        <div class="detail"><h4 data-t="lblStake">O que está em jogo</h4><p data-t="d6k">Dados digitados duas vezes, números que não batem e decisões tomadas no escuro.</p><h4 data-t="lblHow">Como eu atuo</h4><p data-t="d6h">Ligo os sistemas pelas APIs que eles oferecem e, para a IA, uso o MCP, o protocolo que permite a um assistente consultar e agir nos seus sistemas com permissões definidas. Cada ligação fica registrada e tem um plano para quando falhar.</p><h4 data-t="lblBring">O que levar para a primeira conversa</h4><p data-t="d6b">A lista dos sistemas e de quem os fornece; o que precisa passar de um para outro.</p></div>
+      </article>
+      <article class="card" data-id="sistema-antigo">
+        <span class="tag plain">legado</span>
+        <h3 data-t="d7t">Sistema antigo travando o negócio</h3>
+        <p data-t="d7s">Funciona, mas ninguém tem coragem de mexer, e cada mudança custa caro.</p>
+        <a class="go" href="#desafio/sistema-antigo"><span data-t="open">Ver como eu atuo</span><svg class="ico"><use href="#i-arrow"/></svg></a>
+        <div class="detail"><h4 data-t="lblStake">O que está em jogo</h4><p data-t="d7k">Dependência de uma pessoa ou fornecedor, risco de parar e dificuldade de crescer.</p><h4 data-t="lblHow">Como eu atuo</h4><p data-t="d7h">Entendo o que o sistema faz de fato, protejo os dados e substituo por partes, sem trocar tudo de uma vez. O sistema velho continua rodando até o novo provar que dá conta.</p><h4 data-t="lblBring">O que levar para a primeira conversa</h4><p data-t="d7b">Acesso ao sistema ou uma demonstração; quem usa e para quê; o que mais incomoda hoje.</p></div>
+      </article>
+      <article class="card" data-id="dados-sem-leitura">
+        <span class="tag plain">dados</span>
+        <h3 data-t="d8t">Dados que ninguém consegue ler</h3>
+        <p data-t="d8s">Os números existem em planilhas e sistemas, mas ninguém tem uma visão clara.</p>
+        <a class="go" href="#desafio/dados-sem-leitura"><span data-t="open">Ver como eu atuo</span><svg class="ico"><use href="#i-arrow"/></svg></a>
+        <div class="detail"><h4 data-t="lblStake">O que está em jogo</h4><p data-t="d8k">Decidir no feeling quando a informação já está aí.</p><h4 data-t="lblHow">Como eu atuo</h4><p data-t="d8h">Junto as fontes, defino poucos indicadores que importam e monto painéis simples. Com IA, qualquer pessoa pode perguntar em linguagem comum e receber o número com a origem.</p><h4 data-t="lblBring">O que levar para a primeira conversa</h4><p data-t="d8b">As perguntas que você gostaria de responder toda segunda-feira; onde estão os dados.</p></div>
+      </article>
+      <article class="card" data-id="site-lento-ou-inseguro">
+        <span class="tag plain">web</span>
+        <h3 data-t="d9t">Site lento, inseguro ou desatualizado</h3>
+        <p data-t="d9s">O site demora, ninguém sabe atualizar e o navegador avisa que não é seguro.</p>
+        <a class="go" href="#desafio/site-lento-ou-inseguro"><span data-t="open">Ver como eu atuo</span><svg class="ico"><use href="#i-arrow"/></svg></a>
+        <div class="detail"><h4 data-t="lblStake">O que está em jogo</h4><p data-t="d9k">Cliente que desiste antes de ler, risco de invasão e imagem de empresa parada no tempo.</p><h4 data-t="lblHow">Como eu atuo</h4><p data-t="d9h">Reviso desempenho, segurança e privacidade, e reconstruo quando vale mais que remendar: rápido no celular, sem rastreadores desnecessários e fácil de manter.</p><h4 data-t="lblBring">O que levar para a primeira conversa</h4><p data-t="d9b">O endereço do site; acesso à hospedagem e ao domínio; o que o site precisa fazer.</p></div>
+      </article>
+      <article class="card" data-id="ideia-de-produto">
+        <span class="tag plain">produto</span>
+        <h3 data-t="d10t">Ideia de produto parada</h3>
+        <p data-t="d10s">Você sabe o que quer construir, mas não sabe por onde começar nem quanto custa.</p>
+        <a class="go" href="#desafio/ideia-de-produto"><span data-t="open">Ver como eu atuo</span><svg class="ico"><use href="#i-arrow"/></svg></a>
+        <div class="detail"><h4 data-t="lblStake">O que está em jogo</h4><p data-t="d10k">A ideia envelhece, alguém faz antes ou o orçamento vai embora num projeto grande demais.</p><h4 data-t="lblHow">Como eu atuo</h4><p data-t="d10h">Recorto a menor versão que prova a ideia, construo em entregas curtas e coloco nas mãos de usuários reais cedo. Foi assim que nasceram o herdei, o enviar.app.br e o pesquisar.app.br.</p><h4 data-t="lblBring">O que levar para a primeira conversa</h4><p data-t="d10b">A ideia em poucas linhas; para quem é; o que já existe parecido.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="como" tabindex="-1">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">02 · <span data-t="cEy">Método</span></p>
+      <h2 data-t="nComoH">Como eu trabalho</h2>
+      <p class="lead" data-t="cP">Quatro etapas, sempre nesta ordem. Você sabe em que ponto está e o que vem depois.</p>
+    </div>
+    <ol class="steps">
+      <li class="rail" aria-hidden="true"><i></i></li>
+      <li class="step"><span class="num">01</span><h3 data-t="s1t">Diagnóstico</h3><p data-t="s1p">Entendo o problema do jeito que ele acontece, com quem vive o dia a dia. Saio com um retrato claro e com o que vale a pena atacar primeiro.</p></li>
+      <li class="step"><span class="num">02</span><h3 data-t="s2t">Proposta e escopo</h3><p data-t="s2p">Um documento curto: o que será feito, o que fica de fora, em quanto tempo e como medir se deu certo.</p></li>
+      <li class="step"><span class="num">03</span><h3 data-t="s3t">Construção em entregas curtas</h3><p data-t="s3p">A cada uma ou duas semanas você vê algo funcionando e pode corrigir o rumo. Nada de meses no escuro.</p></li>
+      <li class="step"><span class="num">04</span><h3 data-t="s4t">Operação e evolução</h3><p data-t="s4p">Coloco no ar, acompanho, documento e ensino a equipe. O sistema continua melhorando depois da entrega.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" id="ponta" tabindex="-1">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">03 · <span data-t="pEy">Responsabilidade</span></p>
+      <h2 data-t="pH">Um responsável de ponta a ponta</h2>
+      <p class="lead" data-t="pP">Você fala com uma pessoa só, do primeiro diagnóstico ao sistema em produção. Quando o projeto pede mais mãos, eu trago e coordeno, e continuo respondendo por tudo.</p>
+      <ul class="checks">
+        <li><svg class="ico"><use href="#i-check"/></svg><span data-t="p1">Arquitetura e código</span></li>
+        <li><svg class="ico"><use href="#i-check"/></svg><span data-t="p2">IA, agentes e RAG</span></li>
+        <li><svg class="ico"><use href="#i-check"/></svg><span data-t="p3">Dados e integrações</span></li>
+        <li><svg class="ico"><use href="#i-check"/></svg><span data-t="p4">Segurança e LGPD</span></li>
+        <li><svg class="ico"><use href="#i-check"/></svg><span data-t="p5">Infraestrutura e nuvem</span></li>
+        <li><svg class="ico"><use href="#i-check"/></svg><span data-t="p6">Contrato e risco, com olhar de advogado</span></li>
+      </ul>
+    </div>
+    <div class="orbit" aria-hidden="true">
+      <svg viewBox="0 0 500 500" id="orbit">
+        <circle class="ring ext" cx="250" cy="250" r="235"/>
+        <circle class="ring" cx="250" cy="250" r="190" id="ring2"/>
+        <circle class="ring" cx="250" cy="250" r="110" id="ring1"/>
+        <line class="spoke" x1="250" y1="250" x2="250" y2="140"/><line class="spoke" x1="250" y1="250" x2="345.3" y2="305"/><line class="spoke" x1="250" y1="250" x2="154.7" y2="305"/>
+        <line class="spoke" x1="250" y1="250" x2="414.5" y2="155"/><line class="spoke" x1="250" y1="250" x2="250" y2="440"/><line class="spoke" x1="250" y1="250" x2="85.5" y2="155"/>
+        <circle class="nd ext" cx="477" cy="311" r="7"/><circle class="nd ext" cx="132.5" cy="453.5" r="7"/><circle class="nd ext" cx="170" cy="29" r="7"/>
+        <circle class="core" cx="250" cy="250" r="58"/>
+        <text class="core-t" x="250" y="257" text-anchor="middle" data-t="o0">você</text>
+        <circle class="nd" cx="250" cy="140" r="9"/><text class="lb" x="250" y="121" text-anchor="middle" data-t="o1">IA</text>
+        <circle class="nd" cx="345.3" cy="305" r="9"/><text class="lb" x="361" y="310" data-t="o2">Dados</text>
+        <circle class="nd" cx="154.7" cy="305" r="9"/><text class="lb" x="139" y="310" text-anchor="end" data-t="o3">Integrações</text>
+        <circle class="nd" cx="414.5" cy="155" r="9"/><text class="lb" x="414.5" y="136" text-anchor="middle" data-t="o4">Segurança</text>
+        <circle class="nd" cx="250" cy="440" r="9"/><text class="lb" x="250" y="471" text-anchor="middle" data-t="o5">Nuvem</text>
+        <circle class="nd" cx="85.5" cy="155" r="9"/><text class="lb" x="85.5" y="136" text-anchor="middle" data-t="o6">Código</text>
+        <g id="sats"></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="band strip" id="mensal" tabindex="-1">
+  <div class="wrap">
+    <div class="split" style="align-items:start">
+      <div>
+        <p class="eyebrow">04 · <span data-t="mEy">Acompanhamento</span></p>
+        <h2 data-t="mH">Acompanhamento técnico mensal</h2>
+        <p class="lead" data-t="mP">Um responsável técnico ao seu lado, sem contratar um time inteiro. Há quem chame de CTO fracionário: decisões de tecnologia e de IA tomadas com alguém que conhece o seu negócio.</p>
+      </div>
+      <ul class="checks">
+        <li><svg class="ico"><use href="#i-check"/></svg><span data-t="mi1">Conversa fixa, semanal ou quinzenal</span></li>
+        <li><svg class="ico"><use href="#i-check"/></svg><span data-t="mi2">Decisões sobre ferramentas, fornecedores e IA</span></li>
+        <li><svg class="ico"><use href="#i-check"/></svg><span data-t="mi3">Contas, acessos e dados em ordem</span></li>
+        <li><svg class="ico"><use href="#i-check"/></svg><span data-t="mi4">Pequenas melhorias contínuas</span></li>
+        <li><svg class="ico"><use href="#i-check"/></svg><span data-t="mi5">Um plano escrito para os próximos meses</span></li>
+      </ul>
+    </div>
+    <h3 data-t="mPer">Para quem</h3>
+    <div class="profiles">
+      <div class="prof"><b data-t="pf1t">Escritórios de advocacia</b><span data-t="pf1s">Prazos, documentos e sigilo, com IA usada com cuidado.</span></div>
+      <div class="prof"><b data-t="pf2t">Clínicas e consultórios</b><span data-t="pf2s">Agenda, atendimento e dados de saúde protegidos.</span></div>
+      <div class="prof"><b data-t="pf3t">Contabilidades</b><span data-t="pf3s">Rotinas mensais repetitivas, prontas para automação.</span></div>
+      <div class="prof"><b data-t="pf4t">Comércio e serviços</b><span data-t="pf4s">Vendas, estoque e atendimento conversando entre si.</span></div>
+      <div class="prof"><b data-t="pf5t">Startups</b><span data-t="pf5s">Decisões de arquitetura antes de contratar o time.</span></div>
+      <div class="prof"><b data-t="pf6t">ONGs e associações</b><span data-t="pf6s">Pouco orçamento, muito impacto, ferramentas certas.</span></div>
+      <div class="prof"><b data-t="pf7t">Pequena indústria</b><span data-t="pf7s">Produção, pedidos e qualidade com dados confiáveis.</span></div>
+      <div class="prof"><b data-t="pf8t">Profissionais liberais</b><span data-t="pf8s">Menos tempo em tarefa administrativa, mais no que só você faz.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="casos" tabindex="-1">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">05 · <span data-t="nCasos">Casos</span></p>
+      <h2 data-t="kH">Projetos que construí</h2>
+      <p class="lead" data-t="kP">Produtos meus, no ar, feitos do mesmo jeito que trabalho para clientes.</p>
+    </div>
+    <div class="grid">
+      <article class="card case" data-seed="herdei.adv.br">
+        <p class="host">herdei.adv.br</p>
+        <div class="chips"><span class="tag plain">Next.js</span><span class="tag plain">conteúdo</span><span class="tag plain">sem rastreadores</span></div>
+        <p data-t="k1">Explica inventário e herança em linguagem simples para quem acabou de perder alguém.</p>
+        <a class="go" href="https://herdei.adv.br" rel="noopener"><span data-t="kVisit">Visitar</span><svg class="ico"><use href="#i-ext"/></svg></a>
+      </article>
+      <article class="card case" data-seed="enviar.app.br">
+        <p class="host">enviar.app.br</p>
+        <div class="chips"><span class="tag plain">Next.js</span><span class="tag plain">OCI</span><span class="tag plain">segurança</span></div>
+        <p data-t="k2">Coleta segura e temporária de documentos para escritórios de advocacia, com link assinado e sem banco de dados.</p>
+        <a class="go" href="https://enviar.app.br" rel="noopener"><span data-t="kVisit">Visitar</span><svg class="ico"><use href="#i-ext"/></svg></a>
+      </article>
+      <article class="card case" data-seed="pesquisar.app.br">
+        <p class="host">pesquisar.app.br</p>
+        <div class="chips"><span class="tag">dados para IA</span><span class="tag plain">API</span><span class="tag plain">motor próprio</span></div>
+        <p data-t="k3">Documentos jurídicos oficiais obtidos nas fontes públicas, em texto limpo, com versões e o que mudou, para advogados e para sistemas.</p>
+        <a class="go" href="https://pesquisar.app.br" rel="noopener"><span data-t="kVisit">Visitar</span><svg class="ico"><use href="#i-ext"/></svg></a>
+      </article>
+      <article class="card case" data-seed="rodneyrinaldi.adv.br">
+        <p class="host">rodneyrinaldi.adv.br</p>
+        <div class="chips"><span class="tag plain">3 idiomas</span><span class="tag plain">privacidade</span><span class="tag plain">acessibilidade</span></div>
+        <p data-t="k4">Site profissional de advocacia em três idiomas, sem rastreadores, com um simulador que calcula no navegador.</p>
+        <a class="go" href="https://rodneyrinaldi.adv.br" rel="noopener"><span data-t="kVisit">Visitar</span><svg class="ico"><use href="#i-ext"/></svg></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="notas" tabindex="-1">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">06 · <span data-t="nNotas">Notas</span></p>
+      <h2 data-t="nH">Notas técnicas</h2>
+      <p class="lead" data-t="nP">Textos curtos e práticos, para decidir melhor.</p>
+    </div>
+    <div class="grid">
+      <article class="card" data-id="ia-que-cita-a-fonte">
+        <span class="tag"><svg class="ico" style="width:14px;height:14px"><use href="#i-book"/></svg>RAG</span>
+        <h3 data-t="n1t">IA que cita a fonte</h3>
+        <p data-t="n1s">Por que uma resposta com a origem vale mais que uma resposta bonita.</p>
+        <a class="go" href="#nota/ia-que-cita-a-fonte"><span data-t="read">Ler</span><svg class="ico"><use href="#i-arrow"/></svg></a>
+        <div class="detail"><p class="ptonly note" data-t="ptOnly"></p><p>Um assistente de IA comum responde com confiança mesmo quando não sabe. Para uma empresa, isso é perigoso: uma resposta errada sobre um contrato ou um procedimento interno pode custar caro.</p><p>Quando a IA consulta os seus documentos antes de responder e mostra de onde tirou cada informação, a pessoa confere em segundos. Se o documento não diz, a resposta certa é "não encontrei", e o sistema deve ser montado para dizer isso.</p><p>Na prática, eu peço três coisas a qualquer solução desse tipo: citar a fonte, recusar quando não há fonte e registrar as perguntas que ficaram sem resposta, porque elas mostram o que falta documentar.</p></div>
+      </article>
+      <article class="card" data-id="o-que-nao-colar-numa-ia">
+        <span class="tag"><svg class="ico" style="width:14px;height:14px"><use href="#i-book"/></svg>LGPD</span>
+        <h3 data-t="n2t">O que não colar numa IA</h3>
+        <p data-t="n2s">Uma lista curta para a equipe, que cabe numa folha.</p>
+        <a class="go" href="#nota/o-que-nao-colar-numa-ia"><span data-t="read">Ler</span><svg class="ico"><use href="#i-arrow"/></svg></a>
+        <div class="detail"><p class="ptonly note" data-t="ptOnly"></p><p>Em ferramentas gratuitas ou em contas pessoais, não cole: dados de clientes que identifiquem alguém, documentos sob sigilo, senhas e chaves de acesso, dados de saúde e informações financeiras de terceiros.</p><p>Em contas corporativas bem configuradas o risco cai bastante, mas a regra continua: mande o mínimo necessário para a tarefa. Trocar nomes por iniciais já resolve boa parte dos casos.</p><p>O mais importante é a regra estar escrita e ser conhecida. Uma folha clara funciona melhor que uma política de vinte páginas que ninguém lê.</p></div>
+      </article>
+      <article class="card" data-id="mcp-em-uma-pagina">
+        <span class="tag"><svg class="ico" style="width:14px;height:14px"><use href="#i-book"/></svg>MCP</span>
+        <h3 data-t="n3t">MCP em uma página</h3>
+        <p data-t="n3s">Como um assistente de IA passa a consultar os seus sistemas, com permissão.</p>
+        <a class="go" href="#nota/mcp-em-uma-pagina"><span data-t="read">Ler</span><svg class="ico"><use href="#i-arrow"/></svg></a>
+        <div class="detail"><p class="ptonly note" data-t="ptOnly"></p><p>MCP (Model Context Protocol) é um padrão aberto para ligar assistentes de IA a sistemas: agenda, CRM, banco de dados, pasta de documentos. Em vez de copiar e colar, o assistente consulta direto, dentro dos limites que você definiu.</p><p>Cada ligação é um pequeno servidor que diz ao assistente o que ele pode ler e o que pode fazer. Ler a agenda é uma coisa; marcar um compromisso é outra, e pode exigir confirmação de uma pessoa.</p><p>O ganho é grande, e o cuidado também: permissões mínimas, registro de tudo o que foi feito e nada de chave de acesso exposta.</p></div>
+      </article>
+      <article class="card" data-id="automatizar-sem-monstro">
+        <span class="tag plain"><svg class="ico" style="width:14px;height:14px"><use href="#i-book"/></svg>automação</span>
+        <h3 data-t="n4t">Automatizar sem criar um monstro</h3>
+        <p data-t="n4s">Três regras para a automação não virar o próximo sistema legado.</p>
+        <a class="go" href="#nota/automatizar-sem-monstro"><span data-t="read">Ler</span><svg class="ico"><use href="#i-arrow"/></svg></a>
+        <div class="detail"><p class="ptonly note" data-t="ptOnly"></p><p>Primeira regra: simplifique o processo antes de automatizar. Automatizar um passo que não precisava existir só o torna mais rápido e mais difícil de remover.</p><p>Segunda: cada automação tem um dono, um registro do que fez e um aviso quando falha. Automação silenciosa que quebra numa sexta-feira é pior que trabalho manual.</p><p>Terceira: documente em uma página o que ela faz e como desligar. Se só uma pessoa entende, você trocou um problema por outro.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="ferramenta" tabindex="-1">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">07 · <span data-t="fEy">Ferramenta</span></p>
+      <h2 data-t="fH">Quanto tempo a automação devolve?</h2>
+      <p class="lead" data-t="fP">Escolha uma tarefa repetitiva e preencha os números. A conta roda no seu navegador: nada do que você digita sai daqui.</p>
+    </div>
+    <div class="tool">
+      <div class="fields" id="est">
+        <div class="field"><label for="e-people" data-t="f1">Pessoas que fazem a tarefa</label><input id="e-people" type="number" min="1" max="500" step="1" value="3" inputmode="numeric"></div>
+        <div class="field"><label for="e-min" data-t="f2">Minutos cada vez</label><input id="e-min" type="number" min="1" max="480" step="1" value="15" inputmode="numeric"></div>
+        <div class="field"><label for="e-times" data-t="f3">Vezes por semana, por pessoa</label><input id="e-times" type="number" min="1" max="500" step="1" value="20" inputmode="numeric"></div>
+        <div class="field"><label for="e-cost" data-t="f4">Custo da hora (R$)</label><input id="e-cost" type="number" min="0" max="5000" step="5" value="60" inputmode="decimal"></div>
+        <div class="field range"><label for="e-share" data-t="f5">Quanto dá para automatizar</label><div class="rangeline"><input id="e-share" type="range" min="10" max="100" step="5" value="60"><output id="o-share" for="e-share">60%</output></div></div>
+      </div>
+      <div class="result" aria-live="polite">
+        <div class="big"><b id="r-hm">39</b><span data-t="fo1">horas por mês</span></div>
+        <div class="big"><b id="r-cost">R$ 2.338</b><span data-t="fo2">por mês</span></div>
+        <div class="big"><b id="r-hy">468</b><span data-t="fo3">horas por ano</span></div>
+        <p class="note" data-t="fN">Estimativa simples, para conversar. Não substitui o diagnóstico.</p>
+        <a class="btn main" href="#ajuda"><span data-t="fCta">Conversar sobre essa tarefa</span><svg class="ico"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="quem" tabindex="-1">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">08 · <span data-t="nQuem">Quem sou</span></p>
+      <h2 data-t="qH">Sou Rodney Rinaldi</h2>
+      <p class="lead" data-t="q1">Trabalho com tecnologia há décadas. Vi a passagem do cliente-servidor para a web, da web para a nuvem e, agora, da nuvem para a inteligência artificial. Cada mudança trouxe a mesma pergunta das empresas: o que disso resolve o meu problema?</p>
+      <p data-t="q2">Hoje construo com IA todos os dias, nos meus produtos e nos dos clientes. Também sou advogado, e isso pesa: leio contrato, risco e dados pessoais com o mesmo cuidado com que leio código.</p>
+      <p data-t="q3">Para assuntos jurídicos, o endereço é o <a href="https://rodneyrinaldi.adv.br">rodneyrinaldi.adv.br</a>.</p>
+      <ul class="facts">
+        <li>IA aplicada · agentes · RAG · MCP</li>
+        <li>Next.js · TypeScript · nuvem</li>
+        <li data-t="q4">São Paulo, atendimento remoto</li>
+      </ul>
+      <span class="protonote">texto provisório, a revisar com o conteúdo do site atual</span>
+    </div>
+    <div class="portrait" aria-hidden="true"><span>rr</span></div>
+  </div>
+</section>
+
+<section class="band" id="ajuda" tabindex="-1">
+  <div class="wrap split" style="align-items:start">
+    <div>
+      <p class="eyebrow">09 · <span data-t="aEy">Contato</span></p>
+      <h2 data-t="aH">Como posso ajudar?</h2>
+      <p class="lead" data-t="aP">Conte em poucas linhas o que está acontecendo. Eu respondo pessoalmente.</p>
+      <div class="chans">
+        <a class="chan" href="https://wa.me/5511912227040" rel="noopener"><svg class="ico"><use href="#i-chat"/></svg><span><b>WhatsApp</b><small>(11) 91222-7040</small></span></a>
+        <a class="chan" href="mailto:contato@rodneyrinaldi.com.br"><svg class="ico"><use href="#i-mail"/></svg><span><b>E-mail</b><small>contato@rodneyrinaldi.com.br</small></span></a>
+        <a class="chan" href="tel:+5511912227040"><svg class="ico"><use href="#i-phone"/></svg><span><b data-t="ch3">Ligar</b><small>+55 11 91222-7040</small></span></a>
+      </div>
+    </div>
+    <form id="form" action="#ajuda" method="get" novalidate>
+      <label><span data-t="fl1">Nome</span><input name="nome" autocomplete="name" required></label>
+      <label><span data-t="fl2">E-mail ou telefone</span><input name="contato" autocomplete="email" required></label>
+      <label><span data-t="fl3">O que está acontecendo?</span><textarea name="mensagem" required></textarea></label>
+      <button class="btn main" type="submit"><span data-t="fsend">Enviar</span><svg class="ico"><use href="#i-arrow"/></svg></button>
+      <p class="note" data-t="fpriv">Sua mensagem vira um e-mail para mim. Nada fica guardado no site.</p>
+      <p class="status" id="status" hidden data-t="fsent">Protótipo: nada foi enviado. Na versão final, a mensagem chega por e-mail e nada fica guardado.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="brand" href="#inicio"><span class="mark" aria-hidden="true">rr<i></i></span><span><b>Rodney Rinaldi</b><small data-t="brandSub">IA aplicada e desenvolvimento</small></span></a>
+        <p class="slogan" data-t="slogan">Do problema ao sistema funcionando.</p>
+        <p class="note mono">rodneyrinaldi.dev.br</p>
+      </div>
+      <div>
+        <h4 data-t="aEy">Contato</h4>
+        <ul>
+          <li><a href="https://wa.me/5511912227040" rel="noopener">WhatsApp (11) 91222-7040</a></li>
+          <li><a href="mailto:contato@rodneyrinaldi.com.br">contato@rodneyrinaldi.com.br</a></li>
+          <li><a href="https://www.linkedin.com/in/rodneyrinaldi" rel="noopener">LinkedIn</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-t="ftOther">Outros sites</h4>
+        <ul>
+          <li><a href="https://rodneyrinaldi.adv.br">rodneyrinaldi.adv.br · <span data-t="ftAdv">advocacia</span></a></li>
+          <li><a href="https://rodneyrinaldi.com.br">rodneyrinaldi.com.br · <span data-t="ftCom">cartão pessoal</span></a></li>
+          <li><a href="#privacidade" data-t="priv">Privacidade</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal note"><span>© 2026 Rodney Rinaldi</span><span data-t="ftNote">Sem rastreadores. Sem cookies.</span></div>
+  </div>
+  <article class="src" id="privacidade-src">
+    <h3 data-t="priv">Privacidade</h3>
+    <div class="detail"><p data-t="pv1">Este site não usa rastreadores, pixels, cookies nem fontes ou scripts de terceiros.</p><p data-t="pv2">O formulário de contato envia um e-mail para mim. Nada fica guardado no site e o conteúdo da mensagem não vai para registros.</p><p data-t="pv3">O estimador calcula no seu navegador. Os números que você digita não saem do aparelho.</p><p data-t="pv4">A contagem de acessos é anônima: sem IP, sem cookie e sem identificador.</p></div>
+  </article>
+</footer>
+
+<nav class="mbar" aria-label="Navegação do celular" data-tl="mnavL">
+  <div class="mmore" id="mmore" hidden>
+    <div class="mrow">
+      <a href="#como"><svg class="ico"><use href="#i-route"/></svg><span data-t="nComo">Como trabalho</span></a>
+      <a href="#casos"><svg class="ico"><use href="#i-box"/></svg><span data-t="nCasos">Casos</span></a>
+      <a href="#ferramenta"><svg class="ico"><use href="#i-calc"/></svg><span data-t="nFerr">Estimador</span></a>
+      <a href="#notas"><svg class="ico"><use href="#i-book"/></svg><span data-t="nNotas">Notas</span></a>
+      <a href="#quem"><svg class="ico"><use href="#i-user"/></svg><span data-t="nQuem">Quem sou</span></a>
+      <a href="#mensal"><svg class="ico"><use href="#i-check"/></svg><span data-t="mEy">Acompanhamento</span></a>
+    </div>
+    <div class="mprefs">
+      <div class="langs" role="group" aria-label="Idioma" data-tl="langL"><button type="button" data-setlang="pt">PT</button><button type="button" data-setlang="en">EN</button><button type="button" data-setlang="es">ES</button></div>
+      <button class="pref themebtn" type="button" aria-label="Alternar tema" data-tl="themeL"><svg class="ico i-moon"><use href="#i-moon"/></svg><svg class="ico i-sun"><use href="#i-sun"/></svg></button>
+    </div>
+  </div>
+  <div class="mrow">
+    <a href="#inicio" aria-label="Início" data-tl="homeL"><span class="mark" aria-hidden="true">rr<i></i></span></a>
+    <a href="#desafios"><svg class="ico"><use href="#i-grid"/></svg><span data-t="nDes">Desafios</span></a>
+    <a href="#ajuda"><svg class="ico"><use href="#i-chat"/></svg><span data-t="nAjudaS">Ajuda</span></a>
+    <button type="button" id="morebtn" aria-expanded="false" aria-controls="mmore"><svg class="ico"><use href="#i-more"/></svg><span data-t="nMais">Mais</span></button>
+  </div>
+</nav>
+</div>
+
+<div class="ovl" id="ovl" hidden></div>
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden>
+  <div class="sheet-top">
+    <button class="pref" type="button" id="sh-back" aria-label="Voltar" data-tl="back"><svg class="ico"><use href="#i-back"/></svg></button>
+    <nav class="crumb" id="crumb" aria-label="Trilha" data-tl="crumbL"></nav>
+    <button class="pref" type="button" id="sh-close" aria-label="Fechar" data-tl="close"><svg class="ico"><use href="#i-x"/></svg></button>
+  </div>
+  <div class="sheet-body" id="sheet-body"></div>
+  <div class="sheet-nav">
+    <a id="sh-prev" href="#"><svg class="ico"><use href="#i-left"/></svg><span></span></a>
+    <a id="sh-next" class="nx" href="#"><span></span><svg class="ico"><use href="#i-right"/></svg></a>
+  </div>
+</section>
+
+<script>
+/* textos em inglês e espanhol: [en, es]; o português vem do próprio HTML */
+const T={
+navL:["Main","Principal"],mnavL:["Mobile navigation","Navegación móvil"],themeL:["Toggle theme","Cambiar tema"],langL:["Language","Idioma"],homeL:["Home","Inicio"],
+brandSub:["Applied AI and software","IA aplicada y desarrollo"],
+nDes:["Challenges","Desafíos"],nComo:["How I work","Cómo trabajo"],nComoH:["How I work","Cómo trabajo"],nCasos:["Projects","Proyectos"],nFerr:["Estimator","Estimador"],nQuem:["About","Quién soy"],nAjuda:["Talk to me","Hablemos"],nAjudaS:["Help","Ayuda"],nMais:["More","Más"],nNotas:["Notes","Notas"],
+heroEy:["Applied AI · custom software","IA aplicada · desarrollo a medida"],
+heroH:["From the problem to a <strong>working system.</strong>","Del problema al <strong>sistema funcionando.</strong>"],
+heroP:["I help small and mid-sized companies and firms use artificial intelligence where it actually solves something, and I build the software around it. I understand your problem, explain the options and you decide.","Ayudo a pequeñas y medianas empresas y despachos a usar la inteligencia artificial donde de verdad resuelve, y construyo el software a su alrededor. Entiendo su problema, le explico las opciones y usted decide."],
+heroB1:["What is your challenge?","¿Cuál es su desafío?"],
+heroN:["One person answers for everything, from diagnosis to operation.","Una sola persona responde por todo, del diagnóstico a la operación."],
+dH:["What is your challenge?","¿Cuál es su desafío?"],
+dP:["Start with what is happening, not with the technology. Pick the one closest to your situation.","Empiece por lo que está pasando, no por la tecnología. Elija el que más se parezca a su caso."],
+lblStake:["What is at stake","Lo que está en juego"],lblHow:["How I work on it","Cómo actúo"],lblBring:["What to bring to the first conversation","Qué traer a la primera conversación"],
+tagIA:["AI","IA"],open:["See how I work on it","Ver cómo actúo"],read:["Read","Leer"],
+d1t:["I want to use AI but don't know where to start","Quiero usar IA, pero no sé por dónde empezar"],
+d1s:["Everyone talks about AI and you don't know what it solves in your day to day.","Todos hablan de IA y usted no sabe qué resuelve en su día a día."],
+d1k:["Spending time and money on tools that don't fit the work, or falling behind while competitors learn.","Gastar tiempo y dinero en herramientas que no encajan en el trabajo, o quedarse atrás mientras la competencia aprende."],
+d1h:["I look at how the work happens today, separate the tasks where AI really helps and start with one, small and measurable. You see it working before deciding to go further.","Miro cómo ocurre el trabajo hoy, separo las tareas en las que la IA ayuda de verdad y empiezo por una, pequeña y medible. Usted la ve funcionando antes de decidir avanzar."],
+d1b:["The three tasks that take the most time from your team; real examples of documents or messages; what has already been tried.","Las tres tareas que más tiempo le quitan al equipo; ejemplos reales de documentos o mensajes; lo que ya se intentó."],
+d2t:["Using AI without exposing company data","Usar IA sin exponer los datos de la empresa"],
+d2s:["Your team already pastes contracts and spreadsheets into AI tools, and nobody knows where that goes.","Su equipo ya pega contratos y planillas en herramientas de IA, y nadie sabe adónde va eso."],
+d2k:["Client data out of control, privacy law risk and professional secrecy at stake.","Datos de clientes fuera de control, riesgo frente a la ley de protección de datos y secreto profesional en juego."],
+d2h:["I define which tools can be used and with which data, set up business accounts that don't train on your data and, when it makes sense, build the solution inside your own infrastructure. Simple written rules your team can follow.","Defino qué herramientas se pueden usar y con qué datos, configuro cuentas corporativas que no entrenan con sus datos y, cuando conviene, monto la solución dentro de su propia infraestructura. Reglas simples, por escrito, que el equipo puede seguir."],
+d2b:["The list of tools your team uses; the kinds of data that circulate; contracts or policies that already exist.","La lista de herramientas que usa el equipo; los tipos de datos que circulan; contratos o políticas que ya existen."],
+d3t:["Customer service and triage that repeat all day","Atención y clasificación que se repiten todo el día"],
+d3s:["The same questions, the same requests, the same triage, every day.","Las mismas preguntas, los mismos pedidos, la misma clasificación, todos los días."],
+d3k:["Skilled people stuck on repetitive work and clients waiting for an answer.","Personas calificadas atrapadas en tareas repetitivas y clientes esperando respuesta."],
+d3h:["I build an agent that answers what is predictable, organizes the request and hands it to a person when judgment is needed. It uses only the information you allow and keeps a record of what it did.","Construyo un agente que responde lo previsible, organiza el pedido y lo pasa a una persona cuando hace falta criterio. Usa solo la información que usted autorice y deja registro de lo que hizo."],
+d3b:["Examples of messages you receive; the answers your team usually gives; the channels (WhatsApp, email, website).","Ejemplos de mensajes recibidos; las respuestas que suele dar el equipo; los canales (WhatsApp, correo, sitio web)."],
+d4t:["Documents and knowledge scattered everywhere","Documentos y conocimiento dispersos"],
+d4s:["The answer exists, but it is in a PDF, an old email or someone's head.","La respuesta existe, pero está en un PDF, en un correo antiguo o en la cabeza de alguien."],
+d4k:["Rework, different answers to the same question and dependence on whoever knows where things are.","Retrabajo, respuestas distintas para la misma pregunta y dependencia de quien sabe dónde está todo."],
+d4h:["I gather the sources, organize them and build an AI search that answers by citing the document it came from. This is RAG, retrieval-augmented generation: the AI checks your documents before answering, instead of making things up.","Reúno las fuentes, las organizo y monto una búsqueda con IA que responde citando el documento de donde sacó la respuesta. Es RAG, generación aumentada por recuperación: la IA consulta sus documentos antes de responder, en lugar de inventar."],
+d4b:["Where documents live today; who asks what; examples of frequent questions.","Dónde están hoy los documentos; quién pregunta qué; ejemplos de preguntas frecuentes."],
+d5t:["Too much manual work","Demasiado trabajo manual"],
+d5s:["Copy from one place, paste into another, check, send by email. Every week.","Copiar de un lugar, pegar en otro, revisar, enviar por correo. Todas las semanas."],
+d5k:["Hours that disappear, typing errors and a process that stops when someone goes on vacation.","Horas que desaparecen, errores de digitación y un proceso que se detiene cuando alguien sale de vacaciones."],
+d5h:["I map the steps, remove what doesn't need to exist and automate the rest, with AI wherever there is text or a document to read. The estimator on this page helps you see how much time that gives back.","Mapeo los pasos, elimino lo que no necesita existir y automatizo el resto, con IA donde hay texto o documentos que leer. El estimador de esta página ayuda a ver cuánto tiempo devuelve."],
+d5b:["The process described the way it actually happens, not the way it should; the spreadsheets and systems involved.","El proceso descrito como realmente ocurre, no como debería; las planillas y sistemas involucrados."],
+d6t:["Systems that don't talk to each other","Sistemas que no se comunican"],
+d6s:["Finance doesn't talk to sales, which doesn't talk to support.","Finanzas no habla con ventas, que no habla con atención."],
+d6k:["Data typed twice, numbers that don't match and decisions made in the dark.","Datos digitados dos veces, números que no cuadran y decisiones tomadas a ciegas."],
+d6h:["I connect the systems through the APIs they offer and, for AI, I use MCP, the protocol that lets an assistant query and act on your systems with defined permissions. Every connection is logged and has a plan for when it fails.","Conecto los sistemas por las API que ofrecen y, para la IA, uso MCP, el protocolo que permite a un asistente consultar y actuar en sus sistemas con permisos definidos. Cada conexión queda registrada y tiene un plan para cuando falle."],
+d6b:["The list of systems and who provides them; what needs to move from one to another.","La lista de sistemas y de quién los provee; lo que necesita pasar de uno a otro."],
+d7t:["An old system holding the business back","Un sistema antiguo que frena el negocio"],
+d7s:["It works, but nobody dares to touch it, and every change is expensive.","Funciona, pero nadie se atreve a tocarlo y cada cambio cuesta caro."],
+d7k:["Dependence on one person or vendor, risk of downtime and trouble growing.","Dependencia de una persona o proveedor, riesgo de que se detenga y dificultad para crecer."],
+d7h:["I understand what the system really does, protect the data and replace it piece by piece, without swapping everything at once. The old system keeps running until the new one proves it can cope.","Entiendo lo que el sistema hace de verdad, protejo los datos y lo reemplazo por partes, sin cambiar todo de una vez. El sistema viejo sigue funcionando hasta que el nuevo demuestre que puede."],
+d7b:["Access to the system or a demo; who uses it and for what; what bothers you most today.","Acceso al sistema o una demostración; quién lo usa y para qué; lo que más molesta hoy."],
+d8t:["Data nobody can read","Datos que nadie logra leer"],
+d8s:["The numbers exist in spreadsheets and systems, but nobody has a clear view.","Los números existen en planillas y sistemas, pero nadie tiene una visión clara."],
+d8k:["Deciding on gut feeling when the information is already there.","Decidir por intuición cuando la información ya está ahí."],
+d8h:["I bring the sources together, define a few indicators that matter and build simple dashboards. With AI, anyone can ask in plain language and get the number with its source.","Junto las fuentes, defino pocos indicadores que importan y armo tableros simples. Con IA, cualquiera puede preguntar en lenguaje común y recibir el número con su origen."],
+d8b:["The questions you would like answered every Monday; where the data is.","Las preguntas que le gustaría responder cada lunes; dónde están los datos."],
+d9t:["A slow, insecure or outdated website","Un sitio lento, inseguro o desactualizado"],
+d9s:["The site is slow, nobody knows how to update it and the browser says it is not secure.","El sitio tarda, nadie sabe actualizarlo y el navegador avisa que no es seguro."],
+d9k:["Visitors who give up before reading, risk of intrusion and the image of a company stuck in time.","Visitantes que se van antes de leer, riesgo de intrusión e imagen de empresa detenida en el tiempo."],
+d9h:["I review performance, security and privacy, and rebuild when that is worth more than patching: fast on mobile, without unnecessary trackers and easy to maintain.","Reviso rendimiento, seguridad y privacidad, y reconstruyo cuando vale más que remendar: rápido en el móvil, sin rastreadores innecesarios y fácil de mantener."],
+d9b:["The site address; access to hosting and domain; what the site needs to do.","La dirección del sitio; acceso al alojamiento y al dominio; lo que el sitio necesita hacer."],
+d10t:["A product idea that is stuck","Una idea de producto detenida"],
+d10s:["You know what you want to build, but not where to start or how much it costs.","Usted sabe lo que quiere construir, pero no por dónde empezar ni cuánto cuesta."],
+d10k:["The idea gets old, someone else does it first or the budget goes into a project that is too big.","La idea envejece, alguien la hace antes o el presupuesto se va en un proyecto demasiado grande."],
+d10h:["I cut the smallest version that proves the idea, build it in short deliveries and put it in the hands of real users early. That is how herdei, enviar.app.br and pesquisar.app.br were born.","Recorto la versión más pequeña que prueba la idea, la construyo en entregas cortas y la pongo pronto en manos de usuarios reales. Así nacieron herdei, enviar.app.br y pesquisar.app.br."],
+d10b:["The idea in a few lines; who it is for; what similar things already exist.","La idea en pocas líneas; para quién es; lo que ya existe parecido."],
+cEy:["Method","Método"],
+cP:["Four stages, always in this order. You know where you are and what comes next.","Cuatro etapas, siempre en este orden. Usted sabe en qué punto está y qué viene después."],
+s1t:["Diagnosis","Diagnóstico"],s1p:["I understand the problem the way it happens, with the people who live it every day. I come out with a clear picture and what is worth tackling first.","Entiendo el problema como ocurre, con quienes lo viven a diario. Salgo con un retrato claro y con lo que conviene atacar primero."],
+s2t:["Proposal and scope","Propuesta y alcance"],s2p:["A short document: what will be done, what is left out, how long it takes and how to measure whether it worked.","Un documento corto: qué se hará, qué queda fuera, en cuánto tiempo y cómo medir si funcionó."],
+s3t:["Building in short deliveries","Construcción en entregas cortas"],s3p:["Every week or two you see something working and can change course. No months in the dark.","Cada una o dos semanas usted ve algo funcionando y puede corregir el rumbo. Nada de meses a ciegas."],
+s4t:["Operation and evolution","Operación y evolución"],s4p:["I put it live, monitor it, document it and train the team. The system keeps improving after delivery.","Lo pongo en marcha, lo acompaño, lo documento y capacito al equipo. El sistema sigue mejorando después de la entrega."],
+pEy:["Accountability","Responsabilidad"],pH:["One person, end to end","Un responsable de punta a punta"],
+pP:["You talk to one person, from the first diagnosis to the system in production. When a project needs more hands, I bring them in and coordinate, and I keep answering for everything.","Usted habla con una sola persona, del primer diagnóstico al sistema en producción. Cuando el proyecto necesita más manos, las traigo y coordino, y sigo respondiendo por todo."],
+p1:["Architecture and code","Arquitectura y código"],p2:["AI, agents and RAG","IA, agentes y RAG"],p3:["Data and integrations","Datos e integraciones"],p4:["Security and data protection","Seguridad y protección de datos"],p5:["Infrastructure and cloud","Infraestructura y nube"],p6:["Contracts and risk, with a lawyer's eye","Contratos y riesgo, con mirada de abogado"],
+o0:["you","usted"],o1:["AI","IA"],o2:["Data","Datos"],o3:["Integrations","Integraciones"],o4:["Security","Seguridad"],o5:["Cloud","Nube"],o6:["Code","Código"],
+mEy:["Ongoing support","Acompañamiento"],mH:["Monthly technical support","Acompañamiento técnico mensual"],
+mP:["A technical lead by your side, without hiring a whole team. Some call it a fractional CTO: technology and AI decisions made with someone who knows your business.","Un responsable técnico a su lado, sin contratar un equipo entero. Algunos lo llaman CTO fraccional: decisiones de tecnología e IA tomadas con alguien que conoce su negocio."],
+mi1:["A fixed weekly or biweekly conversation","Conversación fija, semanal o quincenal"],mi2:["Decisions on tools, vendors and AI","Decisiones sobre herramientas, proveedores e IA"],mi3:["Accounts, access and data in order","Cuentas, accesos y datos en orden"],mi4:["Small continuous improvements","Pequeñas mejoras continuas"],mi5:["A written plan for the coming months","Un plan escrito para los próximos meses"],
+mPer:["Who it is for","Para quién"],
+pf1t:["Law firms","Despachos de abogados"],pf1s:["Deadlines, documents and confidentiality, with AI used carefully.","Plazos, documentos y secreto profesional, con IA usada con cuidado."],
+pf2t:["Clinics and practices","Clínicas y consultorios"],pf2s:["Scheduling, patient service and protected health data.","Agenda, atención y datos de salud protegidos."],
+pf3t:["Accounting firms","Estudios contables"],pf3s:["Repetitive monthly routines, ready for automation.","Rutinas mensuales repetitivas, listas para automatizar."],
+pf4t:["Retail and services","Comercio y servicios"],pf4s:["Sales, stock and service talking to each other.","Ventas, inventario y atención comunicándose entre sí."],
+pf5t:["Startups","Startups"],pf5s:["Architecture decisions before hiring the team.","Decisiones de arquitectura antes de contratar al equipo."],
+pf6t:["NGOs and associations","ONG y asociaciones"],pf6s:["Small budget, big impact, the right tools.","Poco presupuesto, mucho impacto, herramientas adecuadas."],
+pf7t:["Small manufacturers","Pequeña industria"],pf7s:["Production, orders and quality with reliable data.","Producción, pedidos y calidad con datos confiables."],
+pf8t:["Independent professionals","Profesionales independientes"],pf8s:["Less time on admin, more on what only you can do.","Menos tiempo en tareas administrativas, más en lo que solo usted hace."],
+kH:["Projects I built","Proyectos que construí"],kP:["My own products, live, made the same way I work for clients.","Productos míos, en línea, hechos del mismo modo que trabajo para clientes."],
+k1:["Explains probate and inheritance in plain language for people who have just lost someone.","Explica sucesiones y herencias en lenguaje simple para quien acaba de perder a alguien."],
+k2:["Secure, temporary document collection for law firms, with signed links and no database.","Recolección segura y temporal de documentos para despachos de abogados, con enlace firmado y sin base de datos."],
+k3:["Official legal documents fetched from public sources, as clean text, with versions and what changed, for lawyers and for systems.","Documentos jurídicos oficiales obtenidos de fuentes públicas, en texto limpio, con versiones y lo que cambió, para abogados y para sistemas."],
+k4:["A professional law practice site in three languages, with no trackers and a simulator that runs in the browser.","Sitio profesional de abogacía en tres idiomas, sin rastreadores, con un simulador que calcula en el navegador."],
+kVisit:["Visit","Visitar"],
+nH:["Technical notes","Notas técnicas"],nP:["Short, practical texts to help you decide better.","Textos cortos y prácticos, para decidir mejor."],
+n1t:["AI that cites its source","IA que cita la fuente"],n1s:["Why an answer with its source is worth more than a polished one.","Por qué una respuesta con su origen vale más que una respuesta bonita."],
+n2t:["What not to paste into an AI","Qué no pegar en una IA"],n2s:["A short list for your team that fits on one page.","Una lista corta para el equipo, que cabe en una hoja."],
+n3t:["MCP on one page","MCP en una página"],n3s:["How an AI assistant gets to query your systems, with permission.","Cómo un asistente de IA pasa a consultar sus sistemas, con permiso."],
+n4t:["Automating without building a monster","Automatizar sin crear un monstruo"],n4s:["Three rules so automation doesn't become the next legacy system.","Tres reglas para que la automatización no se convierta en el próximo sistema heredado."],
+ptOnly:["In this prototype, the full text is in Portuguese.","En este prototipo, el texto completo está en portugués."],
+fEy:["Tool","Herramienta"],fH:["How much time does automation give back?","¿Cuánto tiempo devuelve la automatización?"],
+fP:["Pick a repetitive task and fill in the numbers. The math runs in your browser: nothing you type leaves this page.","Elija una tarea repetitiva y complete los números. El cálculo se hace en su navegador: nada de lo que escribe sale de aquí."],
+f1:["People who do the task","Personas que hacen la tarea"],f2:["Minutes each time","Minutos cada vez"],f3:["Times per week, per person","Veces por semana, por persona"],f4:["Hourly cost (R$)","Costo por hora (R$)"],f5:["How much can be automated","Cuánto se puede automatizar"],
+fo1:["hours per month","horas al mes"],fo2:["per month","al mes"],fo3:["hours per year","horas al año"],
+fN:["A simple estimate, to start the conversation. It does not replace a diagnosis.","Una estimación simple, para conversar. No reemplaza el diagnóstico."],
+fCta:["Talk about this task","Conversar sobre esta tarea"],
+qH:["I am Rodney Rinaldi","Soy Rodney Rinaldi"],
+q1:["I have worked with technology for decades. I saw the move from client-server to the web, from the web to the cloud and now from the cloud to artificial intelligence. Every shift brought the same question from companies: which part of this solves my problem?","Trabajo con tecnología desde hace décadas. Vi el paso del cliente-servidor a la web, de la web a la nube y, ahora, de la nube a la inteligencia artificial. Cada cambio trajo la misma pregunta de las empresas: ¿qué de esto resuelve mi problema?"],
+q2:["Today I build with AI every day, in my products and in my clients'. I am also a lawyer, and that matters: I read contracts, risk and personal data with the same care I read code.","Hoy construyo con IA todos los días, en mis productos y en los de mis clientes. También soy abogado, y eso pesa: leo contratos, riesgos y datos personales con el mismo cuidado con que leo código."],
+q3:["For legal matters, the address is <a href=\"https://rodneyrinaldi.adv.br\">rodneyrinaldi.adv.br</a>.","Para asuntos jurídicos, la dirección es <a href=\"https://rodneyrinaldi.adv.br\">rodneyrinaldi.adv.br</a>."],
+q4:["São Paulo, remote work","São Paulo, atención remota"],
+aEy:["Contact","Contacto"],aH:["How can I help?","¿Cómo puedo ayudar?"],aP:["Tell me in a few lines what is happening. I answer personally.","Cuénteme en pocas líneas lo que está pasando. Respondo personalmente."],
+ch3:["Call","Llamar"],fl1:["Name","Nombre"],fl2:["Email or phone","Correo o teléfono"],fl3:["What is happening?","¿Qué está pasando?"],fsend:["Send","Enviar"],
+fsent:["Prototype: nothing was sent. In the final version, the message arrives by email and nothing is stored.","Prototipo: no se envió nada. En la versión final, el mensaje llega por correo y no se guarda nada."],
+fpriv:["Your message becomes an email to me. Nothing is stored on the site.","Su mensaje se convierte en un correo para mí. Nada queda guardado en el sitio."],
+slogan:["From the problem to a working system.","Del problema al sistema funcionando."],
+ftOther:["Other sites","Otros sitios"],ftAdv:["law practice","abogacía"],ftCom:["personal card","tarjeta personal"],priv:["Privacy","Privacidad"],ftNote:["No trackers. No cookies.","Sin rastreadores. Sin cookies."],
+pv1:["This site uses no trackers, pixels, cookies, or third-party fonts or scripts.","Este sitio no usa rastreadores, píxeles, cookies ni fuentes o scripts de terceros."],
+pv2:["The contact form sends me an email. Nothing is stored on the site and the message content does not go into logs.","El formulario de contacto me envía un correo. Nada queda guardado en el sitio y el contenido del mensaje no va a registros."],
+pv3:["The estimator calculates in your browser. The numbers you type never leave your device.","El estimador calcula en su navegador. Los números que escribe no salen de su dispositivo."],
+pv4:["Visit counting is anonymous: no IP, no cookie and no identifier.","El conteo de visitas es anónimo: sin IP, sin cookie y sin identificador."],
+back:["Back","Volver"],close:["Close","Cerrar"],crumbL:["Breadcrumb","Ruta"],home:["Home","Inicio"],prev:["Previous","Anterior"],next:["Next","Siguiente"],talk:["Talk about this","Conversar sobre esto"]
+};
+const PTX={home:"Início",talk:"Conversar sobre isso",ptOnly:""};
+
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const root=document.documentElement,page=$('#page');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const isSvg=el=>el instanceof SVGElement;
+
+/* idioma */
+const ORIG=new Map(),ORIGL=new Map();
+$$('[data-t]').forEach(el=>ORIG.set(el,isSvg(el)?el.textContent:el.innerHTML));
+$$('[data-tl]').forEach(el=>ORIGL.set(el,el.getAttribute('aria-label')||''));
+const tr=(k,l=root.dataset.lang)=>l==='pt'?(PTX[k]??''):(T[k]?T[k][l==='en'?0:1]:(PTX[k]??''));
+function setLang(l,save){
+  root.dataset.lang=l;root.lang=l==='pt'?'pt-BR':l;
+  const i=l==='en'?0:1;
+  ORIG.forEach((pt,el)=>{const v=T[el.dataset.t];const s=l==='pt'||!v?pt:v[i];if(isSvg(el))el.textContent=s;else el.innerHTML=s});
+  ORIGL.forEach((pt,el)=>{const v=T[el.dataset.tl];el.setAttribute('aria-label',l==='pt'||!v?pt:v[i])});
+  $$('[data-setlang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.setlang===l)));
+  if(save)try{localStorage.setItem('rrdev-lang',l)}catch(e){}
+  estimate();if(current)render(current);
+}
+$$('[data-setlang]').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.setlang,true)));
+
+/* tema */
+const sysLight=matchMedia('(prefers-color-scheme: light)');
+const eff=()=>root.dataset.mode||(sysLight.matches?'light':'dark');
+const markEff=()=>root.dataset.eff=eff();
+sysLight.addEventListener('change',markEff);
+$$('.themebtn').forEach(b=>b.addEventListener('click',()=>{const m=eff()==='dark'?'light':'dark';root.dataset.mode=m;markEff();try{localStorage.setItem('rrdev-mode',m)}catch(e){}}));
+markEff();
+
+/* aleatório com semente (mesmo algoritmo do motif.ts do .adv.br) */
+function rng(seed){let h=2166136261;for(let i=0;i<seed.length;i++)h=Math.imul(h^seed.charCodeAt(i),16777619);
+  return()=>{h=Math.imul(h^(h>>>15),2246822507);h=Math.imul(h^(h>>>13),3266489909);return((h^=h>>>16)>>>0)/4294967296}}
+const r1=n=>Math.round(n*10)/10;
+
+/* figuras geométricas determinísticas dos cartões */
+const KINDS=['blob','circle','square','triangle','ring'];
+function blob(cx,cy,r,R){const n=5+Math.floor(R()*3);const p=Array.from({length:n},(_,i)=>{const a=i/n*Math.PI*2+R()*.4,d=r*(.72+R()*.42);return[cx+Math.cos(a)*d,cy+Math.sin(a)*d]});
+  const mid=i=>{const[a,b]=p[i%n],[c,d]=p[(i+1)%n];return[(a+c)/2,(b+d)/2]};let s=`M${r1(mid(0)[0])} ${r1(mid(0)[1])}`;
+  for(let i=1;i<=n;i++){const[x,y]=p[i%n],[mx,my]=mid(i);s+=`Q${r1(x)} ${r1(y)} ${r1(mx)} ${r1(my)}`}return s+'Z'}
+function motif(seed){const R=rng(seed),count=2+Math.floor(R()*2),first=Math.floor(R()*KINDS.length);let out='';
+  for(let i=0;i<count;i++){const kind=i===0?'blob':KINDS[(first+i*2)%KINDS.length];const col=`var(--m${1+Math.floor(R()*5)})`;
+    const cx=r1(62+R()*26-i*8),cy=r1(40+R()*24+i*6),r=r1((i===0?30:16)+R()*14);
+    const op=r1((.025+R()*.035+(kind==='ring'?.04:0))*1000)/1000*1.6;const rot=Math.round(R()*90);
+    const dx=Math.round((R()*2-1)*10),dy=Math.round((R()*2-1)*8),dr=Math.round((R()*2-1)*12);
+    const st=`style="--dx:${dx}px;--dy:${dy}px;--dr:${dr}deg"`;const f=`style="fill:${col};fill-opacity:calc(var(--mk) * ${op})"`;let sh;
+    if(kind==='blob')sh=`<path d="${blob(cx,cy,r,R)}" ${f} transform="rotate(${rot} ${cx} ${cy})"/>`;
+    else if(kind==='triangle')sh=`<path d="M${cx} ${r1(cy-r)}L${r1(cx+r*.95)} ${r1(cy+r*.7)}L${r1(cx-r*.95)} ${r1(cy+r*.7)}Z" stroke-linejoin="round" ${f} transform="rotate(${rot} ${cx} ${cy})"/>`;
+    else if(kind==='circle')sh=`<circle cx="${cx}" cy="${cy}" r="${r}" ${f}/>`;
+    else if(kind==='square')sh=`<rect x="${r1(cx-r)}" y="${r1(cy-r)}" width="${r1(r*2)}" height="${r1(r*2)}" rx="${r1(r*.45)}" ${f} transform="rotate(${rot} ${cx} ${cy})"/>`;
+    else sh=`<circle cx="${cx}" cy="${cy}" r="${r}" style="fill:none;stroke:${col};stroke-opacity:calc(var(--mk) * ${op});stroke-width:3"/>`;
+    out+=`<g class="ms" ${st}>${sh}</g>`}
+  return`<svg class="motif" viewBox="0 0 120 120" aria-hidden="true">${out}</svg>`}
+$$('.card').forEach(c=>c.insertAdjacentHTML('afterbegin',motif(c.dataset.id||c.dataset.seed||'x')));
+
+/* abertura: malha de nós em três camadas, sinais percorrendo as conexões */
+(function scene(){
+  const R=rng('rodneyrinaldi.dev.br'),wide=innerWidth>860;
+  const pts=(n,x0,x1,y0,y1)=>Array.from({length:n},()=>[r1(x0+R()*(x1-x0)),r1(y0+R()*(y1-y0))]);
+  const near=(P,k)=>{const E=new Set();P.forEach((p,i)=>{P.map((q,j)=>[j,(q[0]-p[0])**2+(q[1]-p[1])**2]).filter(([j])=>j!==i).sort((a,b)=>a[1]-b[1]).slice(0,k).forEach(([j])=>E.add(i<j?i+'-'+j:j+'-'+i))});return[...E].map(s=>s.split('-').map(Number))};
+  let g='';for(let x=20;x<1600;x+=40)for(let y=20;y<900;y+=40)g+=`<circle class="gridpt" cx="${x}" cy="${y}" r="1.2"/>`;
+  $('#ly1').innerHTML=g;
+  const x0=wide?640:120;
+  const M=pts(34,x0,1580,60,860),ME=near(M,2);
+  $('#ly2').innerHTML=ME.map(([a,b])=>`<line class="e" x1="${M[a][0]}" y1="${M[a][1]}" x2="${M[b][0]}" y2="${M[b][1]}"/>`).join('')+M.map(p=>`<circle class="n" cx="${p[0]}" cy="${p[1]}" r="${r1(1.6+R()*2)}" opacity=".7"/>`).join('');
+  const F=pts(10,wide?860:200,1540,120,780),FE=near(F,2);
+  let s=FE.map(([a,b])=>`<line class="e" style="stroke-width:1.5" x1="${F[a][0]}" y1="${F[a][1]}" x2="${F[b][0]}" y2="${F[b][1]}"/>`).join('');
+  s+=F.map((p,i)=>(i%3===0?`<circle class="halo" cx="${p[0]}" cy="${p[1]}" r="18"/>`:'')+`<circle class="nf" cx="${p[0]}" cy="${p[1]}" r="${i%3===0?7:5}"/>`).join('');
+  if(!reduce)FE.forEach(([a,b],i)=>{if(i%2)return;const d=`M${F[a][0]} ${F[a][1]}L${F[b][0]} ${F[b][1]}`;s+=`<circle class="pulse" r="3.2"><animateMotion dur="${(2.4+R()*2.6).toFixed(1)}s" begin="${(R()*3).toFixed(1)}s" repeatCount="indefinite" path="${d}"/></circle>`});
+  $('#ly3').innerHTML=s;
+  const hero=$('#hero'),spot=$('.spot');
+  if(!reduce&&matchMedia('(hover: hover)').matches)hero.addEventListener('pointermove',e=>{const b=hero.getBoundingClientRect();
+    hero.style.setProperty('--mx',((e.clientX-b.left)/b.width*2-1).toFixed(3));hero.style.setProperty('--my',((e.clientY-b.top)/b.height*2-1).toFixed(3));
+    spot.style.setProperty('--px',(e.clientX-b.left)+'px');spot.style.setProperty('--py',(e.clientY-b.top)+'px')});
+})();
+
+/* órbita: satélites nos anéis */
+if(!reduce){let s='';[[110,14],[190,22],[190,30]].forEach(([r,d],i)=>{s+=`<circle class="sat" r="4"><animateMotion dur="${d}s" begin="-${i*5}s" repeatCount="indefinite" path="M${250-r} 250a${r} ${r} 0 1 1 ${2*r} 0a${r} ${r} 0 1 1 -${2*r} 0"/></circle>`});$('#sats').innerHTML=s}
+
+/* rolagem: cabeçalho, paralaxe, trilho e figuras no celular */
+const topbar=$('#top'),como=$('#como'),steps=$$('.step'),hero=$('#hero'),touch=matchMedia('(hover: none)');
+function onScroll(){
+  const y=scrollY,vh=innerHeight;
+  topbar.classList.toggle('solid',y>40);
+  if(!reduce&&y<vh*1.2)hero.style.setProperty('--sy',(y/vh).toFixed(3));
+  const r=como.getBoundingClientRect(),p=Math.min(1,Math.max(0,(vh*.72-r.top)/(r.height*.75)));
+  como.style.setProperty('--prog',p.toFixed(3));steps.forEach((s,i)=>s.classList.toggle('on',p>=i/(steps.length-1)-.02));
+  if(touch.matches&&!reduce)$$('.card').forEach(c=>{const b=c.getBoundingClientRect();if(b.bottom<0||b.top>vh)return;c.style.setProperty('--cross',(1-(b.top+b.height/2)/vh*2).toFixed(3))});
+}
+let ticking=false;addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(()=>{onScroll();ticking=false})}},{passive:true});onScroll();
+
+/* estimador (conta pura, a mesma que vai para src/lib/estimate.ts) */
+function calc({people,minutes,times,cost,share}){const hm=people*minutes*times*52/12/60*share/100;return{hm,cost:hm*cost,hy:hm*12}}
+function estimate(){
+  const v=id=>Math.max(0,Number($('#'+id).value)||0);
+  const out=calc({people:v('e-people'),minutes:v('e-min'),times:v('e-times'),cost:v('e-cost'),share:v('e-share')});
+  const loc={pt:'pt-BR',en:'en-US',es:'es-ES'}[root.dataset.lang];
+  const n=new Intl.NumberFormat(loc,{maximumFractionDigits:0}),c=new Intl.NumberFormat(loc,{style:'currency',currency:'BRL',maximumFractionDigits:0});
+  $('#r-hm').textContent=n.format(out.hm);$('#r-cost').textContent=c.format(out.cost);$('#r-hy').textContent=n.format(out.hy);
+  $('#o-share').textContent=v('e-share')+'%';
+}
+$('#est').addEventListener('input',estimate);
+
+/* formulário (protótipo: não envia) */
+$('#form').addEventListener('submit',e=>{e.preventDefault();$('#status').hidden=false});
+
+/* celular: Mais */
+const morebtn=$('#morebtn'),mmore=$('#mmore');
+morebtn.addEventListener('click',()=>{const o=mmore.hidden;mmore.hidden=!o;morebtn.setAttribute('aria-expanded',String(o))});
+const closeMore=()=>{mmore.hidden=true;morebtn.setAttribute('aria-expanded','false')};
+
+/* painéis com endereço (#desafio/<id>, #nota/<id>, #privacidade) */
+const GROUPS={desafio:{sel:'#desafios .card[data-id]',label:'nDes',anchor:'desafios',cta:true},nota:{sel:'#notas .card[data-id]',label:'nNotas',anchor:'notas'},privacidade:{single:'#privacidade-src',label:'priv'}};
+const sheet=$('#sheet'),ovl=$('#ovl'),body=$('#sheet-body'),crumb=$('#crumb'),prev=$('#sh-prev'),next=$('#sh-next');
+let current=null,opener=null,pendingScroll=null;
+function parse(h){h=decodeURIComponent((h||'').replace(/^#/,''));const[k,id]=h.split('/');if(k==='privacidade')return{k};if(GROUPS[k]&&GROUPS[k].sel&&id)return{k,id};return null}
+function lbl(el){return el?$('h3',el).textContent:''}
+function render(r){
+  const g=GROUPS[r.k];let src,items=[],i=0;
+  if(g.single)src=$(g.single);else{items=$$(g.sel);i=items.findIndex(c=>c.dataset.id===r.id);if(i<0)return false;src=items[i]}
+  const title=$('h3',src).innerHTML,sum=$(':scope > p',src),det=$('.detail',src).cloneNode(true);
+  body.innerHTML='';const h=document.createElement('h2');h.id='sheet-title';h.tabIndex=-1;h.innerHTML=title;body.append(h);
+  if(sum&&!g.single){const p=document.createElement('p');p.className='sum';p.innerHTML=sum.innerHTML;body.append(p)}
+  det.querySelectorAll('.ptonly').forEach(p=>p.textContent=tr('ptOnly'));body.append(det);
+  if(g.cta)body.insertAdjacentHTML('beforeend',`<a class="btn main" href="#ajuda">${tr('talk')}<svg class="ico"><use href="#i-arrow"/></svg></a>`);
+  const home=root.dataset.lang==='pt'?'Início':tr('home');
+  crumb.innerHTML=`<span>${home}</span><span>${$(`[data-t="${g.label}"]`).textContent}</span>`+(g.single?'':`<span>${$('h3',src).textContent}</span>`);
+  const set=(a,el)=>{a.hidden=!el;if(el){a.href=`#${r.k}/${el.dataset.id}`;$('span',a).textContent=lbl(el)}};
+  set(prev,items[i-1]);set(next,items[i+1]);
+  current=r;return true;
+}
+function show(r){
+  if(!render(r))return;
+  if(sheet.hidden){sheet.hidden=false;ovl.hidden=false;root.classList.add('lock');page.inert=true;closeMore();
+    requestAnimationFrame(()=>{sheet.classList.add('on');ovl.classList.add('on')})}
+  body.scrollTop=0;$('#sheet-title').focus({preventScroll:true});
+}
+function hide(){
+  if(!current)return;current=null;sheet.classList.remove('on');ovl.classList.remove('on');
+  setTimeout(()=>{sheet.hidden=true;ovl.hidden=true;root.classList.remove('lock');page.inert=false;
+    if(pendingScroll){const t=pendingScroll;pendingScroll=null;scrollToSection(t)}else if(opener)opener.focus({preventScroll:true});opener=null},reduce?0:300);
+}
+function route(){const r=parse(location.hash);r?show(r):hide()}
+function depth(){return(history.state&&history.state.d)||0}
+function go(h){history.pushState({d:depth()+1},'',h);route()}
+function closeHome(){const d=depth();if(d>0)history.go(-d);else{history.replaceState(null,'',location.pathname+location.search);hide()}}
+function scrollToSection(id){const t=document.getElementById(id);if(!t)return;t.scrollIntoView({behavior:reduce?'auto':'smooth'});t.focus({preventScroll:true})}
+addEventListener('popstate',route);
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="#"]');if(!a)return;const h=a.getAttribute('href');
+  const r=parse(h);if(r){e.preventDefault();if(!current)opener=a;go(h);return}
+  const id=h.slice(1);if(id&&document.getElementById(id)){e.preventDefault();closeMore();if(current){pendingScroll=id;closeHome()}else scrollToSection(id==='inicio'?'inicio':id)}
+});
+$('#sh-close').addEventListener('click',closeHome);
+$('#sh-back').addEventListener('click',()=>depth()>0?history.back():closeHome());
+ovl.addEventListener('click',closeHome);
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(current)closeHome();else closeMore()}});
+
+setLang(root.dataset.lang,false);
+route();
+</script>
+</body>
+</html>

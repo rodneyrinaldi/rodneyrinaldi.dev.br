@@ -1,0 +1,221 @@
+/* Base and shared classes. Values come from tokens.css only. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html {
+  scrollbar-gutter: stable;
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: var(--header-h);
+}
+
+html.panel-open {
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: var(--fs-body) / 1.6 var(--f-text);
+  overflow-x: clip;
+}
+
+a {
+  color: inherit;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--f-display);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin: 0;
+  text-wrap: balance;
+}
+
+h2 {
+  font-weight: 300;
+  font-size: var(--fs-h2);
+}
+
+h3 {
+  font-weight: 600;
+  font-size: var(--fs-h3);
+  line-height: 1.25;
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 3px;
+}
+
+[tabindex="-1"]:focus {
+  outline: none;
+}
+
+.container {
+  max-width: calc(var(--max) + 2 * var(--gutter));
+  padding-inline: var(--gutter);
+  margin-inline: auto;
+  width: 100%;
+}
+
+.band {
+  padding-block: var(--band-pad);
+  scroll-margin-top: var(--s6);
+}
+
+.band-alt {
+  background: var(--bg-alt);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  font: 500 var(--fs-tiny) / 1 var(--f-mono);
+  letter-spacing: 0.04em;
+  color: var(--signal);
+  margin: 0 0 var(--s4);
+}
+
+.eyebrow::before {
+  content: "";
+  width: var(--s5);
+  height: 1px;
+  background: currentColor;
+}
+
+.lead {
+  font-size: var(--fs-lead);
+  color: var(--text-soft);
+  max-width: 60ch;
+  margin-top: var(--s4);
+}
+
+.note {
+  font-size: var(--fs-small);
+  color: var(--text-soft);
+  margin: 0;
+}
+
+.mono {
+  font-family: var(--f-mono);
+  font-size: var(--fs-tiny);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s3);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s3);
+  min-height: var(--btn-h);
+  padding: 0 var(--s5);
+  border-radius: var(--r-s);
+  font: 600 var(--fs-btn) / 1 var(--f-text);
+  text-decoration: none;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  transition:
+    background 0.25s,
+    border-color 0.25s;
+}
+
+.btn:hover {
+  border-color: var(--heading-accent);
+}
+
+.btn svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+
+.btn-main {
+  background: var(--c-terracotta);
+  border-color: var(--c-terracotta);
+  color: var(--c-btn-ink);
+}
+
+.btn-main:hover {
+  background: var(--c-btn-hover);
+  border-color: var(--c-btn-hover);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: fixed;
+  left: var(--s4);
+  top: -100px;
+  z-index: 100;
+  padding: var(--s3) var(--s4);
+  border-radius: var(--r-s);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--sh-2);
+}
+
+.skip-link:focus {
+  top: var(--s4);
+}
+
+.draft {
+  display: inline-block;
+  margin-top: var(--s4);
+  padding: var(--s1) var(--s2);
+  border: 1px dashed var(--warm);
+  border-radius: var(--r-xs);
+  font: var(--fs-tiny) / 1.4 var(--f-mono);
+  color: var(--warm);
+}
+
+@media (max-width: 860px) {
+  body {
+    padding-bottom: var(--mobile-bar-h);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}

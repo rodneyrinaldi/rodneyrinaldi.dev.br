@@ -1,0 +1,111 @@
+.tool {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: var(--s5);
+  align-items: stretch;
+}
+
+.compact {
+  grid-template-columns: 1fr;
+  margin-top: var(--s5);
+}
+
+@media (max-width: 860px) {
+  .tool {
+    grid-template-columns: 1fr;
+  }
+}
+
+.fields {
+  display: grid;
+  gap: var(--s4);
+  padding: var(--s5);
+  border: 1px solid var(--line);
+  border-radius: var(--r-l);
+  background: var(--surface);
+}
+
+.field {
+  display: grid;
+  grid-template-columns: 1fr 132px;
+  align-items: center;
+  gap: var(--s3);
+}
+
+.field label {
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.field input[type="number"] {
+  width: 100%;
+  min-height: var(--btn-h);
+  padding: 0 var(--s3);
+  border: 1px solid var(--line);
+  border-radius: var(--r-s);
+  background: var(--bg);
+  color: var(--text);
+  font: 500 var(--fs-body) / 1 var(--f-mono);
+  text-align: right;
+}
+
+.range {
+  grid-template-columns: 1fr;
+}
+
+.rangeLine {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+}
+
+.rangeLine input {
+  flex: 1;
+  accent-color: var(--signal);
+  min-height: var(--touch);
+}
+
+.rangeLine output {
+  font: 600 var(--fs-body) / 1 var(--f-mono);
+  min-width: 56px;
+  text-align: right;
+}
+
+.result {
+  display: grid;
+  gap: var(--s3);
+  padding: var(--s5);
+  border-radius: var(--r-l);
+  background: var(--signal-soft);
+  border: 1px solid var(--line);
+}
+
+.big {
+  display: grid;
+  gap: 2px;
+}
+
+.big b {
+  font: 300 clamp(36px, 4.6vw, 56px) / 1 var(--f-display);
+  letter-spacing: -0.03em;
+}
+
+.compact .big b {
+  font-size: clamp(32px, 4vw, 44px);
+}
+
+.big span {
+  color: var(--text-soft);
+  font-size: var(--fs-small);
+}
+
+.cta {
+  justify-self: start;
+  margin-top: auto;
+}
+
+@media (max-width: 420px) {
+  .field {
+    grid-template-columns: 1fr 104px;
+  }
+}

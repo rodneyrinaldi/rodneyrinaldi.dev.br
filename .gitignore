@@ -1,0 +1,23 @@
+# dependências e build
+node_modules/
+.next/
+out/
+.vercel/
+*.tsbuildinfo
+next-env.d.ts
+
+# testes de ponta a ponta
+playwright-report/
+test-results/
+blob-report/
+
+# segredos
+.env
+.env.*
+!.env.example
+
+# sistema
+.DS_Store
+Thumbs.db
+*.log
+.claude/settings.local.json

@@ -1,0 +1,23 @@
+.motif {
+  pointer-events: none;
+  overflow: visible;
+}
+
+.part {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 1.1s var(--ease);
+  transform: translate(calc(var(--cross, 0) * var(--dx)), calc(var(--cross, 0) * var(--dy))) rotate(calc(var(--cross, 0) * var(--dr)));
+}
+
+:global(a:hover) > .motif .part,
+:global(li:hover) > .motif .part,
+:global(article:hover) > .motif .part {
+  --cross: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .part {
+    transform: none;
+  }
+}

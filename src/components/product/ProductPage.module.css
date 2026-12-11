@@ -115,15 +115,16 @@
 /* how it works: the diagram beside the steps */
 .howIn {
   display: grid;
-  grid-template-columns: minmax(260px, 0.8fr) 1.2fr;
+  grid-template-columns: minmax(260px, 0.7fr) 1.3fr;
   gap: var(--s6);
   align-items: center;
   margin-top: var(--s7);
 }
 
+/* the four steps in two rows of two, wider cards (D-051) */
 .howIn .steps {
   margin-top: 0;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 /* diagram: content and product inside the computer, MCP, Claude */
@@ -490,6 +491,10 @@
 
 /* phones: the bar keeps the logo, theme and language; the call to contact stays in the opening */
 @media (max-width: 560px) {
+  .howIn .steps {
+    grid-template-columns: 1fr;
+  }
+
   .rr {
     height: 28px;
   }

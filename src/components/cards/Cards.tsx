@@ -6,6 +6,7 @@ import Image from "next/image";
 import { ArrowRight, BookOpen, ExternalLink, Sparkles } from "lucide-react";
 import { TAG_LABEL, type Challenge, type Note, type Profile, type Project } from "@/lib/content";
 import { pick, type Locale } from "@/lib/i18n";
+import type { Product } from "@/lib/products";
 import { pathOf } from "@/lib/routes";
 import { t } from "@/lib/texts";
 import { Motif } from "../Motif";
@@ -25,6 +26,40 @@ export function ChallengeCard({ challenge, lang }: { challenge: Challenge; lang:
       <span className={styles.text}>{text.summary}</span>
       <span className={styles.go}>
         {pick(t.open, lang)} <ArrowRight aria-hidden="true" />
+      </span>
+    </a>
+  );
+}
+
+/** Product with its landing page here (D-042): a page of its own, opened in a new tab (D-043). */
+export function ProductCard({ product, lang }: { product: Product; lang: Locale }) {
+  const text = pick(product.text, lang);
+  return (
+    <a className={`${styles.card} ${styles.project}`} href={pathOf(`product:${product.id}`, lang)} target="_blank" rel="noopener" data-no-panel>
+      <Image
+        className={`${styles.shot} ${styles.logoShot}`}
+        src={product.logo.src}
+        alt=""
+        width={product.logo.width}
+        height={product.logo.height}
+        sizes="(max-width: 640px) 100vw, 320px"
+        unoptimized
+      />
+      <span className={styles.tag}>
+        <Sparkles aria-hidden="true" />
+        {pick(product.stage, lang)}
+      </span>
+      <b className={styles.title}>{product.name}</b>
+      <span className={styles.chips}>
+        {product.tags.map((tag) => (
+          <span key={tag} className={`${styles.tag} ${styles.plain}`}>
+            {tag}
+          </span>
+        ))}
+      </span>
+      <span className={styles.text}>{text.tagline}</span>
+      <span className={styles.go}>
+        {pick(t.productSee, lang)} <ArrowRight aria-hidden="true" />
       </span>
     </a>
   );
@@ -50,7 +85,13 @@ export function NoteCard({ note, lang }: { note: Note; lang: Locale }) {
 
 export function ProjectCard({ project, lang }: { project: Project; lang: Locale }) {
   return (
-    <a className={`${styles.card} ${styles.project}`} href={project.url} target="_blank" rel="noopener" data-no-panel>
+    <a
+      className={`${styles.card} ${styles.project}`}
+      href={project.product ? pathOf(`product:${project.product}`, lang) : project.url}
+      target="_blank"
+      rel="noopener"
+      data-no-panel
+    >
       {/* Thumbnail of the project's home page (D-038); decorative, the host name says where the link goes. */}
       <Image className={styles.shot} src={`/projetos/${project.id}.webp`} alt="" width={640} height={400} sizes="(max-width: 640px) 100vw, 320px" unoptimized />
       <b className={styles.host}>{project.host}</b>

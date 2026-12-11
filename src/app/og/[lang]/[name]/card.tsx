@@ -12,6 +12,7 @@ import { join } from "node:path";
 import { TAG_LABEL, challengeById, challenges, noteById, notes } from "@/lib/content";
 import { pick, type Locale } from "@/lib/i18n";
 import { motifSvg } from "@/lib/motif";
+import { productById, products } from "@/lib/products";
 import type { View } from "@/lib/routes";
 import { phoneDisplay, site } from "@/lib/site";
 import { t } from "@/lib/texts";
@@ -60,6 +61,18 @@ export function cardOf(view: View, lang: Locale): Card | null {
       if (!n) return null;
       const x = pick(n.text, lang);
       return { label: `${L(t.navNotes)} · ${n.tag}`, title: x.title, text: x.summary, art: { kind: "motif", seeds: [n.id] } };
+    }
+    case "products":
+      return {
+        label: L(t.navProducts),
+        title: L(t.productsTitle),
+        text: L(t.productsLead),
+        art: { kind: "motif", seeds: products.slice(0, 3).map((p) => p.id) },
+      };
+    case "product": {
+      const p = productById(id);
+      if (!p) return null;
+      return { label: `${L(t.navProducts)} · ${L(p.stage)}`, title: p.name, text: pick(p.text, lang).tagline, art: { kind: "motif", seeds: [p.id] } };
     }
     case "estimator":
       return { label: L(t.estShort), title: L(t.estTitle), text: L(t.estDescription), art: { kind: "motif", seeds: ["estimador", "processo-manual"] } };

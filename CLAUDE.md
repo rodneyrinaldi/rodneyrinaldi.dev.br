@@ -22,6 +22,7 @@ alguém capaz de resolvê-lo?
 | Endereços e idiomas | `src/lib/routes.ts`, `src/lib/i18n.ts` |
 | Textos de interface | `src/lib/texts.ts` (tuplas `[pt, en, es]`) |
 | Desafios, notas, perfis, projetos | `src/lib/content.ts` |
+| Produtos e landing pages | `src/lib/products.ts` (rotas em `app/(landing)`, D-043) |
 | Contato e links | `src/lib/site.ts` |
 | Cores, espaços, fontes | `src/styles/tokens.css` |
 | Conteúdo dos painéis | `src/components/panel/views.tsx` |
@@ -31,6 +32,8 @@ alguém capaz de resolvê-lo?
 - **Voz:** primeira pessoa, simples; detalhe técnico nos painéis. Sem emojis, sem travessão (– —).
   Espanhol com "usted". Todo texto ao visitante nos três idiomas. Código, nomes e commits em inglês.
 - **Ética:** sem OAB no .dev.br; jurídico aponta para o .adv.br.
+- **Produtos (D-039):** produto não jurídico tem a única landing page oficial aqui, na área de produtos;
+  produto exclusivamente jurídico fica no .adv.br; outros sites só referenciam.
 - **Privacidade:** formulário só envia e-mail, nada guardado, conteúdo nunca em log. Contagem de acessos
   sem IP, cookie ou identificador.
 - **Terceiros:** nada de terceiros no navegador (fonte, script, pixel, iframe). A CSP só permite o próprio

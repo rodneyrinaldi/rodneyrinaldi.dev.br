@@ -1,6 +1,6 @@
 /**
  * Languages in the address (D-008): Portuguese has no prefix, English /en, Spanish /es.
- * Internally every page lives under app/[lang], so "/quem-sou" is served from "/pt/quem-sou"
+ * Internally every page lives under app/(site)/[lang] or app/(landing)/[lang], so "/quem-sou" is served from "/pt/quem-sou"
  * (rewrite, the address stays the same) and "/pt/..." is redirected to the address without prefix.
  */
 import { NextResponse, type NextRequest } from "next/server";
@@ -23,5 +23,5 @@ export function proxy(request: NextRequest) {
 export const config = {
   // Not for files: Next.js internals, the API, the share images and the metadata files
   // (path-to-regexp cannot express "has an extension", so they are listed).
-  matcher: ["/((?!_next/|api/|og/|icon\\.svg|apple-icon|favicon\\.ico|projetos/|sitemap\\.xml|robots\\.txt).*)"],
+  matcher: ["/((?!_next/|api/|og/|icon\\.svg|apple-icon|favicon\\.ico|projetos/|telas/|marcas/|sitemap\\.xml|robots\\.txt).*)"],
 };

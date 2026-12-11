@@ -12,6 +12,9 @@ const PAGES = [
   "/quem-sou",
   "/como-posso-ajudar",
   "/privacidade",
+  "/produtos",
+  "/produtos/aty-mcp",
+  "/es/productos/aty-mcp",
 ];
 
 for (const path of PAGES) {
@@ -103,4 +106,22 @@ test("project thumbnails are served from the site itself (D-038)", async ({ page
   for (const src of await shots.evaluateAll((imgs) => imgs.map((img) => img.getAttribute("src") ?? ""))) {
     expect((await page.request.get(src)).status(), src).toBe(200);
   }
+});
+
+test("a product landing page stands alone and opens in a new tab (D-043)", async ({ page }) => {
+  await page.goto("/");
+  const card = page.locator("#produtos a[href='/produtos/aty-mcp']");
+  await expect(card).toHaveAttribute("target", "_blank");
+  for (const path of ["/produtos/aty-mcp", "/en/products/aty-mcp", "/es/productos/aty-mcp"]) {
+    const response = await page.goto(path);
+    expect(response?.status(), path).toBe(200);
+    await expect(page.locator("a[data-home]")).toHaveCount(0);
+    await expect(page.locator("h1")).toHaveText("ATY-MCP");
+    await expect(page.locator("#contato form")).toBeVisible();
+  }
+});
+
+test("the ATY-MCP project card opens its landing page (D-050)", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("#casos a[href='/produtos/aty-mcp']")).toHaveAttribute("target", "_blank");
 });

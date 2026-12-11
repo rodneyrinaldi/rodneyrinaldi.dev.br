@@ -29,6 +29,19 @@ alguém capaz de resolvê-lo?
 
 Fonte única: `src/lib/routes.ts`. Nenhum endereço escrito à mão em componente.
 
+## Produtos (D-039)
+
+- Produto não jurídico (tecnologia, IA, automação, produtividade, negócios, público geral) tem a sua única
+  landing page oficial aqui, numa área de produtos. Produto exclusivamente jurídico: landing no .adv.br.
+- Os outros sites, inclusive o pessoal (rodneyrinaldi.com.br), só referenciam a landing com link.
+- "Projetos que construí" é portfólio (cartão com link), não landing page.
+- Área: `/produtos` (lista, painel) e `/produtos/<nome>` (landing). Dados em `src/lib/products.ts`, página em
+  `src/components/product/ProductPage.tsx`, sempre na mesma ordem (D-042).
+- A landing é independente e abre em aba nova: sem cabeçalho, menu, painéis ou rodapé do site; barra,
+  contato e rodapé próprios. Rotas em `app/(landing)/[lang]`, uma pasta por idioma (D-043).
+- Home com a seção Produtos e rodapé com o link, só quando há produto.
+- Produtos: ATY-MCP (`/produtos/aty-mcp`, em desenvolvimento; D-044).
+
 ## Painéis (D-005)
 
 - Abrem sobre a página com endereço próprio; Voltar, trilha, Fechar, Anterior/Próxima; Esc fecha.
@@ -41,7 +54,8 @@ Fonte única: `src/lib/routes.ts`. Nenhum endereço escrito à mão em component
   Referência: `prototipo/v2.html`.
 - Faixa do acompanhamento e rodapé sempre escuros, nos dois temas (classe `.scheme-dark` em `tokens.css`).
 - Cartões de perfis com o mesmo desenho dos outros cartões.
-- Cartões de projeto com miniatura da página inicial do projeto, servida pelo próprio domínio (D-038).
+- Cartões de projeto com miniatura da página inicial do projeto, servida pelo próprio domínio, sem mostrar
+  número da OAB (D-038, D-041). Produto jurídico aponta para a landing dele no .adv.br.
 - Figuras dos cartões sorteadas a cada visita, sempre inteiras dentro do cartão, paradas em repouso e passeando no hover (no toque, com a rolagem); sem movimento com movimento reduzido (D-034, D-035, D-037).
 - Dois temas por `light-dark()`; segue o sistema até o visitante escolher; escolha salva só no navegador.
 - Todas as cores, espaços, raios, sombras e fontes em `src/styles/tokens.css`; nenhum valor solto em módulo.

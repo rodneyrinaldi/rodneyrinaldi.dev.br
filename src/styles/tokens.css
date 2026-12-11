@@ -18,6 +18,8 @@
   --c-flare: #ff8f45;
   --c-rail: light-dark(#8fa6b6, #6e8ca0);
   --c-white: #ffffff;
+  /* seal of the author's logo with the name (D-048) */
+  --logo-mark: #ff2a2a;
   --c-btn-ink: light-dark(#ffffff, #160803);
   --c-btn-hover: light-dark(#a93a0c, #ff8452);
 

@@ -211,6 +211,36 @@ export const t = {
   ],
   visit: ["Visitar", "Visit", "Visitar"],
 
+  // products (D-039, D-042)
+  navProducts: ["Produtos", "Products", "Productos"],
+  productsTitle: ["Produtos", "Products", "Productos"],
+  productsLead: [
+    "Ferramentas minhas para quem trabalha com IA, cada uma com a sua página.",
+    "My own tools for people who work with AI, each with its own page.",
+    "Herramientas mías para quien trabaja con IA, cada una con su página.",
+  ],
+  productsDescription: [
+    "Ferramentas de IA e tecnologia criadas por Rodney Rinaldi, cada uma com a sua página oficial.",
+    "AI and technology tools built by Rodney Rinaldi, each with its official page.",
+    "Herramientas de IA y tecnología creadas por Rodney Rinaldi, cada una con su página oficial.",
+  ],
+  productSee: ["Conhecer", "Learn more", "Conocer"],
+  productHow: ["Como funciona", "How it works", "Cómo funciona"],
+  productData: ["Onde ficam os seus dados", "Where your data stays", "Dónde quedan sus datos"],
+  productStatus: ["Situação e preço", "Status and price", "Situación y precio"],
+  productFaq: ["Perguntas frequentes", "Frequently asked questions", "Preguntas frecuentes"],
+  productTalk: ["Falar sobre o produto", "Talk about the product", "Hablar sobre el producto"],
+  productTalkLead: [
+    "Conte o que você quer guardar e como pretende usar. Eu respondo pessoalmente.",
+    "Tell me what you want to keep and how you plan to use it. I answer personally.",
+    "Cuénteme qué quiere guardar y cómo piensa usarlo. Le respondo personalmente.",
+  ],
+  productBy: ["Um produto de Rodney Rinaldi", "A product by Rodney Rinaldi", "Un producto de Rodney Rinaldi"],
+  productNavData: ["Seus dados", "Your data", "Sus datos"],
+  productNavPrice: ["Preço", "Price", "Precio"],
+  productNavFaq: ["Perguntas", "Questions", "Preguntas"],
+  productNavContact: ["Contato", "Contact", "Contacto"],
+
   // notes
   notesTitle: ["Notas técnicas", "Technical notes", "Notas técnicas"],
   notesLead: [

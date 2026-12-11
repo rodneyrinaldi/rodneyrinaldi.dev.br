@@ -31,6 +31,21 @@ caminhos.
 - O projeto de origem é **consulta**, não dependência: copie e adapte o que servir, sem importar nada dele e
   sem alterar nada lá.
 - Respostas curtas, dev para dev. Sem excesso de engenharia. Commit e push só quando o autor pedir.
+- **Regra de exclusividade de produtos** (diretiva do autor, 11/12/2026, texto sem mudança de palavras):
+
+  > Cada produto deve possuir apenas uma landing page oficial.
+  >
+  > O site pessoal apenas referencia produtos.
+  >
+  > Landing pages jurídicas pertencem ao site jurídico.
+  >
+  > Landing pages tecnológicas pertencem ao site de desenvolvimento.
+
+  Na prática: landing page de produto **tecnológico** mora aqui, numa área de produtos própria. Produto
+  **jurídico** (para advogados, escritórios, departamentos jurídicos, compliance, LGPD, contratos ou
+  atividades jurídicas) tem a landing na página B2B do **rodneyrinaldi.adv.br**, em `/b2b/<produto>` (D-041 a
+  D-044 de lá) e aqui aparece no máximo como link. O **rodneyrinaldi.com.br** só referencia. Nenhuma landing
+  é duplicada entre os sites. Não se pergunta se a regra vale, só como se aplica (pergunta C-18).
 
 ---
 
@@ -265,6 +280,7 @@ contagem de acessos e /status, check-config, processo de decisões.
 | Assessoria mensal por perfis | Acompanhamento técnico mensal (CTO fracionário) por perfis: escritórios, clínicas, comércio, startups, ONGs... |
 | Leituras jurídicas | Notas técnicas curtas e práticas |
 | Simulador de partilha | Ferramenta no navegador: estimador de automação (horas poupadas), diagnóstico de maturidade digital ou checklist de LGPD técnica |
+| (não existe) | **Produtos tecnológicos:** uma landing oficial por produto não jurídico; produtos jurídicos só como link para o .adv.br |
 | Quem sou (advogado) | Quem sou (desenvolvedor, com o advogado como diferencial) |
 | Ética da OAB | A definir (C-07) |
 | Selo "rr" petróleo | A definir (C-08) |
@@ -318,6 +334,10 @@ protótipo.
 - **C-16 Serviços.** Domínio `rodneyrinaldi.dev.br` no Registro.br; remetente `site@rodneyrinaldi.dev.br`
   no Resend; schema Supabase `rodneyrinaldidev`; contato no mesmo telefone e e-mail do .adv.br?
 - **C-17 Primeira versão.** O que entra na 1.0 e o que fica para depois.
+- **C-18 (B) Produtos tecnológicos.** Quais produtos não jurídicos do autor ganham landing aqui, qual o modelo
+  comum da landing (problema, para quem, como funciona, recursos, privacidade, situação, chamada principal,
+  perguntas frequentes) e onde a área fica no menu e na home. Produto jurídico não entra: só link para o
+  .adv.br.
 
 ---
 
@@ -348,6 +368,7 @@ protótipo.
 9. Rodapé com marca, contato, links e o link para o .adv.br e o .com.br.
 10. Painéis com endereço por hash (`#desafio/<id>`), trilha, Voltar, Fechar, Anterior/Próxima e Esc.
 11. A ferramenta do nicho (C-12), com a conta rodando no navegador.
+12. Se C-18 confirmar produtos: a vitrine e uma landing completa, por hash (`#produto/<slug>`).
 
 **Como mostrar:** abrir o arquivo no navegador do autor e fazer capturas em 1440 px e 390 px, nos dois
 temas. Listar em poucas linhas o que foi adaptado do .adv.br e o que é novo, e perguntar o que ajustar.
@@ -378,6 +399,9 @@ Fazer na ordem, conferindo cada item. Ao final, nada pode ficar com nome, domín
    - `checar-pagina`: checklist de entrega (protótipo, dois temas, três idiomas, celular, sem JavaScript,
      movimento reduzido, acessibilidade, CSP, sem valor solto fora dos tokens, rotas pelo `routes.ts`).
    - `revisar-texto`: voz, ética, sem emojis, sem travessão, tuplas completas nos três idiomas.
+   - `adicionar-produto`: aplica a regra de exclusividade (produto jurídico vai para o .adv.br, aqui só link;
+     produto tecnológico ganha a landing oficial aqui), cria o registro, a rota, a miniatura e a decisão.
+   O `CLAUDE.md` repete a regra de exclusividade entre as regras que não se negociam.
 8. Hook opcional (perguntar ao autor) que roda `npm run typecheck` ao fim de cada edição em `src/`.
 
 ### 10.3 Projeto

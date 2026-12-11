@@ -1,3 +1,4 @@
+import { products } from "@/lib/products";
 import { pick, type Locale } from "@/lib/i18n";
 import { pathOf } from "@/lib/routes";
 import { phoneDisplay, site, whatsappUrl } from "@/lib/site";
@@ -10,6 +11,7 @@ export function SiteFooter({ lang }: { lang: Locale }) {
   const links = [
     { href: pathOf("challenges", lang), label: pick(t.navChallenges, lang) },
     { href: pathOf("support", lang), label: pick(t.navSupport, lang) },
+    ...(products.length > 0 ? [{ href: pathOf("products", lang), label: pick(t.navProducts, lang) }] : []),
     { href: pathOf("estimator", lang), label: pick(t.estShort, lang) },
     { href: pathOf("notes", lang), label: pick(t.navNotes, lang) },
     { href: pathOf("about", lang), label: pick(t.navAbout, lang) },

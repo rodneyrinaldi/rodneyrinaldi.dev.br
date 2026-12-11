@@ -6,11 +6,13 @@
  * address in one language and resolvePath() goes back from an address to the view.
  */
 import { challenges, notes } from "./content";
+import { products } from "./products";
 import { DEFAULT_LOCALE, LOCALES, isLocale, pick, prefix, type Locale, type Tr } from "./i18n";
 
 const SECTIONS = {
   challenges: ["desafios", "challenges", "desafios"],
   notes: ["notas", "notes", "notas"],
+  products: ["produtos", "products", "productos"],
   estimator: ["estimador-de-automacao", "automation-estimator", "estimador-de-automatizacion"],
   support: ["acompanhamento", "ongoing-support", "acompanamiento"],
   about: ["quem-sou", "about", "quien-soy"],
@@ -21,10 +23,13 @@ const SECTIONS = {
 } as const satisfies Record<string, Tr>;
 
 type Section = keyof typeof SECTIONS;
-export type View = "home" | Section | `challenge:${string}` | `note:${string}`;
+export type View = "home" | Section | `challenge:${string}` | `note:${string}` | `product:${string}`;
 
-/** Views that open as panels over the page (D-005). "sent" and "failed" are plain pages (no JavaScript). */
-export const PANEL_SECTIONS: Section[] = ["challenges", "notes", "estimator", "support", "about", "help", "privacy"];
+/**
+ * Views that open as panels over the page (D-005). "sent" and "failed" are plain pages (no JavaScript); a
+ * product landing page is a full page of its own (D-042).
+ */
+export const PANEL_SECTIONS: Section[] = ["challenges", "products", "notes", "estimator", "support", "about", "help", "privacy"];
 
 /** Every view, in sitemap order. */
 export function allViews(): View[] {
@@ -34,6 +39,8 @@ export function allViews(): View[] {
     ...challenges.map((c) => `challenge:${c.id}` as View),
     "estimator",
     "support",
+    ...(products.length > 0 ? (["products"] as View[]) : []),
+    ...products.map((p) => `product:${p.id}` as View),
     "notes",
     ...notes.map((n) => `note:${n.id}` as View),
     "about",
@@ -55,6 +62,10 @@ export function segmentsOf(view: View, lang: Locale): string[] {
   if (kind === "note") {
     const n = notes.find((x) => x.id === id);
     return n ? [pick(SECTIONS.notes, lang), pick(n.slug, lang)] : [];
+  }
+  if (kind === "product") {
+    const p = products.find((x) => x.id === id);
+    return p ? [pick(SECTIONS.products, lang), pick(p.slug, lang)] : [];
   }
   return [pick(SECTIONS[kind as Section], lang)];
 }
@@ -80,6 +91,10 @@ export function viewOf(lang: Locale, segments: string[]): View | null {
   if (section === "notes") {
     const n = notes.find((x) => pick(x.slug, lang) === second);
     return n ? `note:${n.id}` : null;
+  }
+  if (section === "products") {
+    const p = products.find((x) => pick(x.slug, lang) === second);
+    return p ? `product:${p.id}` : null;
   }
   return null;
 }
@@ -145,6 +160,7 @@ export const HOME_SECTIONS = [
   { id: "como", label: "Como eu trabalho" },
   { id: "ponta", label: "Um responsável de ponta a ponta" },
   { id: "mensal", label: "Acompanhamento técnico mensal" },
+  { id: "produtos", label: "Produtos" },
   { id: "casos", label: "Projetos que construí" },
   { id: "notas", label: "Notas técnicas" },
   { id: "estimador", label: "Estimador de automação" },

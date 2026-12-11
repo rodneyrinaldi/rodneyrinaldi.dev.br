@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { TAG_LABEL, challenges, notes, profiles, projects } from "../src/lib/content";
+import { products } from "../src/lib/products";
 import { t } from "../src/lib/texts";
 
 /** Every string reachable from a value. */
@@ -11,7 +12,7 @@ function strings(value: unknown, out: string[] = []): string[] {
   return out;
 }
 
-const all = strings([t, challenges, notes, profiles, projects, TAG_LABEL]);
+const all = strings([t, challenges, notes, profiles, projects, products, TAG_LABEL]);
 
 test("every visitor text has the three languages", () => {
   for (const [key, value] of Object.entries(t)) {
@@ -20,6 +21,14 @@ test("every visitor text has the three languages", () => {
   }
   for (const c of challenges) assert.equal(c.text.length, 3, c.id);
   for (const n of notes) assert.equal(n.text.length, 3, n.id);
+  for (const p of products) {
+    assert.equal(p.text.length, 3, p.id);
+    for (const k of ["steps", "audience", "data", "faq", "problem"] as const)
+      assert.ok(
+        p.text.every((x) => x[k].length === p.text[0][k].length),
+        `${p.id} ${k}`,
+      );
+  }
 });
 
 test("lists have the same length in every language", () => {

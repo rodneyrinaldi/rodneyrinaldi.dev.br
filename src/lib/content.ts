@@ -29,7 +29,8 @@ export type Note = {
 export type Profile = { id: string; text: Tr<{ title: string; text: string }> };
 
 /** `id` also names the thumbnail of the project's home page: public/projetos/<id>.webp (D-038). */
-export type Project = { id: string; host: string; url: string; tags: readonly string[]; text: Tr };
+/** `product`: id of a product with its landing page on this site (D-050); the card links there, `url` is unused. */
+export type Project = { id: string; host: string; url: string; product?: string; tags: readonly string[]; text: Tr };
 
 export const TAG_LABEL: Record<ChallengeTag, Tr> = {
   ai: ["IA", "AI", "IA"],
@@ -616,6 +617,51 @@ export const projects: readonly Project[] = [
       "Meu cartão pessoal: onde o direito e a tecnologia se encontram, com o Responsável Social como a junção dos dois.",
       "My personal card: where law and technology meet, with Responsável Social as the bridge between them.",
       "Mi tarjeta personal: donde el derecho y la tecnología se encuentran, con Responsável Social como la unión de los dos.",
+    ],
+  },
+  {
+    id: "aty",
+    host: "aty-mcp",
+    url: "",
+    product: "aty",
+    tags: ["MCP", "RAG local", "em desenvolvimento"],
+    text: [
+      "Servidor MCP local que vira a base de conhecimento de cada pessoa para o Claude, com embeddings e MySQL no próprio computador. Em desenvolvimento.",
+      "A local MCP server that becomes each person's knowledge base for Claude, with embeddings and MySQL on the computer itself. In development.",
+      "Servidor MCP local que se convierte en la base de conocimiento de cada persona para Claude, con embeddings y MySQL en la propia computadora. En desarrollo.",
+    ],
+  },
+  {
+    id: "taskpilot",
+    host: "servicos.adv.br/taskpilot",
+    url: "https://www.servicos.adv.br/taskpilot",
+    tags: ["automação", "notificações", "consulta"],
+    text: [
+      "TaskPilot: consulta as notificações judiciais de um advogado pelo número da OAB e pelo período, numa tela só.",
+      "TaskPilot: looks up a lawyer's court notifications by bar number (OAB) and date range, on a single screen.",
+      "TaskPilot: consulta las notificaciones judiciales de un abogado por su número de colegiado (OAB) y por período, en una sola pantalla.",
+    ],
+  },
+  {
+    id: "feepilot",
+    host: "servicos.adv.br/feepilot",
+    url: "https://www.servicos.adv.br/feepilot",
+    tags: ["busca", "honorários", "tabela OAB/SP"],
+    text: [
+      "FeePilot: busca na tabela de honorários da OAB/SP por atividade ou assunto, em segundos.",
+      "FeePilot: searches the OAB/SP fee table by activity or subject, in seconds.",
+      "FeePilot: busca en la tabla de honorarios de la OAB/SP por actividad o asunto, en segundos.",
+    ],
+  },
+  {
+    id: "stj-mcp",
+    host: "stj-mcp",
+    url: "https://rodneyrinaldi.adv.br/b2b/stj-mcp",
+    tags: ["MCP", "on-premise", "busca semântica"],
+    text: [
+      "Base de julgados do STJ instalada no computador do escritório e entregue ao Claude por MCP: a pergunta vai em linguagem natural e o precedente volta com a citação pronta. A base e a busca rodam na própria máquina.",
+      "A database of STJ (Brazil's Superior Court of Justice) rulings installed on the firm's computer and handed to Claude over MCP: ask in plain language, get precedents with the citation ready. The database and the search run on the machine itself.",
+      "Base de sentencias del STJ (Superior Tribunal de Justicia de Brasil) instalada en la computadora del despacho y entregada a Claude por MCP: la pregunta va en lenguaje natural y el precedente vuelve con la cita lista. La base y la búsqueda corren en la propia máquina.",
     ],
   },
 ];

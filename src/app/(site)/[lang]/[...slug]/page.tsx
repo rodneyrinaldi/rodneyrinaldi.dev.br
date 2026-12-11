@@ -8,13 +8,13 @@ import { allViews, segmentsOf, viewOf, type View } from "@/lib/routes";
 import { pageMetadata } from "@/lib/seo";
 import { t } from "@/lib/texts";
 
-/** Every address other than the home page: panels as full pages, and the after-sending pages. */
+/** Every address other than the home page: panels as full pages and the after-sending pages. Product landing pages live in app/(landing) (D-043). */
 export const dynamicParams = false;
 
 export function generateStaticParams() {
   return LOCALES.flatMap((lang) =>
     allViews()
-      .filter((v) => v !== "home")
+      .filter((v) => v !== "home" && !v.startsWith("product:"))
       .map((view) => ({ lang, slug: segmentsOf(view, lang) })),
   );
 }
@@ -22,7 +22,7 @@ export function generateStaticParams() {
 function find(lang: string, slug: string[]): { lang: Locale; view: View } | null {
   if (!isLocale(lang)) return null;
   const view = viewOf(lang, slug.map(decodeURIComponent));
-  return view ? { lang, view } : null;
+  return view && !view.startsWith("product:") ? { lang, view } : null;
 }
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/[...slug]">): Promise<Metadata> {

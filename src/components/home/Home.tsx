@@ -1,15 +1,16 @@
 /**
  * Home page (D-006), in the order of the approved prototype: opening, challenges, method, end to end,
- * monthly support, projects, notes, estimator, about, help. Each part counts once when reached (D-020).
+ * monthly support, products (D-042), projects, notes, estimator, about, help. Each part counts once when reached (D-020).
  */
 import { ArrowRight, Check, MessageCircle } from "lucide-react";
 import type { ReactNode } from "react";
 import { challenges, notes, profiles, projects } from "@/lib/content";
+import { products } from "@/lib/products";
 import { pick, type Locale } from "@/lib/i18n";
 import { pathOf, type HomeSection } from "@/lib/routes";
 import { t } from "@/lib/texts";
 import { Mark } from "../Brand";
-import { ChallengeCard, NoteCard, ProfileCard, ProjectCard } from "../cards/Cards";
+import { ChallengeCard, NoteCard, ProductCard, ProfileCard, ProjectCard } from "../cards/Cards";
 import cards from "../cards/Cards.module.css";
 import { ContactForm } from "../panel/ContactForm";
 import { Channels } from "../shared/Channels";
@@ -127,7 +128,21 @@ export function Home({ lang }: { lang: Locale }) {
         </ul>
       </Band>
 
-      <Band id="casos" n={5} eyebrow={pick(t.navProjects, lang)}>
+      {products.length > 0 && (
+        <Band id="produtos" n={5} eyebrow={pick(t.navProducts, lang)}>
+          <div className={styles.head}>
+            <h2>{pick(t.productsTitle, lang)}</h2>
+            <p className="lead">{pick(t.productsLead, lang)}</p>
+          </div>
+          <div className={cards.grid}>
+            {products.map((p) => (
+              <ProductCard key={p.id} product={p} lang={lang} />
+            ))}
+          </div>
+        </Band>
+      )}
+
+      <Band id="casos" n={6} eyebrow={pick(t.navProjects, lang)} alt>
         <div className={styles.head}>
           <h2>{pick(t.projectsTitle, lang)}</h2>
           <p className="lead">{pick(t.projectsLead, lang)}</p>
@@ -139,7 +154,7 @@ export function Home({ lang }: { lang: Locale }) {
         </div>
       </Band>
 
-      <Band id="notas" n={6} eyebrow={pick(t.navNotes, lang)} alt>
+      <Band id="notas" n={7} eyebrow={pick(t.navNotes, lang)}>
         <div className={styles.head}>
           <h2>{pick(t.notesTitle, lang)}</h2>
           <p className="lead">{pick(t.notesLead, lang)}</p>
@@ -151,7 +166,7 @@ export function Home({ lang }: { lang: Locale }) {
         </div>
       </Band>
 
-      <Band id="estimador" n={7} eyebrow={pick(t.estEyebrow, lang)}>
+      <Band id="estimador" n={8} eyebrow={pick(t.estEyebrow, lang)} alt>
         <div className={styles.head}>
           <h2>{pick(t.estTitle, lang)}</h2>
           <p className="lead">{pick(t.estLead, lang)}</p>
@@ -159,7 +174,7 @@ export function Home({ lang }: { lang: Locale }) {
         <Estimator lang={lang} />
       </Band>
 
-      <Band id="quem" n={8} eyebrow={pick(t.navAbout, lang)} alt>
+      <Band id="quem" n={9} eyebrow={pick(t.navAbout, lang)}>
         <div className={styles.split}>
           <div>
             <h2>{pick(t.aboutTitle, lang)}</h2>
@@ -181,7 +196,7 @@ export function Home({ lang }: { lang: Locale }) {
         </div>
       </Band>
 
-      <Band id="ajuda" n={9} eyebrow={pick(t.helpEyebrow, lang)}>
+      <Band id="ajuda" n={10} eyebrow={pick(t.helpEyebrow, lang)} alt>
         <div className={`${styles.split} ${styles.top}`}>
           <div>
             <h2>{pick(t.navHelp, lang)}</h2>

@@ -6,11 +6,12 @@ import { ArrowRight, Check } from "lucide-react";
 import type { ReactNode } from "react";
 import { TAG_LABEL, challengeById, challenges, noteById, notes, profiles } from "@/lib/content";
 import { pick, type Locale } from "@/lib/i18n";
+import { products } from "@/lib/products";
 import { pathOf, type View } from "@/lib/routes";
 import { site } from "@/lib/site";
 import { t } from "@/lib/texts";
 import { Lockup } from "../Brand";
-import { ChallengeCard, NoteCard, ProfileCard } from "../cards/Cards";
+import { ChallengeCard, NoteCard, ProductCard, ProfileCard } from "../cards/Cards";
 import cards from "../cards/Cards.module.css";
 import { Estimator } from "../home/Estimator";
 import { Channels } from "../shared/Channels";
@@ -70,6 +71,25 @@ export function resolveView(view: View, lang: Locale, asPage = false): PanelView
           <div className={cards.grid}>
             {challenges.map((c) => (
               <ChallengeCard key={c.id} challenge={c} lang={lang} />
+            ))}
+          </div>
+        </>
+      ),
+    };
+  }
+
+  if (kind === "products") {
+    return {
+      title: pick(t.productsTitle, lang),
+      description: pick(t.productsDescription, lang),
+      crumbs: [home, { label: pick(t.navProducts, lang) }],
+      body: (
+        <>
+          <Title page={asPage}>{pick(t.productsTitle, lang)}</Title>
+          <p className={styles.intro}>{pick(t.productsLead, lang)}</p>
+          <div className={cards.grid}>
+            {products.map((p) => (
+              <ProductCard key={p.id} product={p} lang={lang} />
             ))}
           </div>
         </>

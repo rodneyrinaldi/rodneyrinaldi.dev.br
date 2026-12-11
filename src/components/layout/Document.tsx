@@ -11,26 +11,19 @@ import "@fontsource/jetbrains-mono/latin-600.css";
 import "@/styles/tokens.css";
 import "@/styles/base.css";
 import type { Metadata, Viewport } from "next";
-import { notFound } from "next/navigation";
-import { SiteFooter } from "@/components/layout/SiteFooter";
-import { SiteHeader } from "@/components/layout/SiteHeader";
-import { StructuredData } from "@/components/layout/StructuredData";
-import { THEME_SCRIPT } from "@/components/layout/theme";
-import { VisitCounter } from "@/components/layout/VisitCounter";
-import { PanelProvider } from "@/components/panel/PanelProvider";
-import { HTML_LANG, LOCALES, isLocale, pick } from "@/lib/i18n";
+import type { ReactNode } from "react";
+import { HTML_LANG, pick, type Locale } from "@/lib/i18n";
 import { site } from "@/lib/site";
 import { t } from "@/lib/texts";
+import { THEME_SCRIPT } from "./theme";
+import { VisitCounter } from "./VisitCounter";
 
-export const dynamicParams = false;
-
-export function generateStaticParams() {
-  return LOCALES.map((lang) => ({ lang }));
-}
-
-export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Promise<Metadata> {
-  const { lang } = await params;
-  if (!isLocale(lang)) return {};
+/**
+ * The HTML document shared by the two root layouts (D-043): the site, with header, footer and panels, and
+ * the product landing pages, which stand alone. Fonts, tokens, theme before the first paint and the
+ * anonymous visit count are the same in both.
+ */
+export function rootMetadata(lang: Locale): Metadata {
   return {
     metadataBase: new URL(site.url),
     title: { default: pick(t.homeTitle, lang), template: `%s · ${site.author.name}` },
@@ -38,18 +31,17 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
   };
 }
 
-export const viewport: Viewport = {
+export const rootViewport: Viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#edf1f5" },
     { media: "(prefers-color-scheme: dark)", color: "#0d1117" },
   ],
 };
 
-export default async function RootLayout({ children, params }: LayoutProps<"/[lang]">) {
-  const { lang } = await params;
-  if (!isLocale(lang)) notFound();
+export function Document({ lang, children }: { lang: Locale; children: ReactNode }) {
   return (
     <html lang={HTML_LANG[lang]} suppressHydrationWarning>
+      {/* eslint-disable-next-line @next/next/no-head-element -- rendered by the app router root layouts */}
       <head>
         {/* Saved theme choice before the first paint (D-022); without it the CSS follows the system. */}
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
@@ -58,12 +50,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
         <a className="skip-link" href="#conteudo">
           {pick(t.skip, lang)}
         </a>
-        <PanelProvider>
-          <SiteHeader lang={lang} />
-          <main id="conteudo">{children}</main>
-          <SiteFooter lang={lang} />
-        </PanelProvider>
-        <StructuredData lang={lang} />
+        {children}
         <VisitCounter />
       </body>
     </html>

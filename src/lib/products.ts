@@ -125,49 +125,52 @@ export const products: readonly Product[] = [
       {
         tagline: "Your knowledge base, on your computer, available to Claude.",
         nameNote: "Aty, in the Tupi-Guarani languages, means assembly, gathering: the point where your knowledge comes together.",
-        lead: "ATY-MCP is an MCP server you install on Windows. It starts empty: you add texts, documents and notes, it organizes them into a base of your own, and Claude consults that base when it needs to, with no copying and pasting.",
+        lead: "ATY-MCP is an MCP server you install on Windows. It starts out empty: you add texts, documents and notes, it organizes them into a knowledge base of your own, and Claude consults it whenever it needs to, with no copying and pasting.",
         cta: "I want to try the first version",
-        problemTitle: "Claude does not know what only you know",
+        problemTitle: "Claude doesn't know what only you know",
         problem: [
           "Internal procedures, templates, years of notes, the documentation of an old system. It all lives in folders and emails, and in every conversation you have to find the right passage and paste it again.",
-          "Sending everything to a cloud service solves the search but takes the material out of your hands. ATY-MCP searches on your computer and gives Claude only what the question asks for.",
+          "Sending everything to a cloud service solves the search, but it takes the material out of your hands. ATY-MCP searches on your computer and gives Claude only what the question calls for.",
         ],
         steps: [
           [
             "Install",
-            "A Windows installer. It brings the embedding model, which turns text into numbers that keep its meaning, and sets up a local MySQL database.",
+            "A Windows installer. It includes the embedding model, which turns text into numbers that capture its meaning, and sets up a local MySQL database.",
           ],
           ["Feed it", "Add whatever you want: texts, documents, notes, pages. Each item is split into passages and indexed on the computer itself."],
           ["Connect", "ATY-MCP shows up in Claude Desktop or Claude Code as an MCP server, with no new account and no key."],
-          ["Ask", "In the conversation, Claude searches your base by meaning, not just by word, and answers saying where each passage came from."],
+          ["Ask", "During the conversation, Claude searches your knowledge base by meaning, not just by keyword, and tells you where each passage came from."],
         ],
         forTitle: "It works for any subject",
         audience: [
           "Anyone with scattered internal documentation who wants Claude to know it.",
           "Consultants and professionals with years of their own material.",
-          "Small teams that want a living manual they can consult in the conversation.",
-          "Developers who want a local RAG without building the infrastructure.",
+          "Small teams that want a living manual they can consult right in the conversation.",
+          "Developers who want local RAG without building the infrastructure.",
         ],
         data: [
-          "The base, the embeddings and the search stay on your computer.",
+          "The knowledge base, the embeddings and the search stay on your computer.",
           "Nothing is sent to my servers or anyone else's for indexing.",
-          "Claude only receives the passages it searches for during a conversation, like a text you would paste into it.",
-          "Delete an item and it leaves the base.",
+          "Claude only receives the passages it retrieves during a conversation, just like text you would paste into it.",
+          "Delete an item and it's removed from the knowledge base.",
         ],
         status:
-          "ATY-MCP is in development. There is no version to download and no price yet. If you want to try the first version, write to me: I will let you know when it is ready.",
+          "ATY-MCP is in development. There's no version to download and no price yet. If you'd like to try the first version, write to me and I'll let you know when it's ready.",
         faq: [
           [
             "Do I need to know how to code?",
-            "No. Installing and adding content will be done through simple screens. If you code, you can go further, because the base is a regular MySQL.",
+            "No. Installing it and adding content will be done through simple screens. If you code, you can go further, because the knowledge base is a standard MySQL database.",
           ],
-          ["Does it work offline?", "Indexing and search do. Claude is what needs the internet, as it already does."],
+          ["Does it work offline?", "Indexing and search do. Claude is what needs an internet connection, just as it does today."],
           [
             "Does it work with other assistants?",
             "MCP is an open protocol. The focus is Claude, but other MCP-compatible clients will be able to connect too.",
           ],
-          ["Why MySQL?", "Because it is a well-known, stable database that is easy to copy, open and back up. The base stays yours, even outside ATY-MCP."],
-          ["What about Mac or Linux?", "The first version is for Windows. The others depend on who asks."],
+          [
+            "Why MySQL?",
+            "Because it's a well-known, stable database that's easy to copy, open and back up. Your knowledge base stays yours, even outside ATY-MCP.",
+          ],
+          ["What about Mac or Linux?", "The first version is for Windows. Others will depend on demand."],
         ],
         shot: {
           title: "How it looks in Claude",
@@ -176,8 +179,8 @@ export const products: readonly Product[] = [
           guide: [
             "Open Claude Desktop, click your name in the bottom left corner and choose Settings.",
             "In the side menu, go to Plugins.",
-            "Under Active, look for aty-mcp, marked as a local MCP server. If it is there, Claude can already see your base.",
-            "Not there? Quit Claude Desktop completely: closing the window is not enough. Right-click the Claude icon near the clock, in the bottom right corner of the screen, choose Quit and open Claude again. It reads the list of servers when it starts.",
+            "Under Active, look for aty-mcp, marked as a local MCP server. If it's there, Claude can already see your knowledge base.",
+            "Not there? Quit Claude Desktop completely: closing the window isn't enough. Right-click the Claude icon near the clock, in the bottom right corner of the screen, choose Quit and open Claude again. It reads the list of servers when it starts.",
           ],
           alt: "Claude Desktop settings, under Plugins: aty-mcp is listed among the active ones, marked as a local MCP server.",
         },
@@ -192,52 +195,55 @@ export const products: readonly Product[] = [
       {
         tagline: "Su base de conocimiento, en su computadora, a disposición de Claude.",
         nameNote: "Aty, en las lenguas tupí-guaraní, quiere decir asamblea, encuentro: el punto donde sus conocimientos se reúnen.",
-        lead: "ATY-MCP es un servidor MCP que usted instala en Windows. Llega vacío: usted va agregando textos, documentos y notas, él los organiza en una base suya, y Claude consulta esa base cuando lo necesita, sin que usted copie y pegue nada.",
+        lead: "ATY-MCP es un servidor MCP que usted instala en Windows. Llega vacío: usted va agregando textos, documentos y notas, ATY-MCP los organiza en una base de conocimiento propia, y Claude la consulta cuando lo necesita, sin que usted copie y pegue nada.",
         cta: "Quiero probar la primera versión",
         problemTitle: "Claude no conoce lo que solo usted sabe",
         problem: [
-          "Procedimientos internos, modelos, notas de años, la documentación de un sistema antiguo. Todo eso vive en carpetas y correos, y en cada conversación usted tiene que encontrar el fragmento correcto y pegarlo otra vez.",
+          "Procedimientos internos, modelos, años de notas, la documentación de un sistema antiguo. Todo eso vive en carpetas y correos, y en cada conversación usted tiene que encontrar el fragmento correcto y pegarlo otra vez.",
           "Enviar todo a un servicio en la nube resuelve la búsqueda, pero saca el material de sus manos. ATY-MCP busca en su computadora y le entrega a Claude solo lo que la pregunta pide.",
         ],
         steps: [
           [
             "Instale",
-            "Un instalador para Windows. Trae el modelo de embeddings, que convierte el texto en números que guardan su sentido, y prepara una base MySQL local.",
+            "Un instalador para Windows. Trae el modelo de embeddings, que convierte el texto en números que guardan su sentido, y prepara una base de datos MySQL local.",
           ],
           [
             "Aliméntelo",
             "Agregue lo que quiera: textos, documentos, notas, páginas. Cada contenido se divide en fragmentos y se indexa en la propia computadora.",
           ],
           ["Conéctelo", "ATY-MCP aparece en Claude Desktop o Claude Code como un servidor MCP, sin cuenta nueva y sin clave."],
-          ["Pregunte", "En la conversación, Claude busca en su base por el sentido, no solo por la palabra, y responde diciendo de dónde sacó cada fragmento."],
+          [
+            "Pregunte",
+            "En la conversación, Claude busca en su base de conocimiento por el sentido, no solo por la palabra, y responde diciendo de dónde sacó cada fragmento.",
+          ],
         ],
         forTitle: "Sirve para cualquier tema",
         audience: [
           "Quien tiene documentación interna dispersa y quiere que Claude la conozca.",
           "Consultores y profesionales con años de material propio.",
           "Equipos pequeños que quieren un manual vivo, consultable en la conversación.",
-          "Quien desarrolla y quiere un RAG local sin montar la infraestructura.",
+          "Desarrolladores que quieren RAG local sin montar la infraestructura.",
         ],
         data: [
           "La base, los embeddings y la búsqueda quedan en su computadora.",
           "Nada se envía a servidores míos ni de terceros para indexar.",
-          "A Claude van solo los fragmentos que él busca durante una conversación, como un texto que usted pegaría en ella.",
-          "Usted borra un contenido y sale de la base.",
+          "A Claude solo le llegan los fragmentos que busca durante una conversación, como un texto que usted pegaría en ella.",
+          "Si borra un contenido, sale de la base.",
         ],
         status:
           "ATY-MCP está en desarrollo. Todavía no hay versión para descargar ni precio definido. Si quiere probar la primera versión, escríbame: le aviso cuando esté lista.",
         faq: [
           [
             "¿Necesito saber programar?",
-            "No. Instalar y agregar contenidos se hará con pantallas simples. Quien programa puede ir más allá, porque la base es un MySQL común.",
+            "No. Instalar y agregar contenidos se hará con pantallas simples. Quien programa puede ir más allá, porque la base de conocimiento es una base de datos MySQL estándar.",
           ],
           ["¿Funciona sin internet?", "La indexación y la búsqueda, sí. Quien necesita internet es Claude, como ya lo necesita hoy."],
           ["¿Funciona con otros asistentes?", "MCP es un protocolo abierto. El foco es Claude, pero otro cliente compatible con MCP también podrá conectarse."],
           [
             "¿Por qué MySQL?",
-            "Porque es una base conocida, estable y fácil de copiar, abrir y respaldar. La base sigue siendo suya, incluso fuera del ATY-MCP.",
+            "Porque es una base conocida, estable y fácil de copiar, abrir y respaldar. La base sigue siendo suya, incluso fuera de ATY-MCP.",
           ],
-          ["¿Y Mac o Linux?", "La primera versión es para Windows. Las demás dependen de quién las pida."],
+          ["¿Y Mac o Linux?", "La primera versión es para Windows. Las demás dependerán de la demanda."],
         ],
         shot: {
           title: "Cómo se ve en Claude",
@@ -246,8 +252,8 @@ export const products: readonly Product[] = [
           guide: [
             "Abra Claude Desktop, haga clic en su nombre en la esquina inferior izquierda y elija Configuración.",
             "En el menú lateral, entre en Plugins.",
-            "En Activos, busque aty-mcp, marcado como servidor MCP local. Si aparece ahí, Claude ya ve su base.",
-            "¿No aparece? Cierre Claude Desktop por completo: cerrar la ventana no alcanza. Haga clic con el botón derecho en el ícono de Claude cerca del reloj, en la esquina inferior derecha de la pantalla, elija Salir y abra Claude otra vez. Lee la lista de servidores al iniciar.",
+            "En Activos, busque aty-mcp, marcado como servidor MCP local. Si aparece ahí, Claude ya ve su base de conocimiento.",
+            "¿No aparece? Cierre Claude Desktop por completo: cerrar la ventana no basta. Haga clic con el botón derecho en el ícono de Claude cerca del reloj, en la esquina inferior derecha de la pantalla, elija Salir y abra Claude otra vez. Claude lee la lista de servidores al iniciarse.",
           ],
           alt: "Configuración de Claude Desktop, en Plugins: entre los activos aparece aty-mcp, marcado como servidor MCP local.",
         },

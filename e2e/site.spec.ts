@@ -82,7 +82,7 @@ test("unknown addresses get the 404 in their language", async ({ page }) => {
   const response = await page.goto("/en/no-such-page");
   expect(response?.status()).toBe(404);
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
-  await expect(page.getByRole("heading", { level: 1 }).filter({ visible: true })).toHaveText("This page does not exist");
+  await expect(page.getByRole("heading", { level: 1 }).filter({ visible: true })).toHaveText("This page doesn't exist");
 });
 
 test("no third-party request and security headers present", async ({ page }) => {

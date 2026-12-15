@@ -554,6 +554,17 @@ export const projects: readonly Project[] = [
     ],
   },
   {
+    id: "patinhas",
+    host: "patinhas.adv.br",
+    url: "https://patinhas.adv.br",
+    tags: ["direito dos pets", "conteúdo", "plano de convivência"],
+    text: [
+      "Explica em linguagem simples, para tutores de pets, o que a lei diz em cada fase dessa convivência, da chegada à despedida.",
+      "Explains to pet owners, in plain language, what Brazilian law says at each stage of life with a pet, from arrival to farewell.",
+      "Explica en lenguaje simple, para dueños de mascotas, lo que dice la ley brasileña en cada etapa de esa convivencia, de la llegada a la despedida.",
+    ],
+  },
+  {
     id: "enviar",
     host: "enviar.app.br",
     url: "https://enviar.app.br",

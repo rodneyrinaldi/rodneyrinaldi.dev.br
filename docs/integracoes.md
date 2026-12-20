@@ -6,7 +6,7 @@
 | Vercel | Build e hospedagem | Projeto ligado ao GitHub; variáveis abaixo em Settings › Environment Variables |
 | Registro.br | DNS de `rodneyrinaldi.dev.br` | `A @` para a Vercel (e `CNAME www`); registros do Resend |
 | Resend | E-mail do formulário (D-014) | Domínio `rodneyrinaldi.dev.br`, região `us-east-1`; remetente `site@rodneyrinaldi.dev.br` |
-| Supabase | Contagem anônima de acessos (D-020) | Rodar `supabase/migracoes/001_acessos.sql` no SQL Editor; acrescentar `rodneyrinaldidev` em Settings › API › Exposed schemas |
+| Supabase | Contagem anônima de acessos (D-020) | Rodar `supabase/migracoes/001_acessos.sql` no SQL Editor; acrescentar `devrodneyrinaldi` em Settings › API › Exposed schemas |
 
 ## Variáveis
 
@@ -17,7 +17,7 @@
 | `CONTACT_TO` | Destino (padrão: o e-mail de `src/lib/site.ts`) |
 | `SUPABASE_URL` | URL do projeto Supabase |
 | `SUPABASE_SECRET_KEY` | Chave secreta do servidor (nunca no navegador) |
-| `SUPABASE_SCHEMA` | `rodneyrinaldidev` |
+| `SUPABASE_SCHEMA` | `devrodneyrinaldi` |
 
 Valores reais só em `.env.local` (cópia em `D:\Sincronizado\tecnologia\envs\rodneyrinaldi.dev.br\`) e na Vercel.
 

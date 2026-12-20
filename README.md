@@ -59,6 +59,6 @@ Sem as variáveis o site funciona: o formulário responde que não conseguiu env
 - [ ] **Registro.br:** `A @` e `CNAME www` para a Vercel; registros do Resend.
 - [ ] **Resend:** domínio `rodneyrinaldi.dev.br` na região `us-east-1`; DKIM copiado inteiro (termina com
       `IDAQAB`), MX e SPF no subdomínio `send`; remetente `site@rodneyrinaldi.dev.br`.
-- [ ] **Supabase:** rodar `supabase/migracoes/001_acessos.sql` no SQL Editor; acrescentar `rodneyrinaldidev`
+- [ ] **Supabase:** rodar `supabase/migracoes/001_acessos.sql` no SQL Editor; acrescentar `devrodneyrinaldi`
       em Settings › API › Exposed schemas.
 - [ ] **rodneyrinaldi.com.br:** transformar em cartão que aponta para o .adv.br e o .dev.br (D-002).

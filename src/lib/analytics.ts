@@ -4,7 +4,7 @@
  * never sees it. No IP, cookie or identifier is stored. Without the environment variables it does nothing.
  * Same model as rodneyrinaldi.adv.br, in this project's own schema.
  *
- * Environment: SUPABASE_URL, SUPABASE_SECRET_KEY, SUPABASE_SCHEMA (default "rodneyrinaldidev").
+ * Environment: SUPABASE_URL, SUPABASE_SECRET_KEY, SUPABASE_SCHEMA (default "devrodneyrinaldi").
  */
 import "server-only";
 
@@ -26,7 +26,7 @@ function config() {
   const url = process.env.SUPABASE_URL;
   const key = process.env.SUPABASE_SECRET_KEY;
   if (!url || !key) return null;
-  return { url: url.replace(/\/$/, ""), key, schema: process.env.SUPABASE_SCHEMA || "rodneyrinaldidev" };
+  return { url: url.replace(/\/$/, ""), key, schema: process.env.SUPABASE_SCHEMA || "devrodneyrinaldi" };
 }
 
 export function analyticsEnabled(): boolean {

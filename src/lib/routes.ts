@@ -116,6 +116,42 @@ export function resolvePath(pathname: string): { lang: Locale; view: View } | nu
   return view ? { lang, view } : null;
 }
 
+/**
+ * The right address for a page named in any language (D-056): "/en/desafios", "/challenges" or
+ * "/en/challenges/comecar-com-ia" all name a page that exists, only in the wrong words. The prefix decides
+ * the language; without a prefix, the words do (Portuguese first). Returns null when the address is already
+ * right or names nothing.
+ */
+export function correctPath(pathname: string): string | null {
+  let parts: string[];
+  try {
+    if (resolvePath(pathname)) return null;
+    parts = pathname.split("/").filter(Boolean).map(decodeURIComponent);
+  } catch {
+    return null; // a malformed address stays a plain 404
+  }
+  let lang: Locale | null = null;
+  if (parts[0] && isLocale(parts[0]) && parts[0] !== DEFAULT_LOCALE) lang = parts.shift() as Locale;
+  for (const words of LOCALES) {
+    const view = viewOfAnyLanguage(parts, words);
+    if (view) return pathOf(view, lang ?? words);
+  }
+  return null;
+}
+
+/** Like viewOf, with the section in `words` and the page's slug in any language. */
+function viewOfAnyLanguage(segments: string[], words: Locale): View | null {
+  const [first, second, ...rest] = segments;
+  if (!first || rest.length > 0) return null;
+  const section = viewOf(words, [first]);
+  if (!section || second === undefined) return section;
+  for (const lang of LOCALES) {
+    const view = viewOf(lang, [pick(SECTIONS[section as Section], lang), second]);
+    if (view) return view;
+  }
+  return null;
+}
+
 export function isPanelView(view: View): boolean {
   const kind = view.split(":")[0];
   return kind === "challenge" || kind === "note" || (PANEL_SECTIONS as string[]).includes(kind);

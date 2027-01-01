@@ -1,7 +1,7 @@
 /**
  * Interface texts, as [pt, en, es] tuples (D-008). Voice (D-010): first person, talking to "you" ("usted" in
  * Spanish), short sentences, a technical term explained the first time. No emojis, no em dash.
- * Texts of the approved prototype; "Quem sou" is provisional until the author reviews it (P-01).
+ * Texts of the approved prototype, validated by the author (D-055).
  */
 import type { Tr } from "./i18n";
 
@@ -335,11 +335,6 @@ export const t = {
       "Le digo lo que no vale la pena hacer, aunque signifique más trabajo para mí.",
       "Dejo todo documentado y a nombre de su empresa: cuentas, código y accesos.",
     ],
-  ],
-  aboutDraft: [
-    "Texto provisório, a revisar com o conteúdo do site atual.",
-    "Provisional text, to be reviewed against the current site.",
-    "Texto provisional, a revisar con el contenido del sitio actual.",
   ],
 
   // help and contact

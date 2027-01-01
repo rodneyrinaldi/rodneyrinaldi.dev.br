@@ -8,8 +8,8 @@ import { challenges, notes, profiles, projects } from "@/lib/content";
 import { products } from "@/lib/products";
 import { pick, type Locale } from "@/lib/i18n";
 import { pathOf, type HomeSection } from "@/lib/routes";
+import { site } from "@/lib/site";
 import { t } from "@/lib/texts";
-import { Mark } from "../Brand";
 import { ChallengeCard, NoteCard, ProductCard, ProfileCard, ProjectCard } from "../cards/Cards";
 import cards from "../cards/Cards.module.css";
 import { ContactForm } from "../panel/ContactForm";
@@ -190,8 +190,9 @@ export function Home({ lang }: { lang: Locale }) {
               </a>
             </div>
           </div>
-          <div className={styles.portrait} aria-hidden="true">
-            <Mark className={styles.portraitMark} />
+          <div className={styles.portrait}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/marcas/perfil.webp" width={640} height={640} alt={site.author.name} loading="lazy" decoding="async" />
           </div>
         </div>
       </Band>

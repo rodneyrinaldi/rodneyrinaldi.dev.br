@@ -275,7 +275,6 @@ export function resolveView(view: View, lang: Locale, asPage = false): PanelView
               <li key={f}>{f}</li>
             ))}
           </ul>
-          <p className="draft">{pick(t.aboutDraft, lang)}</p>
           <div className={styles.signature}>
             <Lockup role={pick(t.role, lang)} />
           </div>

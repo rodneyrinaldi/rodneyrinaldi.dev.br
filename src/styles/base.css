@@ -194,16 +194,6 @@ p {
   top: var(--s4);
 }
 
-.draft {
-  display: inline-block;
-  margin-top: var(--s4);
-  padding: var(--s1) var(--s2);
-  border: 1px dashed var(--warm);
-  border-radius: var(--r-xs);
-  font: var(--fs-tiny) / 1.4 var(--f-mono);
-  color: var(--warm);
-}
-
 @media (max-width: 860px) {
   body {
     padding-bottom: var(--mobile-bar-h);

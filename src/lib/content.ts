@@ -1,7 +1,6 @@
 /**
  * Content of the site, in the three languages (D-007, D-009): the challenges (AI first), the technical notes,
- * the monthly support profiles and the projects. Texts of the approved prototype, provisional until the author
- * reviews them against the current technology site (P-01).
+ * the monthly support profiles and the projects. Texts of the approved prototype, validated by the author (D-055).
  */
 import type { Tr } from "./i18n";
 

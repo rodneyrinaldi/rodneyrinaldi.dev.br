@@ -385,21 +385,31 @@
   color: var(--signal);
 }
 
+/* Round, like every profile photo (D-054). */
 .portrait {
-  aspect-ratio: 4 / 5;
-  max-width: 380px;
+  aspect-ratio: 1;
+  max-width: 340px;
   width: 100%;
   justify-self: center;
-  border-radius: var(--r-l);
+  border-radius: var(--r-round);
   background: linear-gradient(160deg, var(--c-seal), var(--bg-alt));
   border: 1px solid var(--line);
-  display: grid;
-  place-items: center;
+  box-shadow: var(--sh-2);
   overflow: hidden;
 }
 
-.portraitMark {
-  transform: scale(3.2);
+.portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 860px) {
+  .portrait {
+    max-width: 210px;
+    justify-self: start;
+  }
 }
 
 /* help */

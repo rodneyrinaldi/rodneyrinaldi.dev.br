@@ -94,6 +94,5 @@ Fonte única: `src/lib/routes.ts`. Nenhum endereço escrito à mão em component
 
 ## Pendências
 
-- Avaliar o site atual de tecnologia (o autor vai fornecer) e revisar "Quem sou" (marcado como provisório).
 - Confirmar o texto de propósito (D-001).
 - Ajustes pequenos do protótipo, se houver, em `prototipo/v2.html`.
